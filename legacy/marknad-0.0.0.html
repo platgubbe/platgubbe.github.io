@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Min marknadsplats</title>
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--tx:#1f1d1a;--mu:#6b665e;--ac:#2f6f4f;--acx:#fff;--bd:#e4dfd6;--er:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17160f;--card:#221f18;--tx:#f0ece4;--mu:#a09a8d;--ac:#6fbf94;--acx:#10150f;--bd:#37332a;--er:#f2b8b5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17160f;--card:#221f18;--tx:#f0ece4;--mu:#a09a8d;--ac:#6fbf94;--acx:#10150f;--bd:#37332a;--er:#f2b8b5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 16px 8px;max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:1.6rem}
+main{max-width:1000px;margin:auto;padding:8px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer}
+.card img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bd)}
+.card .b{padding:12px}.price{font-weight:700;color:var(--ac)}
+.sold{color:var(--er);font-weight:600}
+button{font:inherit;min-height:44px;touch-action:manipulation;border:0;border-radius:8px;padding:10px 16px;background:var(--ac);color:var(--acx);cursor:pointer}
+button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+input,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);margin:4px 0 12px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+.msg{padding:8px 12px;border-radius:10px;margin:6px 0;max-width:85%;background:var(--bd)}
+.msg.me{margin-left:auto;background:var(--ac);color:var(--acx)}
+.msg small{display:block;opacity:.75;font-size:.75rem}
+.mu{color:var(--mu);font-size:.9rem}
+.hide{display:none}
+.big{width:100%;max-height:420px;object-fit:contain;background:var(--bd);border-radius:10px}
+body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.big{max-height:300px}input[type=file]{padding:8px}}
+</style></head><body>
+<header><h1>🛍️ Min marknadsplats</h1><div id="top"></div></header>
+<main>
+<div id="status" class="mu">Laddar…</div>
+<div id="admin" class="panel hide">
+  <h3 style="margin-top:0">Lägg upp en vara</h3>
+  <label>Titel<input id="t" maxlength="80"></label>
+  <label>Pris (kr)<input id="p" type="number" min="0" inputmode="numeric"></label>
+  <label>Beskrivning<textarea id="d" rows="3" maxlength="1000"></textarea></label>
+  <label>Bild<input id="f" type="file" accept="image/*"></label>
+  <button id="ai" class="s" type="button">✨ Fyll i från bild</button> <span class="mu">Du kan ändra allt innan du publicerar.</span><br><br>
+  <button id="add">Publicera vara</button> <span id="addmsg" class="mu"></span>
+</div>
+<div id="list" class="grid"></div>
+<div id="detail" class="hide"></div>
+</main>
+<script>
+(function(){
+var db=null,user=null,assets=null,sample=null,me=null,isAdmin=false,items=[],cur=null,unsubMsg=null;
+var $=function(i){return document.getElementById(i)};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function kr(n){return Number(n||0).toLocaleString("sv-SE")+" kr"}
+
+function renderList(){
+  var L=$("list");L.textContent="";
+  if(!items.length){L.appendChild(el("p","mu","Inga varor än – kom tillbaka snart!"));return}
+  items.forEach(function(it){
+    var c=el("div","card");
+    if(it.imageId){var im=el("img");im.loading="lazy";im.src="/_blob/"+it.imageId;im.alt=it.title||"";c.appendChild(im)}else c.appendChild(el("div","ph"));
+    var b=el("div","b");b.appendChild(el("div",null,it.title));
+    b.appendChild(el("div","price",kr(it.price)));
+    if(it.status==="sold")b.appendChild(el("div","sold","Såld"));
+    c.appendChild(b);c.onclick=function(){openItem(it)};L.appendChild(c)});
+}
+
+function openItem(it){
+  cur=it;$("list").classList.add("hide");$("admin").classList.add("hide");
+  var D=$("detail");D.classList.remove("hide");D.textContent="";
+  var back=el("button","s","← Tillbaka");back.onclick=closeItem;D.appendChild(back);
+  var p=el("div","panel");
+  if(it.imageId){var im=el("img","big");im.src="/_blob/"+it.imageId;im.alt=it.title||"";p.appendChild(im)}
+  p.appendChild(el("h2",null,it.title));
+  p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
+  p.appendChild(el("p",null,it.description||""));
+  if(isAdmin){
+    var tg=el("button","s",it.status==="sold"?"Markera som till salu":"Markera som såld");
+    tg.onclick=function(){db.collection("items").doc(it.id).update({status:it.status==="sold"?"active":"sold"})};
+    var rm=el("button","s","Ta bort");rm.style.marginLeft="8px";
+    rm.onclick=function(){if(confirm("Ta bort varan?")){db.collection("items").doc(it.id).delete().then(closeItem)}};
+    var eb=el("button","s","Redigera");eb.style.marginLeft="8px";
+    eb.onclick=function(){eb.remove();editForm(it,p)};
+    p.appendChild(tg);p.appendChild(eb);p.appendChild(rm);
+  }
+  D.appendChild(p);
+  var m=el("div","panel");m.appendChild(el("h3",null,"Frågor & meddelanden"));
+  var box=el("div");box.id="msgs";m.appendChild(box);
+  if(user&&db){
+    var ta=el("textarea");ta.rows=2;ta.placeholder="Skriv ett meddelande…";ta.maxLength=500;
+    var sb=el("button",null,"Skicka");
+    sb.onclick=function(){var t=ta.value.trim();if(!t)return;sb.disabled=true;
+      db.collection("msgs").doc("m"+Date.now()+"_"+Math.random().toString(36).slice(2,6))
+        .set({itemId:it.id,text:t,from:me,seller:isAdmin,ts:Date.now()}).then(function(){ta.value=""}).catch(function(){alert("Kunde inte skicka.")}).then(function(){sb.disabled=false})};
+    m.appendChild(ta);m.appendChild(sb);
+  }else m.appendChild(el("p","mu","Logga in för att skriva till säljaren."));
+  m.appendChild(el("p","mu","Meddelanden är synliga för alla som har tillgång till sidan."));
+  D.appendChild(m);
+  if(unsubMsg)unsubMsg();
+  if(db)unsubMsg=db.collection("msgs").where("itemId","==",it.id).onSnapshot(function(s){
+    box.textContent="";
+    if(s.empty)box.appendChild(el("p","mu","Inga meddelanden än."));
+    s.docs.map(function(d){return d.data()}).sort(function(a,b){return a.ts-b.ts}).forEach(function(x){
+      var e=el("div","msg"+(x.from===me?" me":""));
+      e.appendChild(el("small",null,(x.seller?"Säljare":"Köpare")+" · "+new Date(x.ts).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"})));
+      e.appendChild(document.createTextNode(x.text||""));box.appendChild(e)})},function(){});
+  window.scrollTo(0,0);
+}
+function editForm(it,p){
+  var w=el("div","panel");
+  var t=el("input");t.value=it.title||"";t.maxLength=80;
+  var pr=el("input");pr.type="number";pr.value=it.price||0;
+  var d=el("textarea");d.rows=4;d.value=it.description||"";d.maxLength=1000;
+  var sv=el("button",null,"Spara ändringar");
+  sv.onclick=function(){db.collection("items").doc(it.id).update({title:t.value.trim(),price:Number(pr.value),description:d.value.trim()}).catch(function(){alert("Kunde inte spara.")})};
+  w.appendChild(t);w.appendChild(pr);w.appendChild(d);w.appendChild(sv);p.appendChild(w)}
+
+function closeItem(){cur=null;if(unsubMsg){unsubMsg();unsubMsg=null}
+  $("detail").classList.add("hide");$("list").classList.remove("hide");if(isAdmin)$("admin").classList.remove("hide")}
+
+function shrink(file){return new Promise(function(res,rej){
+  var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){var s=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    c.toBlob(function(b){URL.revokeObjectURL(u);b?res(b):rej()},"image/jpeg",0.85)};
+  img.onerror=rej;img.src=u})}
+
+$("add").onclick=async function(){
+  var t=$("t").value.trim(),p=$("p").value,d=$("d").value.trim(),f=$("f").files[0],msg=$("addmsg");
+  if(!t||p===""){msg.textContent="Fyll i titel och pris.";return}
+  $("add").disabled=true;msg.textContent="Sparar…";
+  try{
+    var imageId=null;
+    if(f&&assets){var r=await assets.upload(await shrink(f));imageId=r.id}
+    await db.collection("items").doc("i"+Date.now()).set({title:t,price:Number(p),description:d,imageId:imageId,status:"active",ts:Date.now()});
+    $("t").value="";$("p").value="";$("d").value="";$("f").value="";msg.textContent="Publicerad!";
+  }catch(e){msg.textContent="Något gick fel, försök igen."}
+  $("add").disabled=false};
+
+$("ai").onclick=async function(){
+  var f=$("f").files[0],msg=$("addmsg"),btn=$("ai");
+  if(!f){msg.textContent="Välj en bild först.";return}
+  if(!sample){msg.textContent="AI-funktionen är inte tillgänglig här.";return}
+  btn.disabled=true;msg.textContent="Analyserar bilden…";
+  try{
+    var lim=await sample.limits();
+    if(!lim.images){msg.textContent="Bildanalys stöds inte här.";btn.disabled=false;return}
+    var b=await shrink(f);
+    var r=await sample("Du hjälper en privatperson att sälja en begagnad vara. Titta på bilden och svara ENDAST med JSON, utan förklaringar eller kodstaket: {\"title\": kort titel på svenska (max 60 tecken), \"price\": uppskattat rimligt begagnatpris i hela svenska kronor som heltal, \"description\": säljande men ärlig beskrivning på svenska, 2-4 meningar, nämn bara sådant som syns}. Gissa inte märke eller skick om det inte syns.",{images:[b],modelTier:"quick",cache:false});
+    var j=JSON.parse(r.text.replace(/```json|```/g,"").trim());
+    $("t").value=String(j.title||"").slice(0,80);
+    $("p").value=Math.round(Number(j.price)||0);
+    $("d").value=String(j.description||"").slice(0,1000);
+    msg.textContent="Klart! Kontrollera och redigera – priset är bara ett förslag.";
+  }catch(e){msg.textContent="Kunde inte tolka bilden, fyll i manuellt eller försök igen."}
+  btn.disabled=false};
+
+function startItems(){
+  var done=false,tm=setTimeout(function(){if(!done)$("status").textContent="Kunde inte ladda varor."},10000);
+  db.collection("items").orderBy("ts","desc").onSnapshot(function(s){
+    done=true;clearTimeout(tm);$("status").classList.add("hide");
+    items=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+    if(cur){var n=items.filter(function(i){return i.id===cur.id})[0];if(n)openItem(n);else closeItem()}else renderList()
+  },function(){$("status").textContent="Du behöver vara inloggad för att se varorna."})}
+
+renderList();
+(async function(){
+  try{
+    user=await claude.use("user");db=await claude.use("db");assets=await claude.use("assets");sample=await claude.use("sample");
+    if(user){me=await user.id();isAdmin=await user.canEdit()}
+    if(db)startItems();else $("status").textContent="Logga in för att se och köpa varor.";
+    if(isAdmin)$("admin").classList.remove("hide");
+  }catch(e){$("status").textContent="Kunde inte ansluta."}
+})();
+})();
+</script></body></html>

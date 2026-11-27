@@ -1,0 +1,20 @@
+# Operativsystem
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Redigerare
+.vscode/
+.idea/
+*.swp
+*~
+
+# Nedladdade dubbletter av samma export (marknadsplats.zip == marknadsplats(1).zip == marknadsplats(2).zip)
+marknadsplats*.zip
+"Min marknadsplats"*.html
+*.zip
+
+# Lokala hemligheter / data
+.env
+.env.*
+*.local
