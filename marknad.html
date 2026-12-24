@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="1.0.2">
+<meta name="version" content="1.1.0">
 <title>Min marknadsplats</title>
 <style>
 :root{--bg:#eeeae2;--card:#fff;--tx:#1f1d1a;--mu:#6b665e;--ac:#2f6f4f;--acx:#fff;--bd:#bcd9d6;--er:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -22,6 +22,13 @@ button{font:inherit;min-height:44px;touch-action:manipulation;border:0;border-ra
 button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}
 button:disabled{opacity:.55;cursor:default}
 input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);margin:4px 0 12px}
+.sect{font-size:1.15rem;margin:22px 0 6px}
+#admin .sect{margin-top:0}
+.field{margin-bottom:4px}
+.field label{display:block;font-weight:600;margin-bottom:4px;line-height:1.35}
+.field label .mu{font-weight:400;margin-left:6px;font-size:.8rem}
+.mu.warn{color:var(--er);font-weight:600}
+#prev{max-width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid var(--bd);background:var(--bd);margin-top:8px;display:block}
 .panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
 .msg{padding:8px 12px;border-radius:10px;margin:6px 0;max-width:85%;background:var(--bd)}
 .msg.me{margin-left:auto;background:var(--ac);color:var(--acx)}
@@ -41,16 +48,36 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 <div id="status" class="mu">Laddar…</div>
 <div id="stat" class="mu hide"></div>
 <div id="admin" class="panel hide">
-  <h3 style="margin-top:0">Lägg upp en vara</h3>
-  <label>Titel<input id="t" maxlength="80"></label>
-  <label>Pris (kr)<input id="p" type="number" min="0" inputmode="numeric"></label>
-  <label>Kategori<select id="c"></select></label>
-  <label>Plats i förrådet (bara synlig för dig)<input id="pl" list="placelist" maxlength="80" placeholder="t.ex. Förråd A, hylla 3"></label>
-  <label>Beskrivning<textarea id="d" rows="3" maxlength="1000"></textarea></label>
-  <label>Bild<input id="f" type="file" accept="image/*"></label>
+  <h2 class="sect">Lägg upp en vara</h2>
+  <div class="field">
+    <label for="t">Titel</label>
+    <input id="t" maxlength="80" autocomplete="off">
+  </div>
+  <div class="field">
+    <label for="p">Pris (kr)</label>
+    <input id="p" type="number" min="0" step="1" inputmode="numeric">
+  </div>
+  <div class="field">
+    <label for="c">Kategori</label>
+    <select id="c"></select>
+  </div>
+  <div class="field">
+    <label for="pl">Plats i förrådet (bara synlig för dig)</label>
+    <input id="pl" list="placelist" maxlength="80" placeholder="t.ex. Förråd A, hylla 3" autocomplete="off">
+  </div>
+  <div class="field">
+    <label for="d">Beskrivning <span id="dcnt" class="mu">0/1000</span></label>
+    <textarea id="d" rows="5" maxlength="1000" placeholder="Skriv vad varan är, skick, eventuella brister…"></textarea>
+  </div>
+  <div class="field">
+    <label for="f">Bild</label>
+    <input id="f" type="file" accept="image/*">
+    <img id="prev" class="hide" alt="Förhandsvisning av vald bild">
+  </div>
   <button id="add">Publicera vara</button> <span id="addmsg" class="mu"></span>
   <p class="mu" style="margin-bottom:0">Allt sparas lokalt i den här webbläsaren. Ta en säkerhetskopia under “Säkerhetskopiering” längst upp.</p>
 </div>
+<h2 class="sect">Varor till salu</h2>
 <div id="chips" class="chips"></div>
 <div id="list" class="grid"></div>
 <div id="detail" class="hide"></div>
@@ -58,7 +85,7 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 </main>
 <script>
 (function(){
-var VERSION="1.0.2";
+var VERSION="1.1.0";
 var K={items:"marknad.items",msgs:"marknad.msgs",locs:"marknad.locs",me:"marknad.me",lastBackup:"marknad.lastBackup"};
 var user=null,me=null,isAdmin=false,items=[],locs={},msgs=[],cur=null;
 var $=function(i){return document.getElementById(i)};
@@ -206,11 +233,38 @@ function shrink(file){return new Promise(function(res,rej){
 function toDataUrl(blob){return new Promise(function(res,rej){
   var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(blob)})}
 
+/* ---------- formulärhjälp: teckenräknare och bildförhandsvisning ---------- */
+function countChars(){
+  var ta=$("d"),c=$("dcnt");
+  if(!ta||!c)return;
+  var n=ta.value.length,cx=Number(ta.getAttribute("maxlength"))||1000;
+  c.textContent=n+"/"+cx;
+  c.classList.remove("warn");
+  if(n>cx*0.9)c.classList.add("warn");
+}
+function showPreview(){
+  var f=$("f"),im=$("prev");
+  if(!f||!im)return;
+  var file=f.files&&f.files[0];
+  if(!file){im.classList.add("hide");im.removeAttribute("src");return}
+  var u=URL.createObjectURL(file);
+  // Bind bara till den här bilden: ett sent fel från en tidigare fil ska inte
+  // dölja den förhandsvisning som gäller nu.
+  im.onload=function(){URL.revokeObjectURL(u)};
+  im.onerror=function(){URL.revokeObjectURL(u);if(im.src===u)im.classList.add("hide")};
+  im.src=u;im.classList.remove("hide");
+}
+function clearForm(){
+  ["t","p","d","f","c","pl"].forEach(function(i){var e=$(i);if(e)e.value=""});
+  countChars();showPreview();
+}
+
 /* ---------- publicera ---------- */
 $("add").onclick=async function(){
   var t=$("t").value.trim(),p=$("p").value,d=$("d").value.trim(),f=$("f").files[0],msg=$("addmsg");
   if(!t||p===""){msg.textContent="Fyll i titel och pris.";return}
   if(Number(p)<0||isNaN(Number(p))){msg.textContent="Priset måste vara ett tal, 0 eller mer.";return}
+  if(t.length>80){msg.textContent="Titeln får vara högst 80 tecken.";return}
   $("add").disabled=true;msg.textContent="Sparar…";
   var beforeItems=items.slice(),beforeLocs=Object.assign({},locs);
   try{
@@ -220,7 +274,7 @@ $("add").onclick=async function(){
     if(pv)locs[nid]=pv;
     items.push({id:nid,title:t,price:Number(p),description:d,imageId:imageId,category:$("c").value,status:"active",ts:Date.now()});
     if(!saveItems()||!saveLocs()){items=beforeItems;locs=beforeLocs;msg.textContent="Kunde inte spara – försök med en mindre bild.";return}
-    $("t").value="";$("p").value="";$("d").value="";$("f").value="";$("c").value="";$("pl").value="";msg.textContent="Publicerad!";
+    clearForm();msg.textContent="Publicerad!";
     fillPlaces();renderList();
   }catch(e){items=beforeItems;locs=beforeLocs;msg.textContent="Något gick fel, försök igen."}
   $("add").disabled=false};
@@ -297,6 +351,9 @@ function checkStorage(){
 /* ---------- start ---------- */
 [""].concat(cats).forEach(function(c){var o=el("option",null,c||"Välj kategori");o.value=c;$("c").appendChild(o)});
 renderList();
+countChars();
+$("d").addEventListener("input",countChars);
+$("f").addEventListener("change",showPreview);
 try{
   if(!checkStorage()){fatal("Den här webbläsaren tillåter inte lokal lagring. Prova en annan webbläsare, eller öppna sidan från en riktig fil i stället för i en privat flik.");}
   else{

@@ -42,13 +42,15 @@ class El {
   remove() { this.parent?.removeChild(this); }
   setAttribute(k, v) { this.attributes[k] = String(v); }
   getAttribute(k) { return this.attributes[k]; }
+  removeAttribute(k) { delete this.attributes[k]; }
   addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
   click() { if (this.onclick) this.onclick({ preventDefault() {} }); (this.listeners.click || []).forEach(f => f({ preventDefault() {} })); }
   get textContent() { return this.children.length ? this.children.map(c => c.textContent).join("") : this._text; }
   set textContent(v) { this.children = []; this._text = v == null ? "" : String(v); }
   text() { return this._text + " " + this.children.map(c => c.text()).join(" "); }
   get value() { return CONTAINER.has(this.tagName) ? this._value : (this._value ?? this._text); }
-  set value(v) { this._value = v == null ? "" : String(v); if (!CONTAINER.has(this.tagName)) this._text = this._value; }
+  // Bara riktiga inmatningsfält påverkas av value (img/div ska behålla sitt innehåll)
+  set value(v) { this._value = v == null ? "" : String(v); if (["INPUT", "TEXTAREA", "SELECT"].includes(this.tagName)) this._text = this._value; }
   get files() { return this._files; }
   set files(v) { this._files = v; }
 }
@@ -62,7 +64,16 @@ const doc = {
   body: new El("body"), documentElement: new El("html"),
   querySelector: () => null,
 };
-for (const id of htmlIds) { if (!reg[id]) { const e = new El(TAG_FOR[id] || "div"); e.id = id; reg[id] = e; } }
+// Skapa elementen från HTML:ens riktiga tagg, id och class-attribut
+for (const m of html.matchAll(/<(\w+)([^>]*\bid="([^"]+)"[^>]*)>/g)) {
+  const id = m[3];
+  if (reg[id]) continue;
+  const e = new El(m[1]);
+  e.id = id;
+  const cls = /class="([^"]*)"/.exec(m[2]);
+  if (cls) e.className = cls[1];
+  reg[id] = e;
+}
 
 let storage = (() => {
   const m = new Map();
@@ -191,6 +202,37 @@ ok("hyllplats borta", Object.keys(JSON.parse(storage.getItem("marknad.locs"))).l
 ok("meddelanden borta", JSON.parse(storage.getItem("marknad.msgs")).length === 0);
 ok("tillbaka till listan", reg.detail.classList.contains("hide") && !reg.list.classList.contains("hide"));
 
+console.log("\n=== 8. Formuläret: rubriker, räknare och förhandsvisning ===");
+run();
+const sect = (html.match(/<h2 class="sect">([^<]+)/g) || []).map(s => s.replace(/.*>/, ""));
+ok("rubriken 'Lägg upp en vara'", sect.includes("Lägg upp en vara"), sect.join(" | "));
+ok("rubriken 'Varor till salu'", sect.includes("Varor till salu"));
+ok("varje fält har en <label for>", /<label for="t">Titel<\/label>/.test(html) && /<label for="d">Beskrivning/.test(html));
+ok("teckenräknare finns", !!reg.dcnt);
+ok("räknaren börjar på 0/1000", /0\/1000/.test(reg.dcnt.textContent), reg.dcnt.textContent);
+reg.d.value = "Hej";
+reg.d.listeners.input.forEach(fn => fn());
+ok("räknaren uppdateras", /3\/1000/.test(reg.dcnt.textContent), reg.dcnt.textContent);
+reg.d.value = "x".repeat(950);
+reg.d.listeners.input.forEach(fn => fn());
+ok("räknaren varnar nära gränsen", reg.dcnt.classList.contains("warn"), reg.dcnt.textContent);
+ok("förhandsvisningselement finns", !!reg.prev);
+ok("förhandsvisning gömd från start (HTML)", /id="prev" class="hide"/.test(html));
+reg.f.files = [{ name: "a.jpg", type: "image/jpeg" }];
+reg.f.listeners.change.forEach(fn => fn());
+ok("förhandsvisning syns när bild valts", !reg.prev.classList.contains("hide"));
+ok("förhandsvisning har en källa", !!(reg.prev.src || reg.prev.attributes.src), String(reg.prev.src || reg.prev.attributes.src).slice(0, 20));
+reg.t.value = "Ny vara"; reg.p.value = "1"; reg.c.value = ""; reg.d.value = "x".repeat(50);
+await reg.add.onclick();
+await new Promise(r => setTimeout(r, 40));
+ok("publicering rensar räknaren", /0\/1000/.test(reg.dcnt.textContent), reg.dcnt.textContent);
+reg.f.files = []; reg.f.listeners.change.forEach(fn => fn());
+ok("förhandsvisning döljs när bilden tas bort", reg.prev.classList.contains("hide"), JSON.stringify(reg.prev.className));
+
+console.log("\n=== 9. Maxtitel skyddas ===");
+reg.t.value = "x".repeat(200); reg.p.value = "5";
+await reg.add.onclick();
+ok("titeln kapas till högst 80 tecken", /högst 80/.test(reg.addmsg.textContent), reg.addmsg.textContent);
 console.log("\n" + "=".repeat(40));
 console.log(failures === 0 ? "ALLA TESTER GICK IGENOM" : `${failures} TEST MISSLYCKADES`);
 process.exit(failures ? 1 : 0);

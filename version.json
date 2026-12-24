@@ -1,12 +1,28 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.0.2",
+    "version":  "1.1.0",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.0.2"
+                      "marknad.html":  "1.1.0"
                   },
     "history":  [
+                    {
+                        "version":  "1.1.0",
+                        "type":  "minor",
+                        "date":  "2026-12-24",
+                        "summary":  "Formular med rubriker, teckenraknare och bildforhandsvisning",
+                        "changes":  [
+                                        "feat: tydliga sektionsrubriker (Lagg upp en vara, Varor till salu)",
+                                        "feat: eget faltblock per uppgift med label-for-koppling",
+                                        "feat: teckenraknare for beskrivningen som varnar nara gransen",
+                                        "feat: forhandsvisning av vald bild innan publicering",
+                                        "feat: langre beskrivningsruta med hjalptext",
+                                        "feat: skydd mot titlar over 80 tecken",
+                                        "fix: sen bildfel kunde dolja en giltig forhandsvisning",
+                                        "chore: dubbletter och zip-filer i rot bortstadade, referensbild i docs/"
+                                    ]
+                    },
                     {
                         "version":  "1.0.2",
                         "type":  "patch",

@@ -17,6 +17,26 @@ Hjälpskriptet `release.ps1` kontrollerar att de stämmer.
 
 ---
 
+## [1.1.0] — 2026-12-24
+
+Formuläret enligt referensbilden (`docs/referens-formular.png`), plus städning av mappen.
+
+### Tillagt
+- **Tydliga sektionsrubriker**: "Lägg upp en vara" och "Varor till salu" som egna `<h2>`, i stället för en liten rubrik inuti panelen.
+- **Eget fältblock per uppgift**: varje etikett står ovanför sitt fält, kopplad med `<label for>` så att klick på etiketten fokuserar fältet och skärmläsare läser rätt. Förut låg fältet inuti etiketten utan luft.
+- **Teckenräknare** under beskrivningen (`0/1000`), som varnar i rött när man närmar sig gränsen.
+- **Förhandsvisning av vald bild**, så man ser vad man lägger upp innan man publicerar.
+- **Längre beskrivningsruta** (5 rader) med hjälptext om vad som är bra att skriva.
+- Skydd mot titlar över 80 tecken, med tydligt besked.
+
+### Rättat
+- En sen men misslyckad bildinläsning kunde dölja en giltig förhandsvisning.
+- Testharnesket slutade läsa `class`-attribut och `removeAttribute`, vilket gjorde att 44 tester i stället för ett fåtal kördes på felaktig grund.
+
+### Städat
+- Dubbletterna i rot (`Min marknadsplats*.html` och `marknadsplats*.zip`) är borta efter att ha verifierats byte-identiska med `legacy/`-filerna, som ligger kvar oförändrade.
+- Skärmdumpen som referens finns nu som `docs/referens-formular.png`.
+
 ## [1.0.2] — 2026-12-24
 
 Rättar teckenkodningen i filen och två fel som bara visade sig vid återställning.
