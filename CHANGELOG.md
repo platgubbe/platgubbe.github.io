@@ -17,6 +17,11 @@ Hjälpskriptet `release.ps1` kontrollerar att de stämmer.
 
 ---
 
+## [1.1.1] — 2026-12-24
+
+### Rättat
+- **Webbläsaren kunde visa en gammal kopia av sidan** efter en uppdatering. Webbläsare cachar lokala `file://`-sidor, så förhandsvisningen kunde visa 1.0.2 fast filen på disken var 1.1.0. Sidan har nu `no-cache`/`no-store`-taggar, så du alltid ser den senaste versionen.
+
 ## [1.1.0] — 2026-12-24
 
 Formuläret enligt referensbilden (`docs/referens-formular.png`), plus städning av mappen.
