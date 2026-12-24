@@ -1,0 +1,70 @@
+# Ändringslogg
+
+Alla viktiga ändringar i projektet dokumenteras här.
+
+Formatet följer [Semantic Versioning](https://semver.org/lang/sv/) (`MAJOR.MINOR.PATCH`)
+och strukturen i [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/).
+
+## Versioneringsregler
+
+- **MAJOR** — ändring som bryter mot tidigare användning (t.ex. ny lagringsplats som gör att gamla data inte läses, eller ändrat exportformat för säkerhetskopia).
+- **MINOR** — ny funktion som är bakåtkompatibel (ny knapp, nytt filter, sortering).
+- **PATCH** — felrättningar och små förbättringar utan ny funktion.
+
+Utöver `version.json` finns versionen på tre ställen som ska hållas i takt:
+`<meta name="version">` och `var VERSION` i `marknad.html`, samt `version` i `version.json`.
+Hjälpskriptet `release.ps1` kontrollerar att de stämmer.
+
+---
+
+## [1.0.1] — 2026-12-24
+
+Fyra fel som hittades i granskning av 1.0.0.
+
+### Rättat
+- **Säkerhetskopia kunde inte läsas in.** `restoreBackup()` skrev till ett element som inte fanns (`stat`), vilket kastade ett fel efter att data sparats. Resultatet var att listan aldrig ritades om — det såg ut som att återställningen misslyckats — och att felaktiga filer gav *ingen* felåterkoppling alls.
+- **Redigera kunde skriva sönder en vara.** Fälten skrevs in i objektet *innan* titeln validerades. Tryckte man "Spara" med tom titel kunde följande handling spara en tom titel, och ett tomt prisfält blev `0 kr`.
+- **Knapparna Redigera / Ta bort / Såld blev helbredda på mobil** och hamnade under en osynlig rad, så det var lätt att trycka fel.
+- **"Såld" visades som sparat** även när det inte kunde sparas (t.ex. fullt lagringsutrymme).
+
+### Tillagt
+- Inlästa säkerhetskopior valideras nu: poster utan `id`/`title` slängs, meddelanden och hyllplatser som inte hör till en vara ignoreras, och `locs` normaliseras.
+- Panelen visar datum för senaste säkerhetskopia och antal varor.
+- Statusrad som bekräftar återställning.
+
+## [1.0.0] — 2026-12-24
+
+Första fristående versionen. **Brytande:** sidan kräver inte längre claude.ai.
+
+### Ändrat (brytande)
+- Ersätter `claude.use("user" | "db" | "assets" | "sample")` med `localStorage`. Varor, meddelanden och hyllplatser lagras som JSON under nycklarna `marknad.items`, `marknad.msgs`, `marknad.locs` och `marknad.me`.
+- Bilderna krymps fortfarande till max 1200 px JPEG men sparas som data-URL i stället för som blob-id.
+- AI-funktionen "✨ Fyll i från bild" är **borttagen** på begäran.
+
+### Tillagt
+- Säkerhetskopiering: ladda ner och läs in hela innehållet som JSON-fil.
+- Rullar tillbaka i minnet om lagringsutrymmet tar slut, så inget halvskrivet sparas.
+- "Rensa alla meddelanden" för en vara.
+- Radering av en vara städar även dess meddelanden och hyllplats.
+
+### Bevarat
+- Kategorier med filter-chips, hyllplatser, platsfilter, såld-markering, redigera, radera, meddelanden, ljust/mörkt tema och mobil-layout.
+
+## [0.1.0] — 2026-11-29
+
+`legacy/marknad-0.1.0.html` — originalexport, arkiverad oförändrad.
+
+### Tillagt
+- Kategorier (Hem & hushåll, Kläder, Trädgård, Verktyg) med filter-chips.
+- Intern hyllplats per vara, synlig enbart för ägaren, med platsfilter.
+
+### Ändrat
+- Chefsroll kontrolleras med `user.isOwner()` i stället för `user.canEdit()`.
+
+## [0.0.0] — 2026-11-27
+
+`legacy/marknad-0.0.0.html` — äldsta sparade exporten, arkiverad oförändrad.
+
+### Tillagt
+- Lista varor, lägga upp vara, redigera, markera såld, meddelanden mellan köpare och säljare, bildkrympning i webbläsaren.
+- AI-förslag från bild (krävde claude.ai).

@@ -9,12 +9,16 @@ desktop.ini
 *.swp
 *~
 
-# Nedladdade dubbletter av samma export (marknadsplats.zip == marknadsplats(1).zip == marknadsplats(2).zip)
-marknadsplats*.zip
-"Min marknadsplats"*.html
+# Nedladdade dubbletter av samma export
+# (marknadsplats.zip == marknadsplats(1).zip == marknadsplats(2).zip,
+#  Min marknadsplats*.html är samma fil som legacy/marknad-0.1.0.html)
 *.zip
+Min marknadsplats*.html
 
-# Lokala hemligheter / data
+# men originalen i legacy/ ska vara versionshanterade
+!legacy/
+
+# Lokala hemligheter
 .env
 .env.*
 *.local
