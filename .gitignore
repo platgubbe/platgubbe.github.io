@@ -22,3 +22,7 @@ Min marknadsplats*.html
 .env
 .env.*
 *.local
+
+# Referensbilder som ligger på skrivbordet
+# (samma bild finns versionshanterad som docs/referens-formular.png)
+Screenshot*.png
