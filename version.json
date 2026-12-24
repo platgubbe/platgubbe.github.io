@@ -1,63 +1,76 @@
-{
-  "name": "min-marknadsplats",
-  "version": "1.0.1",
-  "description": "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
-  "releaseDate": "2026-12-24",
-  "artifacts": {
-    "marknad.html": "1.0.1"
-  },
-  "history": [
-    {
-      "version": "1.0.1",
-      "type": "patch",
-      "date": "2026-12-24",
-      "summary": "Rättar fyra fel som hittades i granskning av 1.0.0",
-      "changes": [
-        "fix: säkerhetskopia kunde inte läsas in (pekade på ett element som inte fanns) och gav ingen felåterkoppling",
-        "fix: redigera kunde spara tom titel eller 0 kr om valideringen misslyckades",
-        "fix: knapparna Redigera/Ta bort/Såld blev helbredda och hamnade fel på mobil",
-        "fix: 'såld' visades som sparat även när det inte sparats",
-        "feat: validering av data vid inläsning av säkerhetskopia",
-        "feat: visar datum för senaste säkerhetskopia",
-        "feat: statusrad för återställning"
-      ]
-    },
-    {
-      "version": "1.0.0",
-      "type": "major",
-      "date": "2026-12-24",
-      "summary": "Första fristående versionen — bryter mot claude.ai-beroendet",
-      "changes": [
-        "feat!: ersätter claude.use()-API med localStorage (varor, bilder, meddelanden, hyllplatser)",
-        "feat!: tar bort AI-funktionen 'Fyll i från bild' på begäran",
-        "feat: säkerhetskopiering till och från JSON-fil",
-        "feat: bilder lagras som data-URL i stället för blob-id",
-        "feat: rullar tillbaka state om lagringsutrymmet tar slut",
-        "feat: radering städar även meddelanden och hyllplats"
-      ]
-    },
-    {
-      "version": "0.1.0",
-      "type": "minor",
-      "date": "2026-11-29",
-      "note": "Arkiverad originalexport från claude.ai — legacy/marknad-0.1.0.html",
-      "summary": "Kategorier, filter-chips och hyllplatser",
-      "changes": [
-        "feat: kategorier med filter-chips",
-        "feat: intern hyllplats per vara (endast ägaren ser den)",
-        "chore: chefsroll via isOwner() i stället för canEdit()"
-      ]
-    },
-    {
-      "version": "0.0.0",
-      "type": "minor",
-      "date": "2026-11-27",
-      "note": "Arkiverad originalexport från claude.ai — legacy/marknad-0.0.0.html",
-      "summary": "Ursprunglig version",
-      "changes": [
-        "feat: lista varor, lägg upp, redigera, markera såld, meddelanden, bilder",
-        "feat: AI-förslag från bild via claude.ai"
-      ]
-    }
-  ]
+﻿{
+    "name":  "min-marknadsplats",
+    "version":  "1.0.2",
+    "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
+    "releaseDate":  "2026-12-24",
+    "artifacts":  {
+                      "marknad.html":  "1.0.2"
+                  },
+    "history":  [
+                    {
+                        "version":  "1.0.2",
+                        "type":  "patch",
+                        "date":  "2026-12-24",
+                        "summary":  "Rattar teckenkodningen i filen och tva fel vid aterstallning av sakerhetskopia",
+                        "changes":  [
+                                        "fix: marknad.html sparades dubbelkodad sa att a, a, o och emoji visades som skrap i webblasaren",
+                                        "fix: efter aterstallning av sakerhetskopia kunde ett kvarvarande kategorifilter gora listan tom",
+                                        "fix: aterstallning lamnade kvar den oppna detaljvyn",
+                                        "fix: lagringsfel i localStorage kunde kasta undantag i stallet for att ge ett meddelande",
+                                        "feat: aterstallning atergar alltid till ett rent listlaege"
+                                    ]
+                    },
+                    {
+                        "version":  "1.0.1",
+                        "type":  "patch",
+                        "date":  "2026-12-24",
+                        "summary":  "Rättar fyra fel som hittades i granskning av 1.0.0",
+                        "changes":  [
+                                        "fix: säkerhetskopia kunde inte läsas in (pekade på ett element som inte fanns) och gav ingen felåterkoppling",
+                                        "fix: redigera kunde spara tom titel eller 0 kr om valideringen misslyckades",
+                                        "fix: knapparna Redigera/Ta bort/Såld blev helbredda och hamnade fel på mobil",
+                                        "fix: \u0027såld\u0027 visades som sparat även när det inte sparats",
+                                        "feat: validering av data vid inläsning av säkerhetskopia",
+                                        "feat: visar datum för senaste säkerhetskopia",
+                                        "feat: statusrad för återställning"
+                                    ]
+                    },
+                    {
+                        "version":  "1.0.0",
+                        "type":  "major",
+                        "date":  "2026-12-24",
+                        "summary":  "Första fristående versionen — bryter mot claude.ai-beroendet",
+                        "changes":  [
+                                        "feat!: ersätter claude.use()-API med localStorage (varor, bilder, meddelanden, hyllplatser)",
+                                        "feat!: tar bort AI-funktionen \u0027Fyll i från bild\u0027 på begäran",
+                                        "feat: säkerhetskopiering till och från JSON-fil",
+                                        "feat: bilder lagras som data-URL i stället för blob-id",
+                                        "feat: rullar tillbaka state om lagringsutrymmet tar slut",
+                                        "feat: radering städar även meddelanden och hyllplats"
+                                    ]
+                    },
+                    {
+                        "version":  "0.1.0",
+                        "type":  "minor",
+                        "date":  "2026-11-29",
+                        "note":  "Arkiverad originalexport från claude.ai — legacy/marknad-0.1.0.html",
+                        "summary":  "Kategorier, filter-chips och hyllplatser",
+                        "changes":  [
+                                        "feat: kategorier med filter-chips",
+                                        "feat: intern hyllplats per vara (endast ägaren ser den)",
+                                        "chore: chefsroll via isOwner() i stället för canEdit()"
+                                    ]
+                    },
+                    {
+                        "version":  "0.0.0",
+                        "type":  "minor",
+                        "date":  "2026-11-27",
+                        "note":  "Arkiverad originalexport från claude.ai — legacy/marknad-0.0.0.html",
+                        "summary":  "Ursprunglig version",
+                        "changes":  [
+                                        "feat: lista varor, lägg upp, redigera, markera såld, meddelanden, bilder",
+                                        "feat: AI-förslag från bild via claude.ai"
+                                    ]
+                    }
+                ]
 }

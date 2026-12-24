@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="1.0.1">
+<meta name="version" content="1.0.2">
 <title>Min marknadsplats</title>
 <style>
 :root{--bg:#eeeae2;--card:#fff;--tx:#1f1d1a;--mu:#6b665e;--ac:#2f6f4f;--acx:#fff;--bd:#bcd9d6;--er:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -36,20 +36,20 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
 @media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:300px}input[type=file]{padding:8px}}
 </style></head><body>
-<header><h1>Ã°Å¸â€ºÂÃ¯Â¸Â Min marknadsplats</h1><div id="top"><a class="ver" id="ver" href="#" title="Sida med information om lagring och sÃƒÂ¤kerhetskopiering"></a></div></header>
+<header><h1>🛍️ Min marknadsplats</h1><div id="top"><a class="ver" id="ver" href="#" title="Sida med information om lagring och säkerhetskopiering"></a></div></header>
 <main>
-<div id="status" class="mu">LaddarÃ¢â‚¬Â¦</div>
+<div id="status" class="mu">Laddar…</div>
 <div id="stat" class="mu hide"></div>
 <div id="admin" class="panel hide">
-  <h3 style="margin-top:0">LÃƒÂ¤gg upp en vara</h3>
+  <h3 style="margin-top:0">Lägg upp en vara</h3>
   <label>Titel<input id="t" maxlength="80"></label>
   <label>Pris (kr)<input id="p" type="number" min="0" inputmode="numeric"></label>
   <label>Kategori<select id="c"></select></label>
-  <label>Plats i fÃƒÂ¶rrÃƒÂ¥det (bara synlig fÃƒÂ¶r dig)<input id="pl" list="placelist" maxlength="80" placeholder="t.ex. FÃƒÂ¶rrÃƒÂ¥d A, hylla 3"></label>
+  <label>Plats i förrådet (bara synlig för dig)<input id="pl" list="placelist" maxlength="80" placeholder="t.ex. Förråd A, hylla 3"></label>
   <label>Beskrivning<textarea id="d" rows="3" maxlength="1000"></textarea></label>
   <label>Bild<input id="f" type="file" accept="image/*"></label>
   <button id="add">Publicera vara</button> <span id="addmsg" class="mu"></span>
-  <p class="mu" style="margin-bottom:0">Allt sparas lokalt i den hÃƒÂ¤r webblÃƒÂ¤saren. Ta en sÃƒÂ¤kerhetskopia under Ã¢â‚¬Å“SÃƒÂ¤kerhetskopieringÃ¢â‚¬Â lÃƒÂ¤ngst upp.</p>
+  <p class="mu" style="margin-bottom:0">Allt sparas lokalt i den här webbläsaren. Ta en säkerhetskopia under “Säkerhetskopiering” längst upp.</p>
 </div>
 <div id="chips" class="chips"></div>
 <div id="list" class="grid"></div>
@@ -58,19 +58,22 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 </main>
 <script>
 (function(){
-var VERSION="1.0.1";
+var VERSION="1.0.2";
 var K={items:"marknad.items",msgs:"marknad.msgs",locs:"marknad.locs",me:"marknad.me",lastBackup:"marknad.lastBackup"};
 var user=null,me=null,isAdmin=false,items=[],locs={},msgs=[],cur=null;
 var $=function(i){return document.getElementById(i)};
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-var cats=["Hem & hushÃƒÂ¥ll","KlÃƒÂ¤der","TrÃƒÂ¤dgÃƒÂ¥rd","Verktyg"],filter="",pfilter="";
+var cats=["Hem & hushåll","Kläder","Trädgård","Verktyg"],filter="",pfilter="";
 
 /* ---------- lagring (localStorage) ---------- */
 function read(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
-function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){
-  var full="QuotaExceededError"===e.name||"NS_ERROR_DOM_QUOTA_REACHED"===e.name;
-  alert(full?"Lagringsutrymmet ÃƒÂ¤r fullt. Ta bort nÃƒÂ¥gra bilder eller varor och fÃƒÂ¶rsÃƒÂ¶k igen.":"Kunde inte spara i webblÃƒÂ¤saren (tillfÃƒÂ¤lligt lagringslÃƒÂ¤ge?). Ãƒâ€“ppna filen igen frÃƒÂ¥n disken.");
-  return false}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){storeError(e);return false}}
+var lastStoreErr=null;
+function storeError(e){
+  lastStoreErr=e;
+  var full=e&&("QuotaExceededError"===e.name||"NS_ERROR_DOM_QUOTA_REACHED"===e.name||22===e.code);
+  try{alert(full?"Lagringsutrymmet är fullt. Ta bort några bilder eller varor och försök igen.":"Kunde inte spara i webbläsaren. Prova att ta en säkerhetskopia och öppna filen igen från disken.")}catch(_){}
+}
 function load(){
   items=read(K.items,[]);locs=read(K.locs,{});msgs=read(K.msgs,[]);me=read(K.me,null);
   if(!me){me="u"+Date.now()+"_"+Math.random().toString(36).slice(2,7);write(K.me,me)}
@@ -80,13 +83,13 @@ function saveItems(){return write(K.items,items)}
 function saveMsgs(){return write(K.msgs,msgs)}
 function saveLocs(){return write(K.locs,locs)}
 
-/* ---------- hjÃƒÂ¤lpare ---------- */
+/* ---------- hjälpare ---------- */
 function placeList(){var m={};Object.keys(locs).forEach(function(k){if(locs[k])m[locs[k]]=1});return Object.keys(m).sort()}
 function fillPlaces(){var dl=$("placelist");dl.textContent="";placeList().forEach(function(p){var o=el("option");o.value=p;dl.appendChild(o)})}
 function drawChips(){var C=$("chips");C.textContent="";
   [""].concat(cats).forEach(function(c){var b=el("button",c===filter?"on":"s",c||"Alla");b.onclick=function(){filter=c;renderList()};C.appendChild(b)});
   if(isAdmin){var ps=placeList();if(ps.indexOf(pfilter)<0)pfilter="";
-    if(ps.length){var s=el("select");s.style.cssText="width:auto;margin:0;min-height:36px";var o0=el("option",null,"Ã°Å¸â€œÂ Alla platser");o0.value="";s.appendChild(o0);
+    if(ps.length){var s=el("select");s.style.cssText="width:auto;margin:0;min-height:36px";var o0=el("option",null,"📍 Alla platser");o0.value="";s.appendChild(o0);
       ps.forEach(function(p){var o=el("option",null,p);o.value=p;s.appendChild(o)});s.value=pfilter;
       s.onchange=function(){pfilter=s.value;renderList()};C.appendChild(s)}}}
 function kr(n){return Number(n||0).toLocaleString("sv-SE")+" kr"}
@@ -96,15 +99,15 @@ function renderList(){
   var L=$("list");L.textContent="";
   drawChips();
   var vis=items.filter(function(i){return (!filter||i.category===filter)&&(!pfilter||locs[i.id]===pfilter)});
-  if(!vis.length){L.appendChild(el("p","mu",items.length?"Inga varor i den hÃƒÂ¤r kategorin.":"Inga varor ÃƒÂ¤n Ã¢â‚¬â€œ kom tillbaka snart!"));return}
+  if(!vis.length){L.appendChild(el("p","mu",items.length?"Inga varor i den här kategorin.":"Inga varor än – kom tillbaka snart!"));return}
   vis.forEach(function(it){
     var c=el("div","card");
     if(it.imageId){var im=el("img");im.loading="lazy";im.src=it.imageId;im.alt=it.title||"";c.appendChild(im)}else c.appendChild(el("div","ph"));
     var b=el("div","b");b.appendChild(el("div",null,it.title));
     if(it.category)b.appendChild(el("span","tag",it.category));
-    if(isAdmin&&locs[it.id])b.appendChild(el("div","mu","Ã°Å¸â€œÂ "+locs[it.id]));
+    if(isAdmin&&locs[it.id])b.appendChild(el("div","mu","📍 "+locs[it.id]));
     b.appendChild(el("div","price",kr(it.price)));
-    if(it.status==="sold")b.appendChild(el("div","sold","SÃƒÂ¥ld"));
+    if(it.status==="sold")b.appendChild(el("div","sold","Såld"));
     c.appendChild(b);c.onclick=function(){openItem(it)};L.appendChild(c)});
 }
 
@@ -112,16 +115,16 @@ function renderList(){
 function openItem(it){
   cur=it;$("list").classList.add("hide");$("chips").classList.add("hide");$("admin").classList.add("hide");
   var D=$("detail");D.classList.remove("hide");D.textContent="";
-  var back=el("button","s","Ã¢â€ Â Tillbaka");back.onclick=closeItem;D.appendChild(back);
+  var back=el("button","s","← Tillbaka");back.onclick=closeItem;D.appendChild(back);
   var p=el("div","panel");
   if(it.imageId){var im=el("img","big");im.src=it.imageId;im.alt=it.title||"";p.appendChild(im)}
   p.appendChild(el("h2",null,it.title));
   if(it.category)p.appendChild(el("span","tag",it.category));
-  if(isAdmin)p.appendChild(el("div","mu","Ã°Å¸â€œÂ "+(locs[it.id]||"Ingen plats angiven")));
-  p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" Ã‚Â· SÃƒÂ¥ld":"")));
+  if(isAdmin)p.appendChild(el("div","mu","📍 "+(locs[it.id]||"Ingen plats angiven")));
+  p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
   p.appendChild(el("p",null,it.description||""));
   if(isAdmin){
-    var tg=el("button","s",it.status==="sold"?"Markera som till salu":"Markera som sÃƒÂ¥ld");
+    var tg=el("button","s",it.status==="sold"?"Markera som till salu":"Markera som såld");
     tg.onclick=function(){var old=it.status;it.status=it.status==="sold"?"active":"sold";
       if(saveItems())openItem(it);else{it.status=old;openItem(it)}};
     var rm=el("button","s","Ta bort");rm.style.marginLeft="8px";
@@ -137,20 +140,20 @@ function openItem(it){
     p.appendChild(bar);
   }
   D.appendChild(p);
-  var m=el("div","panel");m.appendChild(el("h3",null,"FrÃƒÂ¥gor & meddelanden"));
+  var m=el("div","panel");m.appendChild(el("h3",null,"Frågor & meddelanden"));
   var box=el("div");box.id="msgs";m.appendChild(box);
-  var ta=el("textarea");ta.rows=2;ta.placeholder="Skriv ett meddelandeÃ¢â‚¬Â¦";ta.maxLength=500;
+  var ta=el("textarea");ta.rows=2;ta.placeholder="Skriv ett meddelande…";ta.maxLength=500;
   var sb=el("button",null,"Skicka");
   sb.onclick=function(){var t=ta.value.trim();if(!t)return;
     msgs.push({id:"m"+Date.now()+"_"+Math.random().toString(36).slice(2,6),itemId:it.id,text:t,from:me,seller:isAdmin,ts:Date.now()});
     if(saveMsgs()){ta.value="";drawMsgs(box,it.id)}else msgs.pop()};
   m.appendChild(ta);m.appendChild(sb);
   if(isAdmin){var cl=el("button","s","Rensa alla meddelanden");cl.style.marginLeft="8px";
-    cl.onclick=function(){if(confirm("Ta bort alla meddelanden fÃƒÂ¶r den hÃƒÂ¤r varan?")){
+    cl.onclick=function(){if(confirm("Ta bort alla meddelanden för den här varan?")){
       msgs=msgs.filter(function(x){return x.itemId!==it.id});
       if(saveMsgs())drawMsgs(box,it.id)}};
     m.appendChild(cl)}
-  m.appendChild(el("p","mu","Meddelandena sparas bara lokalt i den hÃƒÂ¤r webblÃƒÂ¤saren."));
+  m.appendChild(el("p","mu","Meddelandena sparas bara lokalt i den här webbläsaren."));
   D.appendChild(m);
   drawMsgs($("msgs"),it.id);
   window.scrollTo(0,0);
@@ -158,10 +161,10 @@ function openItem(it){
 function drawMsgs(box,itemId){
   if(!box)return;box.textContent="";
   var list=msgs.filter(function(x){return x.itemId===itemId}).sort(function(a,b){return a.ts-b.ts});
-  if(!list.length){box.appendChild(el("p","mu","Inga meddelanden ÃƒÂ¤n."));return}
+  if(!list.length){box.appendChild(el("p","mu","Inga meddelanden än."));return}
   list.forEach(function(x){
     var e=el("div","msg"+(x.from===me?" me":""));
-    e.appendChild(el("small",null,(x.seller?"SÃƒÂ¤ljare":"KÃƒÂ¶pare")+" Ã‚Â· "+new Date(x.ts).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"})));
+    e.appendChild(el("small",null,(x.seller?"Säljare":"Köpare")+" · "+new Date(x.ts).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"})));
     e.appendChild(document.createTextNode(x.text||""));box.appendChild(e)});
 }
 function editForm(it,p){
@@ -170,23 +173,28 @@ function editForm(it,p){
   var pr=el("input");pr.type="number";pr.min="0";pr.value=it.price||0;
   var d=el("textarea");d.rows=4;d.value=it.description||"";d.maxLength=1000;
   var cs=el("select");[""].concat(cats).forEach(function(c){var o=el("option",null,c||"Ingen kategori");o.value=c;cs.appendChild(o)});cs.value=it.category||"";
-  var pl=el("input");pl.setAttribute("list","placelist");pl.placeholder="Plats i fÃƒÂ¶rrÃƒÂ¥det, t.ex. FÃƒÂ¶rrÃƒÂ¥d A, hylla 3";pl.maxLength=80;pl.value=locs[it.id]||"";
-  var sv=el("button",null,"Spara ÃƒÂ¤ndringar");
+  var pl=el("input");pl.setAttribute("list","placelist");pl.placeholder="Plats i förrådet, t.ex. Förråd A, hylla 3";pl.maxLength=80;pl.value=locs[it.id]||"";
+  var sv=el("button",null,"Spara ändringar");
   sv.onclick=function(){var v=pl.value.trim(),nt=t.value.trim(),np=pr.value===""?NaN:Number(pr.value);
-    if(!nt){alert("Titel fÃƒÂ¥r inte vara tom.");return}
-    if(isNaN(np)||np<0){alert("Priset mÃƒÂ¥ste vara ett tal, 0 eller mer.");return}
+    if(!nt){alert("Titel får inte vara tom.");return}
+    if(isNaN(np)||np<0){alert("Priset måste vara ett tal, 0 eller mer.");return}
     it.title=nt;it.category=cs.value;it.price=np;it.description=d.value.trim();
     if(v)locs[it.id]=v;else delete locs[it.id];
     if(saveItems()&&saveLocs()){fillPlaces();w.remove();openItem(it)}else alert("Kunde inte spara.")};
   w.appendChild(el("label",null,"Titel"));w.appendChild(t);
   w.appendChild(el("label",null,"Pris (kr)"));w.appendChild(pr);
   w.appendChild(el("label",null,"Kategori"));w.appendChild(cs);
-  w.appendChild(el("label",null,"Plats i fÃƒÂ¶rrÃƒÂ¥det"));w.appendChild(pl);
+  w.appendChild(el("label",null,"Plats i förrådet"));w.appendChild(pl);
   w.appendChild(el("label",null,"Beskrivning"));w.appendChild(d);w.appendChild(sv);p.appendChild(w)}
 
-function closeItem(){cur=null;if(filter&&!isAdmin)filter="";
+function closeItem(){cur=null;
   $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");
   if(isAdmin)$("admin").classList.remove("hide");renderList()}
+
+/* Tillbaka till ett rent listläge, t.ex. efter återställning av säkerhetskopia */
+function showList(){cur=null;filter="";pfilter="";
+  $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");
+  if(isAdmin)$("admin").classList.remove("hide");fillPlaces();renderList()}
 
 /* ---------- bild: krymp till max 1200 px JPEG ---------- */
 function shrink(file){return new Promise(function(res,rej){
@@ -202,8 +210,8 @@ function toDataUrl(blob){return new Promise(function(res,rej){
 $("add").onclick=async function(){
   var t=$("t").value.trim(),p=$("p").value,d=$("d").value.trim(),f=$("f").files[0],msg=$("addmsg");
   if(!t||p===""){msg.textContent="Fyll i titel och pris.";return}
-  if(Number(p)<0||isNaN(Number(p))){msg.textContent="Priset mÃƒÂ¥ste vara ett tal, 0 eller mer.";return}
-  $("add").disabled=true;msg.textContent="SpararÃ¢â‚¬Â¦";
+  if(Number(p)<0||isNaN(Number(p))){msg.textContent="Priset måste vara ett tal, 0 eller mer.";return}
+  $("add").disabled=true;msg.textContent="Sparar…";
   var beforeItems=items.slice(),beforeLocs=Object.assign({},locs);
   try{
     var imageId=null;
@@ -211,13 +219,13 @@ $("add").onclick=async function(){
     var nid="i"+Date.now(),pv=$("pl").value.trim();
     if(pv)locs[nid]=pv;
     items.push({id:nid,title:t,price:Number(p),description:d,imageId:imageId,category:$("c").value,status:"active",ts:Date.now()});
-    if(!saveItems()||!saveLocs()){items=beforeItems;locs=beforeLocs;msg.textContent="Kunde inte spara Ã¢â‚¬â€œ fÃƒÂ¶rsÃƒÂ¶k med en mindre bild.";return}
+    if(!saveItems()||!saveLocs()){items=beforeItems;locs=beforeLocs;msg.textContent="Kunde inte spara – försök med en mindre bild.";return}
     $("t").value="";$("p").value="";$("d").value="";$("f").value="";$("c").value="";$("pl").value="";msg.textContent="Publicerad!";
     fillPlaces();renderList();
-  }catch(e){items=beforeItems;locs=beforeLocs;msg.textContent="NÃƒÂ¥got gick fel, fÃƒÂ¶rsÃƒÂ¶k igen."}
+  }catch(e){items=beforeItems;locs=beforeLocs;msg.textContent="Något gick fel, försök igen."}
   $("add").disabled=false};
 
-/* ---------- sÃƒÂ¤kerhetskopiering ---------- */
+/* ---------- säkerhetskopiering ---------- */
 function backup(){return JSON.stringify({app:"min-marknadsplats",version:VERSION,exported:new Date().toISOString(),items:items,locs:locs,msgs:msgs,me:me},null,2)}
 function downloadBackup(){
   var b=new Blob([backup()],{type:"application/json"});
@@ -233,7 +241,7 @@ function restoreBackup(file){
     try{
       var j=JSON.parse(r.result);
       if(!j||!Array.isArray(j.items))throw new Error("fel format");
-      if(!confirm("Detta ersÃƒÂ¤tter alla varor, meddelanden och platser i den hÃƒÂ¤r webblÃƒÂ¤saren. FortsÃƒÂ¤tta?"))return;
+      if(!confirm("Detta ersätter alla varor, meddelanden och platser i den här webbläsaren. Fortsätta?"))return;
       items=j.items.filter(function(x){return x&&typeof x.id==="string"&&typeof x.title==="string"})
         .map(function(x){return {id:x.id,title:x.title,price:Number(x.price)||0,description:x.description||"",
       imageId:x.imageId||null,category:x.category||"",status:x.status==="sold"?"sold":"active",ts:Number(x.ts)||0}});
@@ -243,9 +251,9 @@ function restoreBackup(file){
       msgs=(Array.isArray(j.msgs)?j.msgs:[]).filter(function(x){return x&&ids[x.itemId]&&typeof x.text==="string"});
       if(j.me){me=j.me;write(K.me,me)}
       saveItems();saveLocs();saveMsgs();
-      say("Ãƒâ€¦terstÃƒÂ¤llt: "+items.length+" varor och "+msgs.length+" meddelanden.");
-      fillPlaces();renderList();updateBackupInfo();
-    }catch(e){say("Filen kunde inte lÃƒÂ¤sas som en sÃƒÂ¤kerhetskopia.")}
+      say("Återställt: "+items.length+" varor och "+msgs.length+" meddelanden.");
+      showList();updateBackupInfo();
+    }catch(e){say("Filen kunde inte läsas som en säkerhetskopia.")}
   };
   r.readAsText(file)}
 
@@ -254,25 +262,25 @@ function say(msg){var s=$("stat");if(!s)return;s.classList.remove("hide");s.text
 function updateBackupInfo(){
   var el2=$("lastbackup");if(!el2)return;
   var t=read(K.lastBackup,null);
-  el2.textContent=t?"Senaste sÃƒÂ¤kerhetskopia: "+new Date(t).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"})+" Ã‚Â· "+items.length+" varor.":"Ingen sÃƒÂ¤kerhetskopia har tagits ÃƒÂ¤nnu Ã‚Â· "+items.length+" varor.";
+  el2.textContent=t?"Senaste säkerhetskopia: "+new Date(t).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"})+" · "+items.length+" varor.":"Ingen säkerhetskopia har tagits ännu · "+items.length+" varor.";
 }
 
 /* ---------- sidfot / info ---------- */
 function buildFooter(){
   var P=el("div","panel");
-  P.appendChild(el("h3",null,"SÃƒÂ¤kerhetskopiering"));
-  P.appendChild(el("p","mu","Varor, bilder och meddelanden sparas i den hÃƒÂ¤r webblÃƒÂ¤sarens localStorage Ã¢â‚¬â€œ inte i filen och inte pÃƒÂ¥ nÃƒÂ¥gon server. Rensa webblÃƒÂ¤sardata eller byt enhet och allt ÃƒÂ¤r borta, sÃƒÂ¥ ta en kopia dÃƒÂ¥ och dÃƒÂ¥."));
+  P.appendChild(el("h3",null,"Säkerhetskopiering"));
+  P.appendChild(el("p","mu","Varor, bilder och meddelanden sparas i den här webbläsarens localStorage – inte i filen och inte på någon server. Rensa webbläsardata eller byt enhet och allt är borta, så ta en kopia då och då."));
   var lb=el("p","mu");lb.id="lastbackup";P.appendChild(lb);updateBackupInfo();
-  var b1=el("button",null,"Ladda ner sÃƒÂ¤kerhetskopia");
+  var b1=el("button",null,"Ladda ner säkerhetskopia");
   b1.onclick=downloadBackup;
   var lf=el("input");lf.type="file";lf.accept=".json,application/json";
   lf.onchange=function(){if(lf.files[0])restoreBackup(lf.files[0]);lf.value=""};
-  var b2=el("button","s","LÃƒÂ¤s in sÃƒÂ¤kerhetskopia");
+  var b2=el("button","s","Läs in säkerhetskopia");
   b2.onclick=function(){lf.click()};
   lf.classList.add("hide");
   var row=el("div","actions");row.appendChild(b1);row.appendChild(b2);row.appendChild(lf);
   P.appendChild(row);
-  P.appendChild(el("p","mu","Version "+VERSION+" Ã‚Â· fristÃƒÂ¥ende, utan server eller AI."));
+  P.appendChild(el("p","mu","Version "+VERSION+" · fristående, utan server eller AI."));
   P.classList.add("hide");
   $("top").appendChild(P);
   var link=$("ver");link.textContent="v"+VERSION;
@@ -287,10 +295,10 @@ function checkStorage(){
 }
 
 /* ---------- start ---------- */
-[""].concat(cats).forEach(function(c){var o=el("option",null,c||"VÃƒÂ¤lj kategori");o.value=c;$("c").appendChild(o)});
+[""].concat(cats).forEach(function(c){var o=el("option",null,c||"Välj kategori");o.value=c;$("c").appendChild(o)});
 renderList();
 try{
-  if(!checkStorage()){fatal("Den hÃƒÂ¤r webblÃƒÂ¤saren tillÃƒÂ¥ter inte lokal lagring. Prova en annan webblÃƒÂ¤sare, eller ÃƒÂ¶ppna sidan frÃƒÂ¥n en riktig fil i stÃƒÂ¤llet fÃƒÂ¶r i en privat flik.");}
+  if(!checkStorage()){fatal("Den här webbläsaren tillåter inte lokal lagring. Prova en annan webbläsare, eller öppna sidan från en riktig fil i stället för i en privat flik.");}
   else{
     load();
     $("status").classList.add("hide");

@@ -17,6 +17,19 @@ Hjälpskriptet `release.ps1` kontrollerar att de stämmer.
 
 ---
 
+## [1.0.2] — 2026-12-24
+
+Rättar teckenkodningen i filen och två fel som bara visade sig vid återställning.
+
+### Rättat
+- **Å, Ä, Ö och emoji visades som skräp** som `ÃƒÂ¤` i webbläsaren. Filen hade sparats dubbelkodad under redigeringen. All text i `marknad.html` är nu korrekt UTF-8 utan BOM, vilket stämmer med `<meta charset="utf-8">`.
+- **Listan kunde bli tom efter att man läst in en säkerhetskopia**, om ett kategorifilter låg kvar sedan tidigare. Återställningen går nu alltid tillbaka till ett rent listläge.
+- **Detaljvyn kunde stå kvar öppen** efter en återställning och visa en vara som inte längre fanns.
+- **Fel vid lagring kunde avbryta tyst**: ett undantag från `localStorage` fångas nu alltid och ger ett begripligt meddelande i stället för att avbryta mitt i publiceringen.
+
+### Tillagt
+- Ett testpaket som kör sidans skript i en simulerad webbläsare och kontrollerar 38 scenarier: publicera, validera, filtrera, redigera, säkerhetskopiera och återställa. Se `test/`.
+
 ## [1.0.1] — 2026-12-24
 
 Fyra fel som hittades i granskning av 1.0.0.
