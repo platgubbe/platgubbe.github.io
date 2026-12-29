@@ -1,12 +1,23 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.3.2",
+    "version":  "1.3.3",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.3.2"
+                      "marknad.html":  "1.3.3"
                   },
     "history":  [
+                    {
+                        "version":  "1.3.3",
+                        "type":  "patch",
+                        "date":  "2026-12-29",
+                        "summary":  "Beskrivningarna beskriver varan, inte fotografiet",
+                        "changes":  [
+                                        "fix: fotokommentarer som \u0027Text pa asken ar inte lasbar pa fotot\u0027 borttagna - de beskriver bilden, inte varan",
+                                        "fix: funktionsgissningar och antal lamnas osagda; \u0027Saljs som den ar\u0027 rack er som forbehall",
+                                        "docs: ny regel i fardigheten - orden foto/bild/kan inte utlasas far inte forekomma i en beskrivning"
+                                    ]
+                    },
                     {
                         "version":  "1.3.2",
                         "type":  "patch",

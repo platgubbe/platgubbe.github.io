@@ -78,20 +78,35 @@ Exempel på skillnaden:
 
 Rubriken får fortfarande vara konkret och säljande — det är **beskrivningen** som ska vara saklig.
 
-### Bara det som faktiskt syns
+### Bara det som faktiskt syns — i varan, aldrig om fotot
 
-Det här är det vanligaste felet: att fylla på med det man *tror* sig läsa på en förpackning eller känna igen. Det får inte stå med om det inte går att styrka med bilden.
+Det här är det vanligaste felet: att fylla på med det man *tror* sig läsa på en förpackning eller känna igen. Det får inte stå med om det inte går att styrka.
+
+**Men rättelsen är inte att kommentera fotografiet.** Beskrivningen beskriver **varan**, för en köpare — aldrig vad som är svårt att se på en bild. Ett förbehåll räcker: "Säljs som den är." Det man inte vet lämnas **osagt**.
 
 | Skriv inte | Skriv i stället |
 |---|---|
-| Märke som inte går att läsa (t.ex. "Salton") | "Text på asken är inte läsbar på fotot" |
-| Antal delar som inte går att räkna ("12 delar") | Antalet, eller "Antal delar kan inte utläsas på fotot" |
+| Märke som inte går att läsa ("Salton") | Utelämna märket |
+| Antal delar som inte går att räkna ("12 delar") | Utelämna antalet |
 | Funktion som är en gissning ("såssnipa", "sockerskål", "ljusstake") | Formen: "rund skål med handtag", "föremål med skålform och fot" |
 | Material som inte går att fastställa ("mässing", "silver") | "mässingsfärgad metall", "silvrig metall" |
 | Detalj som inte syns ("med lock", "räfflad", "reliefdekor") | Bara det som syns: "upphöjd mönstrad kant" |
 | "Patina förekommer" (luddigt) | Konkret iakttagelse: "Metallen är mörk och oxiderad i partier" |
 
-Regeln i en rad: **går det inte att peka på det i bilden, ska det inte stå.**
+### Aldrig fotokommentarer
+
+Det här är ett **kategorifel**: texten blir skriven för en åskådare av bilden i stället för för en köpare av varan. Den ska säga vad som **är** — inte vad som är otydligt, svårt att se eller omöjligt att avgöra.
+
+| Skriv aldrig | Varför det är fel |
+|---|---|
+| "Text på asken är inte läsbar på fotot" | Handlar om fotografiet, inte varan |
+| "Antal delar kan inte utläsas på fotot" | D:o — säger inget om varan |
+| "Funktionen är inte säkert fastställd utifrån fotot" | D:o — en köpare vill veta vad det är |
+| "Syns inte på bilden", "går inte att se" | D:o |
+
+Orden "foto", "bild", "kan inte utläsas" och "inte läsbar" ska **inte förekomma** i en beskrivning. Behöver du ett förbehåll skriver du "Säljs som den är" — punkt.
+
+Regeln i en rad: **beskriv varan, inte bilden av den.**
 
 ### 3. Förhandsvisa och fråga
 
