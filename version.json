@@ -1,12 +1,26 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.1.2",
+    "version":  "1.2.0",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.1.2"
+                      "marknad.html":  "1.2.0"
                   },
     "history":  [
+                    {
+                        "version":  "1.2.0",
+                        "type":  "minor",
+                        "date":  "2026-12-29",
+                        "summary":  "Fardigheten saljobjekt: bildmapp till publicerade varor",
+                        "changes":  [
+                                        "feat: DSH-fardighet .dsh/skills/saljobjekt som grupperar bilder per foremal, fyller i falt och publicerar",
+                                        "feat: publish.mjs publicerar varor till data/marknad-items.json",
+                                        "feat: generera.mjs badar in varorna i marknad.html sa att de syns fran file://",
+                                        "feat: hyllplats satts fran mappnamnet (aven i sidans locs)",
+                                        "feat: sidan laser inbadad data + datafil och mergear med localStorage",
+                                        "chore: testbilder och data/ i .gitignore"
+                                    ]
+                    },
                     {
                         "version":  "1.1.2",
                         "type":  "patch",

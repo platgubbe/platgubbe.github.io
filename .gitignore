@@ -26,3 +26,10 @@ Min marknadsplats*.html
 # Referensbilder som ligger på skrivbordet
 # (samma bild finns versionshanterad som docs/referens-formular.png)
 Screenshot*.png
+
+# Föremålsbilder att sälja (kan bli stora)
+test 1/
+test 2*/
+
+# Beroende på sida; datafilen är källan men marknad.html har en inbäddad kopia
+data/

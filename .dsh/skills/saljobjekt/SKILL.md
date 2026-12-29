@@ -1,0 +1,153 @@
+---
+name: saljobjekt
+description: Hjälper användaren att sälja saker på den lokala sidan marknad.html. Tolkar uppladdade bilder, grupperar bilder som hör till samma föremål, fyller i titel/pris/kategori/beskrivning, sätter hyllplats från mappnamnet, visar en förhandsvisning och publicerar först efter godkännande.
+whenToUse: När användaren laddar upp bilder på saker hon vill sälja, har en mapp med föremålsbilder, eller vill lägga upp/fylla i varor på marknadsplatsen.
+---
+
+# Säljobjekt — från bildmapp till publicerade varor
+
+Användaren fotograferar saker hon vill sälja och lägger bilderna i en mapp. Mappens **namn är hyllplatsen** i förrådet. Den här färdigheten gör om bilderna till färdiga varor på `marknad.html`.
+
+## Arbetsflöde
+
+Gör stegen i ordning. **Publicera aldrig utan att användaren först godkänt förhandsvisningen.**
+
+### 0. Hitta mappen
+
+Fråga vilken mapp bilderna ligger i om det inte framgår. Standard: `C:\Users\Katarina\Desktop\Hemsidan\` eller under `Pictures\sälja på hemsida\`.
+
+Läs mappnamnet — det blir **exakt** hyllplatsen (t.ex. `test 1`, `Förråd A, hylla 3`).
+
+Kontrollera att bilderna inte är 0 byte. Tomma filer går inte att tolka; säg det till användaren i stället för att gissa.
+
+### 1. Tolka bilderna och gruppera dem
+
+Läs igenom **alla** bilder i mappen med `read_image` innan du bestämmer något.
+
+Bilder som hör till samma föremål känns igen på:
+
+- **Motiv** — samma sak, olika vinkel, framsida/baksida, förpackning och innehåll.
+- **Tid** — filnamnen är ofta tidsstämplar (`20261229_094235.jpg`). Bilder tagna inom några minuter hör ofta ihop; ett hopp på >10 minuter tyder på nytt föremål.
+- **Bakgrund/plats** — samma underlag (t.ex. samma matta) i följd.
+
+Vanliga fall:
+
+- **En bild = ett föremål** är det vanligaste.
+- **Flera bilder = ett föremål** när det gäller t.ex. en kartong tagen framifrån och bakifrån.
+- **En bild med flera saker** — fråga användaren hur hon vill dela upp dem. Föreslå en uppdelning men gissa inte.
+
+Skriv upp grupperingen tydligt: vilka filer hör ihop och varför.
+
+### 2. Fyll i fälten
+
+För varje grupp, ta fram:
+
+- **titel** — max 80 tecken. Konkret och säljande, med märke om det syns (t.ex. "Fiskars Essential knivblock med 5 knivar"). Gissa aldrig märke som inte syns på bilden.
+- **pris** — heltal svenska kronor. Rimligt begagnatpris. Utgå från nypris om det går att uppskatta, skick och efterfrågan. Säg att det är ett **förslag**.
+- **kategori** — exakt en av: `Hem & hushåll`, `Kläder`, `Trädgård`, `Verktyg`.
+- **beskrivning** — 2–4 meningar, säljande men ärlig. Nämn bara det som **syns**: skick, storlek, antal, om emballaget är oöppnat, eventuella märken eller brister. Max 1000 tecken.
+- **plats** — mappens namn, ordagrant.
+
+Ljug inte ihop specifikationer. Ser du inte måtten, skriv inte måtten.
+
+### 3. Förhandsvisa och fråga
+
+Visa en tabell med allt du tänker skriva. Så här:
+
+```
+Mapp: test 1  →  hyllplats: "test 1"
+
+1. Fiskars Essential knivblock med 5 knivar
+   Pris: 249 kr | Kategori: Hem & hushåll
+   Bilder: 20261229_094235[2].jpg, 20261229_094242[1].jpg
+   Beskrivning: Oöppnad förpackning med knivblock i vitt utförande och
+   fem svarta knivar. Kartongen anger "Knife block with 5 knives".
+
+2. Miniväxthus i glas med svart metallram
+   ...
+```
+
+Skriv också ut en **kortfattad motivering** till varje gruppering, och fråga särskilt om det du är osäker på:
+
+- Ska något föremål delas upp eller slås ihop?
+- Känns priset rimligt?
+- Är kategorin rätt?
+
+Fråga **en gång** och vänta på svar. Ändra det användaren säger och visa den uppdaterade tabellen bara om något faktiskt ändrades.
+
+### 4. Publicera
+
+När användaren godkänt, kör publiceringsskriptet:
+
+```
+node .dsh/skills/saljobjekt/scripts/publish.mjs <mapp> <json-fil>
+```
+
+JSON-formatet (en post per föremål):
+
+```json
+{
+  "plats": "test 1",
+  "objekt": [
+    {
+      "titel": "Fiskars Essential knivblock med 5 knivar",
+      "pris": 249,
+      "kategori": "Hem & hushåll",
+      "beskrivning": "...",
+      "bilder": ["20261229_094235[2].jpg", "20261229_094242[1].jpg"]
+    }
+  ]
+}
+```
+
+Skriptet:
+
+- krymper bilderna till max 1200 px JPEG, precis som sidan själv gör,
+- lägger objekten i `data/marknad-items.json`, som **är** filen sidan läser,
+- sätter **hyllplatsen** från mappnamnet (både på varan och i sidans `locs`),
+- kontrollerar att kategori och hyllplats stämmer med sidans regler,
+- bäddar automatiskt in listan i `marknad.html` via `generera.mjs`, så att varorna
+  syns även när sidan öppnas direkt från disken (`file://`, där webbläsaren ofta
+  förbjuder läsning av andra filer),
+- rapporterar när det är klart.
+
+Säg att användaren ska **ladda om sidan** (`Ctrl + F5`) för att se varorna.
+
+## Om något går fel
+
+| Symptom | Åtgärd |
+|---|---|
+| "okänd kategori" | Använd exakt `Hem & hushåll`, `Kläder`, `Trädgård` eller `Verktyg` |
+| "bilden finns inte i mappen" | Kontrollera filnamnet, inklusive hakparenteser som `[1]` |
+| Varorna syns inte på sidan | Kör `node .dsh/skills/saljobjekt/scripts/generera.mjs` och ladda om |
+| Ingen hyllplats visas | Kör publiceringen igen — äldre versioner satte inte `locs` |
+| Tom bild (0 byte) | Bilden kan inte användas; be användaren kopiera om den |
+
+För att bara uppdatera sidan utan att lägga till nya varor:
+
+```
+node .dsh/skills/saljobjekt/scripts/generera.mjs
+```
+
+## Sidans regler
+
+- Rubriken "Varor till salu" och kategorifiltren finns ovanför listan.
+- Bilderna krymps i webbläsaren vid manuell uppladdning; via skriptet sparas filen som den är (max 1200 px gäller för manuella uppladdningar).
+- Varor med `status: "sold"` visas med etiketten "Såld".
+
+## Så hänger det ihop med sidan
+
+`marknad.html` (v1.2.0 och senare) läser i den här ordningen:
+
+1. `data/marknad-items.json` — redigerbar fil i mappen, om den finns,
+2. annars webbläsarens `localStorage`.
+
+Därför räcker det att skriva filen; inget behöver klickas i webbläsaren. Skriptet bevarar allt som redan ligger i filen och lägger till de nya varorna.
+
+## Viktigt
+
+- **Publicera inte utan godkännande.** Steg 3 är ett krav, inte en rekommendation.
+- **Ändra inte sidan** (`marknad.html`) som en del av publiceringen.
+- Om en bild är suddig eller otydlig, säg det och föreslå att användaren fotar om — hitta inte på detaljer.
+- Allt som står på sidan ska vara på svenska.
+- Kör `node test/marknad.test.mjs marknad.html` efter ändringar i sidan, men färdigheten i sig rör inte sidan.
