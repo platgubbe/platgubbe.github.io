@@ -1,12 +1,22 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.2.0",
+    "version":  "1.2.1",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.2.0"
+                      "marknad.html":  "1.2.1"
                   },
     "history":  [
+                    {
+                        "version":  "1.2.1",
+                        "type":  "patch",
+                        "date":  "2026-12-29",
+                        "summary":  "Tydligare ordval: spara till sidan i stallet for publicera",
+                        "changes":  [
+                                        "docs: fardigheten sager \u0027spara till sidan\u0027 i stallet for \u0027publicera\u0027",
+                                        "docs: forklarar vad sparandet innebar (ingen server, inget skickas)"
+                                    ]
+                    },
                     {
                         "version":  "1.2.0",
                         "type":  "minor",

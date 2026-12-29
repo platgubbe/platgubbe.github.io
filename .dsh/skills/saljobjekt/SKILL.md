@@ -1,16 +1,23 @@
 ---
 name: saljobjekt
-description: Hjälper användaren att sälja saker på den lokala sidan marknad.html. Tolkar uppladdade bilder, grupperar bilder som hör till samma föremål, fyller i titel/pris/kategori/beskrivning, sätter hyllplats från mappnamnet, visar en förhandsvisning och publicerar först efter godkännande.
+description: Hjälper användaren att sälja saker på den lokala sidan marknad.html. Tolkar uppladdade bilder, grupperar bilder som hör till samma föremål, fyller i titel/pris/kategori/beskrivning, sätter hyllplats från mappnamnet, visar en förhandsvisning och sparar till sidan först efter godkännande.
 whenToUse: När användaren laddar upp bilder på saker hon vill sälja, har en mapp med föremålsbilder, eller vill lägga upp/fylla i varor på marknadsplatsen.
 ---
 
-# Säljobjekt — från bildmapp till publicerade varor
+# Säljobjekt — från bildmapp till varor på sidan
 
 Användaren fotograferar saker hon vill sälja och lägger bilderna i en mapp. Mappens **namn är hyllplatsen** i förrådet. Den här färdigheten gör om bilderna till färdiga varor på `marknad.html`.
 
 ## Arbetsflöde
 
-Gör stegen i ordning. **Publicera aldrig utan att användaren först godkänt förhandsvisningen.**
+Gör stegen i ordning. **Spara aldrig till sidan utan att användaren först godkänt förhandsvisningen.**
+
+Orden här betyder så här:
+
+- **"Spara till sidan"** = skriv varorna till `marknad.html` så att de finns kvar.
+  Inget skickas någonstans; det finns ingen server och ingen annan ser sidan.
+  Använd det ordet mot användaren. Säg inte "publicera".
+- **Skriptfilerna** heter `publish.mjs` och `generera.mjs`; de behåller sina namn.
 
 ### 0. Hitta mappen
 
@@ -75,7 +82,7 @@ Skriv också ut en **kortfattad motivering** till varje gruppering, och fråga s
 
 Fråga **en gång** och vänta på svar. Ändra det användaren säger och visa den uppdaterade tabellen bara om något faktiskt ändrades.
 
-### 4. Publicera
+### 4. Spara till sidan
 
 När användaren godkänt, kör publiceringsskriptet:
 
@@ -146,7 +153,7 @@ Därför räcker det att skriva filen; inget behöver klickas i webbläsaren. Sk
 
 ## Viktigt
 
-- **Publicera inte utan godkännande.** Steg 3 är ett krav, inte en rekommendation.
+- **Spara inte till sidan utan godkännande.** Steg 3 är ett krav, inte en rekommendation.
 - **Ändra inte sidan** (`marknad.html`) som en del av publiceringen.
 - Om en bild är suddig eller otydlig, säg det och föreslå att användaren fotar om — hitta inte på detaljer.
 - Allt som står på sidan ska vara på svenska.

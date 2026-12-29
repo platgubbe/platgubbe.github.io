@@ -1,4 +1,4 @@
-// publicera.mjs - lägg till varor i marknad.html's datafil.
+// publish.mjs - spara varor till sidan (marknad.html's datafil).
 //
 //   node publish.mjs <mapp-med-bilder> <json-fil>
 //
