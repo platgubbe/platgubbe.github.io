@@ -1,12 +1,22 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.2.1",
+    "version":  "1.2.2",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.2.1"
+                      "marknad.html":  "1.2.2"
                   },
     "history":  [
+                    {
+                        "version":  "1.2.2",
+                        "type":  "patch",
+                        "date":  "2026-12-29",
+                        "summary":  "Bildkomprimering i saljobjekt: sidan krympte fran 43 MB till 1 MB",
+                        "changes":  [
+                                        "fix: publish.mjs krymper bilder till max 1200 px JPEG med Pillow (sidan blev 43 MB utan)",
+                                        "fix: fallback till sharp om Pillow saknas"
+                                    ]
+                    },
                     {
                         "version":  "1.2.1",
                         "type":  "patch",

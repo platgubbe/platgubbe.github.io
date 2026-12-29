@@ -24,6 +24,64 @@ function avbryt(msg) {
   process.exit(1);
 }
 
+// Krymper en bild till max 1200 px JPEG (samma regel som sidan har för manuella
+// uppladdningar) och returnerar den som data-URL. Utan den här raden blev sidan
+// tiotals megabyte, eftersom kamerabilderna är 3 MB styck.
+//
+// Komprimeringen görs med Python + Pillow (finns i DSH:s runtime) och faller
+// tillbaka på DSH:s inbyggda Sharp om Pillow inte skulle finnas.
+const MAX_BILD = 1200;
+const JPEG_KVALITET = 82;
+
+const PYTHON =
+  process.env.DSH_PYTHON ||
+  path.join(process.env.USERPROFILE || "", ".dsh", "dsh-runtimes", "dsh-primary-runtime", "dependencies", "python", "python.exe");
+
+function krympaMedPillow(fil) {
+  const kod = [
+    "import sys,base64,io",
+    "from PIL import Image, ImageOps",
+    "im = Image.open(sys.argv[1])",
+    "im = ImageOps.exif_transpose(im).convert('RGB')",
+    `im.thumbnail((${MAX_BILD}, ${MAX_BILD}), Image.LANCZOS)`,
+    "buf = io.BytesIO()",
+    `im.save(buf, 'JPEG', quality=${JPEG_KVALITET}, optimize=True)`,
+    "sys.stdout.write(base64.b64encode(buf.getvalue()).decode())",
+  ].join("\n");
+  const ut = spawnSync(fs.existsSync(PYTHON) ? PYTHON : "python", ["-c", kod, fil], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (ut.status !== 0 || !ut.stdout) return null;
+  return "data:image/jpeg;base64," + ut.stdout.trim();
+}
+
+let sharpModul;
+async function krympaMedSharp(fil) {
+  try {
+    if (sharpModul === undefined) {
+      try {
+        sharpModul = (await import("sharp")).default;
+      } catch {
+        sharpModul = null;
+      }
+    }
+    if (!sharpModul) return null;
+    const ut = await sharpModul(fil)
+      .rotate()
+      .resize({ width: MAX_BILD, height: MAX_BILD, fit: "inside", withoutEnlargement: true })
+      .jpeg({ quality: JPEG_KVALITET, mozjpeg: true })
+      .toBuffer();
+    return "data:image/jpeg;base64," + ut.toString("base64");
+  } catch {
+    return null;
+  }
+}
+
+async function krympa(fil) {
+  return krympaMedPillow(fil) || (await krympaMedSharp(fil));
+}
+
 const [, , mappArg, jsonArg] = process.argv;
 if (!mappArg || !jsonArg) avbryt("användning: node publish.mjs <mapp> <json-fil>");
 
@@ -82,10 +140,11 @@ for (const [i, o] of indata.objekt.entries()) {
       problem.push(`objekt ${nr}: bilden "${bilder[0]}" är 0 byte och kan inte användas`);
       continue;
     }
-    const b = fs.readFileSync(path.join(mapp, bilder[0]));
-    const ext = path.extname(bilder[0]).toLowerCase();
-    const mime = ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg";
-    imageId = `data:${mime};base64,` + b.toString("base64");
+    imageId = await krympa(path.join(mapp, bilder[0]));
+    if (!imageId) {
+      problem.push(`objekt ${nr}: bilden "${bilder[0]}" kunde inte läsas som bild`);
+      continue;
+    }
   }
 
   data.items.push({
