@@ -1,12 +1,23 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.3.0",
+    "version":  "1.3.1",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.3.0"
+                      "marknad.html":  "1.3.1"
                   },
     "history":  [
+                    {
+                        "version":  "1.3.1",
+                        "type":  "patch",
+                        "date":  "2026-12-29",
+                        "summary":  "Ellipserna placerade om enligt granskning",
+                        "changes":  [
+                                        "fix: 8 av 11 ringar satt fel och ritades om med ovaler pa ratt foremal",
+                                        "fix: sockerskal bytte namn till \u0027Liten skal i massing\u0027 - funktionen var en gissning",
+                                        "docs: bilderna visar hela fotot med oval i stallet for cirkel"
+                                    ]
+                    },
                     {
                         "version":  "1.3.0",
                         "type":  "minor",
