@@ -1,12 +1,24 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.1.1",
+    "version":  "1.1.2",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.1.1"
+                      "marknad.html":  "1.1.2"
                   },
     "history":  [
+                    {
+                        "version":  "1.1.2",
+                        "type":  "patch",
+                        "date":  "2026-12-29",
+                        "summary":  "Formularet visas aven nar lagring ar blockerad (forhandsvisning)",
+                        "changes":  [
+                                        "fix: sidan dolde hela formularet nar localStorage var blockerat, t.ex. i en forhandsvisningspanel",
+                                        "fix: tillfalligt minneslager sa att sidan gar att prova utan lagring",
+                                        "fix: robust insertBefore",
+                                        "test: 7 nya tester (51 totalt)"
+                                    ]
+                    },
                     {
                         "version":  "1.1.1",
                         "type":  "patch",

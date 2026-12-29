@@ -17,6 +17,15 @@ Hjälpskriptet `release.ps1` kontrollerar att de stämmer.
 
 ---
 
+## [1.1.2] — 2026-12-29
+
+### Rättat
+- **Sidan såg ut att vara "trasig" i förhandsvisningen.** I vissa vyer (t.ex. en förhandsvisningspanel eller en inbäddad iframe) blockerar webbläsaren `localStorage`. Sidan tolkade det som ett allvarligt fel och dolde hela formuläret, med texten "Den här webbläsaren tillåter inte lokal lagring". Nu visas formuläret ändå, allt går att fylla i och prova, och en tydlig varning förklarar att varorna inte sparas i den vyn.
+- Skärmen kraschade inte längre om det saknade elementet för varningen inte finns.
+
+### Tillagt
+- 7 nya tester för läget utan lagring (51 totalt).
+
 ## [1.1.1] — 2026-12-24
 
 ### Rättat

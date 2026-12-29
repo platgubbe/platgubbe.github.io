@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="1.1.1">
+<meta name="version" content="1.1.2">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -88,7 +88,7 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 </main>
 <script>
 (function(){
-var VERSION="1.1.1";
+var VERSION="1.1.2";
 var K={items:"marknad.items",msgs:"marknad.msgs",locs:"marknad.locs",me:"marknad.me",lastBackup:"marknad.lastBackup"};
 var user=null,me=null,isAdmin=false,items=[],locs={},msgs=[],cur=null;
 var $=function(i){return document.getElementById(i)};
@@ -344,8 +344,7 @@ function buildFooter(){
   link.onclick=function(e){e.preventDefault();P.classList.toggle("hide");updateBackupInfo()};
 }
 function fatal(msg){
-  $("status").textContent=msg;
-  $("admin").classList.add("hide");
+  var s=$("status");if(s){s.classList.remove("hide");s.textContent=msg}
 }
 function checkStorage(){
   try{localStorage.setItem("marknad.__test","1");localStorage.removeItem("marknad.__test");return true}catch(e){return false}
@@ -357,16 +356,41 @@ renderList();
 countChars();
 $("d").addEventListener("input",countChars);
 $("f").addEventListener("change",showPreview);
+
+// Sidan ska fungera även när webbläsaren blockerar localStorage (t.ex. i en
+// förhandsvisning eller en privat flik). Då visas formuläret ändå, men med en
+// tydlig varning om att varorna inte sparas.
+var storageOk=false;
+try{storageOk=checkStorage()}catch(e){storageOk=false}
+
 try{
-  if(!checkStorage()){fatal("Den här webbläsaren tillåter inte lokal lagring. Prova en annan webbläsare, eller öppna sidan från en riktig fil i stället för i en privat flik.");}
-  else{
+  if(storageOk){
     load();
     $("status").classList.add("hide");
-    $("admin").classList.remove("hide");
-    buildFooter();
-    fillPlaces();
-    renderList();
+  }else{
+    // Tillfälligt minneslager: allt fungerar under tiden sidan är öppen.
+    var mem={};
+    items=[];locs={};msgs=[];me="u"+Date.now();isAdmin=true;
+    write=function(k,v){mem[k]=JSON.stringify(v);return true};
+    fatal("Förhandsvisning: den här sidan kan inte spara något just nu eftersom webbläsaren blockerar lokal lagring. Öppna marknad.html som en riktig fil (dubbelklicka på den) så sparas varorna.");
   }
-}catch(e){fatal("Kunde inte starta sidan: "+e.message)}
+  $("admin").classList.remove("hide");
+  buildFooter();
+  fillPlaces();
+  renderList();
+}catch(e){
+  try{$("admin").classList.remove("hide");renderList()}catch(_){}
+  fatal("Sidan kunde bara delvis startas: "+e.message);
+}
+
+// Info om varför inget sparas, inne i formuläret
+if(!storageOk){
+  var note=$("addmsg");
+  if(note&&note.parentNode){
+    var p=el("p","mu warn","Sparande är avstängt i den här vyn. Öppna filen direkt i webbläsaren för att kunna spara.");
+    if(note.parentNode.insertBefore)note.parentNode.insertBefore(p,note.nextSibling);
+    else note.parentNode.appendChild(p);
+  }
+}
 })();
 </script></body></html>

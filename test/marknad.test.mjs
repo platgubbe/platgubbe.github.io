@@ -39,6 +39,13 @@ class El {
   set className(v) { this.classList = new ClassList(); String(v || "").split(/\s+/).filter(Boolean).forEach(c => this.classList.add(c)); }
   appendChild(c) { if (!c) throw new Error("appendChild(null)"); c.parent = this; this.children.push(c); if (c.id) reg[c.id] = c; return c; }
   removeChild(c) { this.children = this.children.filter(x => x !== c); if (c.id) delete reg[c.id]; }
+  insertBefore(c, ref) {
+    c.parent = this;
+    const i = ref ? this.children.indexOf(ref) : -1;
+    if (i >= 0) this.children.splice(i, 0, c); else this.children.push(c);
+    if (c.id) reg[c.id] = c;
+    return c;
+  }
   remove() { this.parent?.removeChild(this); }
   setAttribute(k, v) { this.attributes[k] = String(v); }
   getAttribute(k) { return this.attributes[k]; }
@@ -233,6 +240,36 @@ console.log("\n=== 9. Maxtitel skyddas ===");
 reg.t.value = "x".repeat(200); reg.p.value = "5";
 await reg.add.onclick();
 ok("titeln kapas till högst 80 tecken", /högst 80/.test(reg.addmsg.textContent), reg.addmsg.textContent);
+
+console.log("\n=== 10. Sidan fungerar nar localStorage ar blockerad (forhandsvisning) ===");
+// Simulera en sandlad iframe dar localStorage kastar SecurityError
+const blockedStorage = {
+  getItem: () => { const e = new Error("blocked"); e.name = "SecurityError"; throw e; },
+  setItem: () => { const e = new Error("blocked"); e.name = "SecurityError"; throw e; },
+  removeItem: () => { const e = new Error("blocked"); e.name = "SecurityError"; throw e; },
+};
+globalThis.localStorage = blockedStorage;
+// Nollstall registret sa att sidan byggs om
+for (const id of Object.keys(reg)) { const e = new El(TAG_FOR[id] || "div"); e.id = id; reg[id] = e; }
+reg.admin.className = "panel hide"; reg.detail.className = "hide"; reg.list.className = "grid";
+reg.chips.className = "chips"; reg.prev.className = "hide"; reg.stat.className = "mu hide";
+for (const id of ["t", "p", "d", "c", "pl"]) reg[id].value = "";
+
+let blockedThrew = null;
+try {
+  const fn = new Function("document", "window", "localStorage", "alert", "confirm", "URL", "Blob", "FileReader", "Image", "setTimeout", "clearTimeout", script);
+  fn(doc, globalThis.window, blockedStorage, globalThis.alert, globalThis.confirm, globalThis.URL, globalThis.Blob, globalThis.FileReader, globalThis.Image, setTimeout, clearTimeout);
+} catch (e) { blockedThrew = e; }
+ok("sidan kastar inget nar lagring ar blockerad", !blockedThrew, blockedThrew && blockedThrew.message);
+ok("formularet visas anda", !reg.admin.classList.contains("hide"), reg.admin.className);
+ok("kategorifalten ar ifyllda", reg.c.children.length > 0, String(reg.c.children.length));
+ok("varning visas om lagring", /blockerar lokal lagring/.test(reg.status.textContent), reg.status.textContent.slice(0, 70));
+ok("varningen ar en varning, inte ett stopp", !/Kunde inte starta/.test(reg.status.textContent));
+reg.t.value = "Test i forhandsvisning"; reg.p.value = "10";
+await reg.add.onclick();
+ok("publicering fungerar i minnet", /Publicerad/.test(reg.addmsg.textContent), reg.addmsg.textContent);
+ok("varan syns i listan", /Test i forhandsvisning/.test(reg.list.text()));
+
 console.log("\n" + "=".repeat(40));
 console.log(failures === 0 ? "ALLA TESTER GICK IGENOM" : `${failures} TEST MISSLYCKADES`);
 process.exit(failures ? 1 : 0);
