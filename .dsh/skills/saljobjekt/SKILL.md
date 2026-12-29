@@ -78,6 +78,21 @@ Exempel på skillnaden:
 
 Rubriken får fortfarande vara konkret och säljande — det är **beskrivningen** som ska vara saklig.
 
+### Bara det som faktiskt syns
+
+Det här är det vanligaste felet: att fylla på med det man *tror* sig läsa på en förpackning eller känna igen. Det får inte stå med om det inte går att styrka med bilden.
+
+| Skriv inte | Skriv i stället |
+|---|---|
+| Märke som inte går att läsa (t.ex. "Salton") | "Text på asken är inte läsbar på fotot" |
+| Antal delar som inte går att räkna ("12 delar") | Antalet, eller "Antal delar kan inte utläsas på fotot" |
+| Funktion som är en gissning ("såssnipa", "sockerskål", "ljusstake") | Formen: "rund skål med handtag", "föremål med skålform och fot" |
+| Material som inte går att fastställa ("mässing", "silver") | "mässingsfärgad metall", "silvrig metall" |
+| Detalj som inte syns ("med lock", "räfflad", "reliefdekor") | Bara det som syns: "upphöjd mönstrad kant" |
+| "Patina förekommer" (luddigt) | Konkret iakttagelse: "Metallen är mörk och oxiderad i partier" |
+
+Regeln i en rad: **går det inte att peka på det i bilden, ska det inte stå.**
+
 ### 3. Förhandsvisa och fråga
 
 Visa en tabell med allt du tänker skriva. Så här:

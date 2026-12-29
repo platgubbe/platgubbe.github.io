@@ -1,12 +1,24 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.3.1",
+    "version":  "1.3.2",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.3.1"
+                      "marknad.html":  "1.3.2"
                   },
     "history":  [
+                    {
+                        "version":  "1.3.2",
+                        "type":  "patch",
+                        "date":  "2026-12-29",
+                        "summary":  "Texterna beskriver bara det som syns pa fotot",
+                        "changes":  [
+                                        "fix: marke, antal delar och funktion som inte gick att styrka med bilden ar borttagna",
+                                        "fix: \u0027massing\u0027 och \u0027silver\u0027 ersatt med \u0027massingsfargad metall\u0027 och \u0027silvrig metall\u0027",
+                                        "fix: \u0027Patina forekommer\u0027 ersatt med konkreta iakttagelser",
+                                        "docs: ny regel i fardigheten - gar det inte att peka pa det i bilden ska det inte sta"
+                                    ]
+                    },
                     {
                         "version":  "1.3.1",
                         "type":  "patch",
