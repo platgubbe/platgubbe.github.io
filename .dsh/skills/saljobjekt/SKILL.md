@@ -52,10 +52,31 @@ För varje grupp, ta fram:
 - **titel** — max 80 tecken. Konkret och säljande, med märke om det syns (t.ex. "Fiskars Essential knivblock med 5 knivar"). Gissa aldrig märke som inte syns på bilden.
 - **pris** — heltal svenska kronor. Rimligt begagnatpris. Utgå från nypris om det går att uppskatta, skick och efterfrågan. Säg att det är ett **förslag**.
 - **kategori** — exakt en av: `Hem & hushåll`, `Kläder`, `Trädgård`, `Verktyg`.
-- **beskrivning** — 2–4 meningar, säljande men ärlig. Nämn bara det som **syns**: skick, storlek, antal, om emballaget är oöppnat, eventuella märken eller brister. Max 1000 tecken.
+- **beskrivning** — **saklig**, 1–3 meningar. Beskriv **bara själva föremålet**: vad det är, material, färg, form, antal, skick, om förpackningen är oöppnad, synliga märken eller brister. Max 1000 tecken.
 - **plats** — mappens namn, ordagrant.
 
 Ljug inte ihop specifikationer. Ser du inte måtten, skriv inte måtten.
+
+### Det här ska inte stå i beskrivningen
+
+Användaren vill ha torr, saklig beskrivning av föremålet. Undvik alla säljande tillägg:
+
+- **Användningsförslag** — "Passar som serveringsfat eller prydnad", "perfekt inför grillsäsongen", "fin som sockerskål", "ett prydligt set att ge bort".
+- **Värdeomdömen** — "ett fynd", "i fint skick", "betydligt högre nypris", "klassisk modell".
+- **Subjektiva adjektiv** — "vacker", "elegant", "fin", "prydlig", "varmt sken".
+- **Uppmaningar** — "för dig som…", "ta chansen".
+
+Det som **ska** stå: vad saken är, material, färg/form, antal, skick och förbehåll.
+
+Exempel på skillnaden:
+
+| Undvik | Skriv |
+|---|---|
+| "Fat i silverfärgad metall med lock som har reliefdekor. **Passar som serveringsfat eller prydnad.** Patina förekommer. Säljs som den är." | "Fat i silverfärgad metall med lock som har reliefdekor. Patina förekommer. Säljs som den är." |
+| "Två ljusstakar i mässing på fot. **Ger ett varmt sken till bordet.** Patina förekommer." | "Två ljusstakar i mässing på fot. Patina förekommer." |
+| "**Oöppnad** grillbestick, 12 delar. **Perfekt inför grillsäsongen.**" | "Grillbestick i 12 delar, oöppnad förpackning." |
+
+Rubriken får fortfarande vara konkret och säljande — det är **beskrivningen** som ska vara saklig.
 
 ### 3. Förhandsvisa och fråga
 

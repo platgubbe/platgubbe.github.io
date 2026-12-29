@@ -1,12 +1,23 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.2.2",
+    "version":  "1.3.0",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.2.2"
+                      "marknad.html":  "1.3.0"
                   },
     "history":  [
+                    {
+                        "version":  "1.3.0",
+                        "type":  "minor",
+                        "date":  "2026-12-29",
+                        "summary":  "Sakliga beskrivningar och roda cirklar kring foremalet i bilden",
+                        "changes":  [
+                                        "docs(skill): beskrivningen ska vara saklig - inga anvandningsforslag eller vardeomdomen",
+                                        "feat: bilden ar hela fotot med en rod cirkel runt foremalet i stallet for utsnitt",
+                                        "fix: bilderna komprimeras till 900 px sa att sidan haller sig runt 1,5 MB"
+                                    ]
+                    },
                     {
                         "version":  "1.2.2",
                         "type":  "patch",
