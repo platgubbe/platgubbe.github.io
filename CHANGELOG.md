@@ -16,6 +16,20 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.1.1] — 2026-12-31
+
+### Nytt
+- **Piltangenterna bläddrar i detaljvyn.** Vänster- och högerpil tar dig till varan
+  före och efter, samma som knapparna. **Escape** stänger detaljvyn.
+
+### Ändrat
+- I ändarna av listan släpper piltangenterna igenom som vanligt, så sidan kan
+  fortfarande scrollas med tangentbordet. Med Ctrl, Alt eller Cmd inblandat
+  händer ingenting — webbläsarens egna kortkommandon fungerar som förut.
+- Testet har 17 nya kontroller för tangentbordet, totalt 41.
+
+---
+
 ## [2.1.0] — 2026-12-31
 
 ### Nytt

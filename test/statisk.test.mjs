@@ -39,10 +39,12 @@ for (const m of html.matchAll(/<(\w+)([^>]*\bid="([^"]+)"[^>]*)>/g)) {
   reg[id] = e;
 }
 
+const lyssnare = [];
 const doc = {
   createElement: t => new El(t),
   createTextNode: t => { const e = new El("#text"); e._text = String(t); return e; },
   getElementById: id => reg[id] || null,
+  addEventListener: (typ, fn) => { if (typ === "keydown") lyssnare.push(fn); },
   body: new El("body"),
 };
 globalThis.window = { scrollTo() {} };
@@ -128,6 +130,64 @@ if (kort[0]) {
 
   kort[3].click();
   ok("öppnar man vara 4 direkt visas '4 av 11'", raknare() === "4 av 11", raknare());
+}
+
+// --- piltangenterna i detaljvyn ---
+const tangent = (key, extra = {}) => {
+  const h = { key, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, target: null, ...extra };
+  lyssnare.forEach(fn => fn(h));
+  return h;
+};
+
+if (kort[0]) {
+  ok("tangentlyssnare är registrerad", lyssnare.length === 1, String(lyssnare.length));
+
+  reg.detail.classList.add("hide");
+  kort[0].click();
+  ok("utgångsläge: vara 1 av 11", raknare() === "1 av 11", raknare());
+
+  const h1 = tangent("ArrowRight");
+  ok("högerpil går till vara 2", /Fyrkantigt fat/.test(titel() || ""), titel());
+  ok("högerpil hindrar sidans egen scrollning", h1.defaultPrevented === true);
+
+  tangent("ArrowRight");
+  ok("högerpil igen går till vara 3", raknare() === "3 av 11", raknare());
+
+  tangent("ArrowLeft");
+  ok("vänsterpil går tillbaka till vara 2", raknare() === "2 av 11", raknare());
+
+  tangent("ArrowLeft");
+  ok("vänsterpil till vara 1", raknare() === "1 av 11", raknare());
+
+  const hEdge = tangent("ArrowLeft");
+  ok("vänsterpil på första varan går inte förbi", raknare() === "1 av 11", raknare());
+  ok("vänsterpil i kanten hindrar inte scrollning", hEdge.defaultPrevented === false);
+
+  // sista varan
+  let vv = 0;
+  while (vv++ < 30) tangent("ArrowRight");
+  ok("högerpil kan bläddra till sista varan", raknare() === "11 av 11", raknare());
+  const hEdge2 = tangent("ArrowRight");
+  ok("högerpil på sista varan går inte förbi", raknare() === "11 av 11", raknare());
+  ok("högerpil i kanten hindrar inte scrollning", hEdge2.defaultPrevented === false);
+
+  // Escape stänger
+  tangent("Escape");
+  ok("Escape stänger detaljvyn", reg.detail.classList.contains("hide") === true);
+
+  const hStangd = tangent("ArrowRight");
+  ok("piltangent gör inget när detaljvyn är stängd", !hStangd.defaultPrevented);
+
+  // snedstreck: pilar ska inte funka med ctrl/meta (t.ex. Ctrl+← i webbläsaren)
+  kort[0].click();
+  const hCtrl = tangent("ArrowRight", { ctrlKey: true });
+  ok("Ctrl+högerpil rör inte varan", raknare() === "1 av 11", raknare());
+  ok("Ctrl+högerpil hindrar inte webbläsaren", hCtrl.defaultPrevented === false);
+
+  // skrivfält ska inte påverkas
+  const hInput = tangent("ArrowRight", { target: { tagName: "INPUT", isContentEditable: false } });
+  ok("piltangent i skrivfält rör inte varan", raknare() === "1 av 11", raknare());
+  ok("piltangent i skrivfält hindrar inte fältet", hInput.defaultPrevented === false);
 }
 
 console.log(failures === 0 ? "\nALLA TESTER GICK IGENOM" : `\n${failures} TEST MISSLYCKADES`);

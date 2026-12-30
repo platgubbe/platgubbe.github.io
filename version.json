@@ -1,12 +1,25 @@
 {
     "name":  "min-marknadsplats",
-    "version":  "2.1.0",
+    "version":  "2.1.1",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-31",
     "artifacts":  {
-                      "index.html":  "2.1.0"
+                      "index.html":  "2.1.1"
                   },
     "history":  [
+                    {
+                        "version":  "2.1.1",
+                        "type":  "patch",
+                        "date":  "2026-12-31",
+                        "summary":  "Piltangenterna bläddrar mellan varorna",
+                        "changes":  [
+                                        "feat: vanster- och hogerpil byter vara i detaljvyn, samma som knapparna",
+                                        "feat: Escape stanger detaljvyn",
+                                        "fix: i andarna av listan slapps piltangenterna igenom sa sidan kan scrollas",
+                                        "fix: med Ctrl, Alt eller Cmd inblandat hander ingenting - webblasarens kortkommandon fungerar som forut",
+                                        "test: sjutton nya kontroller for tangentbordet, totalt fyrtioen"
+                                    ]
+                    },
                     {
                         "version":  "2.1.0",
                         "type":  "minor",

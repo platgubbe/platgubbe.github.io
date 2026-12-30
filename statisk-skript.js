@@ -62,6 +62,25 @@ function closeItem(){
   renderList();
 }
 
+// Piltangenterna bläddrar i detaljvyn; Escape stänger den.
+// Lyssnaren ligger på document och gör inget när detaljvyn är stängd.
+document.addEventListener("keydown",function(e){
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  if($("detail").classList.contains("hide"))return;
+  var t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
+  var k=e.key;
+  if(k==="ArrowLeft"){
+    if(idx<=0)return;            // finns ingen föregående: låt sidan scrolla som vanligt
+    e.preventDefault();openItem(vis[idx-1],idx-1);
+  }else if(k==="ArrowRight"){
+    if(idx>=vis.length-1)return; // finns ingen nästa: låt sidan scrolla som vanligt
+    e.preventDefault();openItem(vis[idx+1],idx+1);
+  }else if(k==="Escape"){
+    e.preventDefault();closeItem();
+  }
+});
+
 function load(){
   var d=window.MARKNAD_DATA||{items:[]};
   items=(d.items||[]).filter(function(x){return x&&x.title});

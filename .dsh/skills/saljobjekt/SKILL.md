@@ -194,7 +194,8 @@ och inte `localStorage` — det fungerar inte från `file://` och är därför b
 - Rubriken "Varor till salu" och kategorifiltren finns ovanför listan.
 - Varor med `status: "sold"` visas med etiketten "Såld".
 - I detaljvyn kan man bläddra mellan varorna med **◀ Föregående** och **Nästa ▶**;
-  räknaren visar t.ex. "3 av 11".
+  räknaren visar t.ex. "3 av 11". **Piltangenterna** vänster och höger gör samma
+  sak, och **Escape** stänger detaljvyn.
 
 ## Så hänger det ihop med sidan
 
