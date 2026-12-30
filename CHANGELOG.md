@@ -16,6 +16,29 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.2.0] — 2026-12-31
+
+### Nytt
+- **Sidan går att använda med tangentbord.** Varukorten gick tidigare bara att
+  klicka på med mus. De går nu att tabba till och öppnas med Enter eller Space.
+- **Varje kort presenteras för skärmläsare:** "Rund bricka i silvrig metall med
+  mönstrad kant, 120 kr. Visa detaljer".
+- **Synlig fokusmarkering** (`:focus-visible`) på allt som går att fokusera.
+- **Hjälptext i detaljvyn:** "Bläddra med ← → · stäng med Esc", dold på enheter
+  utan muspekare.
+- **skärmläsaren får veta när en vara visas** — statusraden är nu `role="status"`
+  och läser upp "Vara 3 av 11: <titel>".
+- **Fokus flyttas till varans rubrik** när detaljvyn öppnas.
+
+### Fixat
+- **"Tillbaka" hoppar inte längre till toppen.** Scroll-läget sparas och
+  återställs, och fokus går tillbaka till kortet man öppnade.
+
+### Ändrat
+- Testet har 6 nya kontroller för tangentbord och skärmläsare, totalt 49.
+
+---
+
 ## [2.1.2] — 2026-12-31
 
 ### Fixat

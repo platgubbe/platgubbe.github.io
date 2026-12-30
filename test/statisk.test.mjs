@@ -19,7 +19,7 @@ class El {
   constructor(tag = "div") {
     this.tagName = tag.toUpperCase(); this.children = []; this.parent = null; this.id = "";
     this.classList = new CL(); this.style = {}; this.attributes = {}; this.onclick = null;
-    this._text = ""; this._value = ""; this.src = "";
+    this._text = ""; this._value = ""; this.src = ""; this.alt = ""; this.tabIndex = -1;
   }
   get className() { return [...this.classList.s].join(" "); }
   set className(v) { this.classList = new CL(); String(v || "").split(/\s+/).filter(Boolean).forEach(c => this.classList.add(c)); }
@@ -28,6 +28,14 @@ class El {
   set textContent(v) { this.children = []; this._text = v == null ? "" : String(v); }
   text() { return this._text + " " + this.children.map(c => c.text()).join(" "); }
   click() { if (this.onclick) this.onclick({ preventDefault() {} }); }
+  setAttribute(k, v) { this.attributes[k] = String(v); }
+  getAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attributes, k) ? this.attributes[k] : null; }
+  focus() { globalThis.document.activeElement = this; }
+  keydown(key) {
+    const e = { key, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, target: this };
+    if (this.onkeydown) this.onkeydown(e);
+    return e;
+  }
 }
 
 const reg = {};
@@ -71,6 +79,13 @@ ok("hyllplats visas inte", !/test 2 flera saker/.test(txt));
 ok("kategorichips ritas", reg.chips.children.length >= 2, String(reg.chips.children.length));
 ok("statusraden 'Laddar…' döljs när sidan är klar", reg.status.classList.contains("hide") === true);
 ok("statusraden är tom när sidan är klar", String(reg.status.textContent).trim() === "", JSON.stringify(reg.status.textContent));
+ok("korten går att tabba till", kort.every(c => c.tabIndex === 0));
+ok("korten har role=button", kort.every(c => c.getAttribute && c.getAttribute("role") === "button"));
+ok("korten är namngivna för skärmläsare", kort.every(c => {
+  const l = c.getAttribute && c.getAttribute("aria-label");
+  return l && /kr/.test(l);
+}), kort[0] && kort[0].getAttribute("aria-label"));
+ok("kortbilden har tom alt (titeln räcker)", kort.every(c => !c.children[0] || c.children[0].alt === ""));
 
 // klick ska öppna detaljvyn
 if (kort[0]) {
@@ -132,6 +147,23 @@ if (kort[0]) {
 
   kort[3].click();
   ok("öppnar man vara 4 direkt visas '4 av 11'", raknare() === "4 av 11", raknare());
+}
+
+// --- tangentbord: öppna ett kort med Enter/Space ---
+if (kort[0]) {
+  reg.detail.classList.add("hide"); reg.list.classList.remove("hide"); reg.chips.classList.remove("hide");
+  const k0 = kort[0];
+  let eOpen = null;
+  try { eOpen = k0.keydown("Enter"); } catch (e) { /* hanteras nedan */ }
+  ok("Enter på ett fokuserat kort öppnar detaljvyn", !reg.detail.classList.contains("hide"), eOpen && eOpen.defaultPrevented);
+  ok("Enter hindrar standardbeteendet", eOpen && eOpen.defaultPrevented === true);
+
+  knapp("Tillbaka").click();
+  ok("Tillbaka stänger igen", reg.detail.classList.contains("hide") === true);
+
+  kort[0].keydown(" ");
+  ok("Space öppnar också detaljvyn", !reg.detail.classList.contains("hide"));
+  knapp("Tillbaka").click();
 }
 
 // --- piltangenterna i detaljvyn ---

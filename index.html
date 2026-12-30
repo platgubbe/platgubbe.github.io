@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.1.2">
+<meta name="version" content="2.2.0">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -43,13 +43,20 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .ver{font-size:.75rem;color:var(--mu);text-decoration:none}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.actions button{margin:0!important}
 .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.nav button{margin:0!important}.nav .pos{margin-left:auto}
+/* Synlig fokusring: sidan var tidigare helt beroende av webbläsarens standardring */
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
+.card:focus-visible{outline-offset:-3px}
+.card:hover{border-color:var(--ac)}
+.kbd{font-size:.75rem;margin:10px 0 0}
+.card h2:focus,.card h2:focus-visible{outline:none}
+@media(hover:none){.kbd{display:none}}
 body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
 @media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:300px}input[type=file]{padding:8px}}
 </style></head><body>
 <header><h1>🛍️ Lasses Loppis i By</h1><div id="top"><a class="ver" id="ver" href="#" title="Sida med information om lagring och säkerhetskopiering"></a></div></header>
 <main>
-<div id="status" class="mu hide"></div>
+<div id="status" class="mu hide" role="status" aria-live="polite"></div>
 <div id="stat" class="mu hide"></div>
 <h2 class="sect">Varor till salu</h2>
 <div id="chips" class="chips"></div>
@@ -87,17 +94,33 @@ function renderList(){
   }
   vis.forEach(function(it){
     var c=el("div","card");
-    if(it.bild){var im=el("img");im.loading="lazy";im.src=it.bild;im.alt=it.title||"";im.onerror=function(){var d=document.createElement("div");d.className="ph";this.parentNode.replaceChild(d,this)};c.appendChild(im)}
+    // Tabbart och läsbart för skärmläsare: korten var tidigare oåtkomliga
+    // utan mus, eftersom de bara hade onclick.
+    c.tabIndex=0;c.setAttribute("role","button");
+    c.setAttribute("aria-label",(it.title||"Vara")+", "+kr(it.price)+". Visa detaljer");
+    if(it.bild){var im=el("img");im.loading="lazy";im.src=it.bild;im.alt="";im.onerror=function(){var d=document.createElement("div");d.className="ph";this.parentNode.replaceChild(d,this)};c.appendChild(im)}
     else c.appendChild(el("div","ph"));
     var b=el("div","b");b.appendChild(el("div",null,it.title));
     if(it.category)b.appendChild(el("span","tag",it.category));
     b.appendChild(el("div","price",kr(it.price)));
     if(it.status==="sold")b.appendChild(el("div","sold","Såld"));
-    c.appendChild(b);c.onclick=function(){openItem(it,vis.indexOf(it))};L.appendChild(c);
+    c.appendChild(b);
+    var oppna=function(){openItem(it,vis.indexOf(it))};
+    c.onclick=oppna;
+    c.onkeydown=function(e){
+      if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){e.preventDefault();oppna()}
+    };
+    L.appendChild(c);
   });
 }
 
+var sistFokus=null,sparadScroll=0;
+
 function openItem(it,n){
+  if($("detail").classList.contains("hide")){
+    // Forsta gangen detaljvyn oppnas: kom ihag var vi kom ifran.
+    sistFokus=document.activeElement;sparadScroll=window.pageYOffset||0;
+  }
   $("list").classList.add("hide");$("chips").classList.add("hide");
   idx=typeof n==="number"?n:vis.indexOf(it);
   var D=$("detail");D.classList.remove("hide");D.textContent="";
@@ -112,16 +135,25 @@ function openItem(it,n){
   D.appendChild(bar);
   var p=el("div","panel");
   if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";p.appendChild(im)}
-  p.appendChild(el("h2",null,it.title));
+  var h=el("h2",null,it.title);h.tabIndex=-1;p.appendChild(h);
   if(it.category)p.appendChild(el("span","tag",it.category));
   p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
   p.appendChild(el("p",null,it.description||""));
+  // Skarmlasaren ska fa hora vilken vara som visades och var i raden vi ar.
+  p.appendChild(el("p","mu kbd","Bläddra med ← → · stäng med Esc"));
   D.appendChild(p);
+  if(vis.length>1){var s=$("status");if(s){s.textContent="Vara "+(idx+1)+" av "+vis.length+": "+it.title;s.classList.remove("hide")}}
   window.scrollTo(0,0);
+  try{h.focus({preventScroll:true})}catch(e){}
 }
 function closeItem(){
   $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");
+  var s=$("status");if(s){s.textContent="";s.classList.add("hide")}
   renderList();
+  // Tillbaka till kortet man kom ifran, och till samma scroll-lage.
+  window.scrollTo(0,sparadScroll);
+  if(sistFokus&&sistFokus.focus){try{sistFokus.focus({preventScroll:true})}catch(e){}}
+  sistFokus=null;
 }
 
 // Piltangenterna bläddrar i detaljvyn; Escape stänger den.

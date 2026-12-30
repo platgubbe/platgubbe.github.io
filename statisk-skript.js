@@ -25,17 +25,33 @@ function renderList(){
   }
   vis.forEach(function(it){
     var c=el("div","card");
-    if(it.bild){var im=el("img");im.loading="lazy";im.src=it.bild;im.alt=it.title||"";im.onerror=function(){var d=document.createElement("div");d.className="ph";this.parentNode.replaceChild(d,this)};c.appendChild(im)}
+    // Tabbart och läsbart för skärmläsare: korten var tidigare oåtkomliga
+    // utan mus, eftersom de bara hade onclick.
+    c.tabIndex=0;c.setAttribute("role","button");
+    c.setAttribute("aria-label",(it.title||"Vara")+", "+kr(it.price)+". Visa detaljer");
+    if(it.bild){var im=el("img");im.loading="lazy";im.src=it.bild;im.alt="";im.onerror=function(){var d=document.createElement("div");d.className="ph";this.parentNode.replaceChild(d,this)};c.appendChild(im)}
     else c.appendChild(el("div","ph"));
     var b=el("div","b");b.appendChild(el("div",null,it.title));
     if(it.category)b.appendChild(el("span","tag",it.category));
     b.appendChild(el("div","price",kr(it.price)));
     if(it.status==="sold")b.appendChild(el("div","sold","Såld"));
-    c.appendChild(b);c.onclick=function(){openItem(it,vis.indexOf(it))};L.appendChild(c);
+    c.appendChild(b);
+    var oppna=function(){openItem(it,vis.indexOf(it))};
+    c.onclick=oppna;
+    c.onkeydown=function(e){
+      if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){e.preventDefault();oppna()}
+    };
+    L.appendChild(c);
   });
 }
 
+var sistFokus=null,sparadScroll=0;
+
 function openItem(it,n){
+  if($("detail").classList.contains("hide")){
+    // Forsta gangen detaljvyn oppnas: kom ihag var vi kom ifran.
+    sistFokus=document.activeElement;sparadScroll=window.pageYOffset||0;
+  }
   $("list").classList.add("hide");$("chips").classList.add("hide");
   idx=typeof n==="number"?n:vis.indexOf(it);
   var D=$("detail");D.classList.remove("hide");D.textContent="";
@@ -50,16 +66,25 @@ function openItem(it,n){
   D.appendChild(bar);
   var p=el("div","panel");
   if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";p.appendChild(im)}
-  p.appendChild(el("h2",null,it.title));
+  var h=el("h2",null,it.title);h.tabIndex=-1;p.appendChild(h);
   if(it.category)p.appendChild(el("span","tag",it.category));
   p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
   p.appendChild(el("p",null,it.description||""));
+  // Skarmlasaren ska fa hora vilken vara som visades och var i raden vi ar.
+  p.appendChild(el("p","mu kbd","Bläddra med ← → · stäng med Esc"));
   D.appendChild(p);
+  if(vis.length>1){var s=$("status");if(s){s.textContent="Vara "+(idx+1)+" av "+vis.length+": "+it.title;s.classList.remove("hide")}}
   window.scrollTo(0,0);
+  try{h.focus({preventScroll:true})}catch(e){}
 }
 function closeItem(){
   $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");
+  var s=$("status");if(s){s.textContent="";s.classList.add("hide")}
   renderList();
+  // Tillbaka till kortet man kom ifran, och till samma scroll-lage.
+  window.scrollTo(0,sparadScroll);
+  if(sistFokus&&sistFokus.focus){try{sistFokus.focus({preventScroll:true})}catch(e){}}
+  sistFokus=null;
 }
 
 // Piltangenterna bläddrar i detaljvyn; Escape stänger den.
