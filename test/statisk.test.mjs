@@ -141,6 +141,32 @@ if (kort[0]) {
     const p = knapp("Föregående");
     return p && p.textContent.trim() === "‹";
   })(), knapp("Föregående") && knapp("Föregående").textContent);
+  // Pilarna ska ligga i samma ram som bilden - inte ute i den tomma ytan
+  // som uppstår när en smalare bild visas i en bredare spalt.
+  ok("pilarna ligger i samma ram som bilden", (() => {
+    const ramEl = (function hitta(e) {
+      if (e.className && e.className.includes("ram")) return e;
+      for (const c of e.children) { const r = hitta(c); if (r) return r; }
+      return null;
+    })(reg.detail);
+    if (!ramEl) return false;
+    const inRam = [];
+    (function w(e) { inRam.push(e); e.children.forEach(w); })(ramEl);
+    const harBild = inRam.some(e => e.tagName === "IMG");
+    const harPrev = inRam.some(e => String(e.getAttribute && e.getAttribute("aria-label") || "").includes("Föregående"));
+    const harNext = inRam.some(e => String(e.getAttribute && e.getAttribute("aria-label") || "").includes("Nästa"));
+    return harBild && harPrev && harNext;
+  })());
+  ok("ramen är inte gridcellen (ram ⊆ vkall)", (() => {
+    const hitta = (e, k) => {
+      if (e.className && e.className.includes(k)) return e;
+      for (const c of e.children) { const r = hitta(c, k); if (r) return r; }
+      return null;
+    };
+    const ramEl = hitta(reg.detail, "ram");
+    const vk = hitta(reg.detail, "vkall");
+    return !!(ramEl && vk && ramEl !== vk);
+  })());
   ok("pilarna har läsbar etikett för skärmläsare", (() => {
     const p = knapp("Föregående"), n = knapp("Nästa");
     return p && n && p.getAttribute("aria-label") === "Föregående vara" && n.getAttribute("aria-label") === "Nästa vara";

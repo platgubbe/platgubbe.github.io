@@ -66,16 +66,21 @@ function openItem(it,n){
   var p=el("div","panel");
 
   // --- Vänster: bilden, med pilarna ovanpå sidokanterna (som på Blocket) ---
+  // Pilarna ligger i en ram som krymper med själva bilden. Låg de direkt i
+  // gridcellen hamnade de utanför bildens kant när bilden blev smalare
+  // än cellen (object-fit:contain lämnar luft på sidorna).
   var vb=el("div","vkall");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;vb.appendChild(im)}
-  else vb.appendChild(el("div","ph big"));
+  var ram=el("div","ram");
+  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;ram.appendChild(im)}
+  else ram.appendChild(el("div","ph big"));
   var prev=el("button","pil forra","‹");prev.disabled=idx<=0;
   prev.setAttribute("aria-label","Föregående vara");
   prev.onclick=function(){if(idx>0)openItem(vis[idx-1],idx-1)};
   var next=el("button","pil nasta","›");next.disabled=idx>=vis.length-1;
   next.setAttribute("aria-label","Nästa vara");
   next.onclick=function(){if(idx<vis.length-1)openItem(vis[idx+1],idx+1)};
-  vb.appendChild(prev);vb.appendChild(next);
+  ram.appendChild(prev);ram.appendChild(next);
+  vb.appendChild(ram);
   p.appendChild(vb);
 
   // --- Höger: titel, kategori, pris, beskrivning ---

@@ -16,6 +16,20 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.5.1] — 2026-12-31
+
+### Fixat
+- **Pilen hamnade utanför bilden.** Eftersom bilden kryper ihop med
+  `object-fit:contain` när spalten är bredare, blev det luft på sidorna — och
+  pilen sattes i spaltens kant, ute i den tomma ytan. Pilarna ligger nu i en ram
+  som krymper med själva bilden, så de sitter på bildens kant.
+
+### Ändrat i testet
+- 2 nya kontroller som vaktar att pilarna ligger i samma ram som bilden.
+  De skulle ha fångat felet ovan. Totalt 71.
+
+---
+
 ## [2.5.0] — 2026-12-31
 
 ### Nytt

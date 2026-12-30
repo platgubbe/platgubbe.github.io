@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.5.0">
+<meta name="version" content="2.5.1">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -53,8 +53,11 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .panel .price{font-size:1.35rem;margin:8px 0 4px}
 .panel p{margin:6px 0}
 /* Bilden med pilarna ovanpå sidokanterna - de tar ingen extra höjd */
-.vkall{position:relative;min-width:0}
-.big{width:100%;max-height:min(74vh,660px);object-fit:contain;background:var(--bg);border-radius:10px;display:block}
+/* Rammen krymper till bildens faktiska bredd, så pilarna hamnar på bildens
+   kant och inte ute i luften när bilden är smalare än spalten. */
+.vkall{display:flex;justify-content:center;min-width:0}
+.ram{position:relative;display:block;max-width:100%;line-height:0}
+.big{max-width:100%;max-height:min(74vh,660px);object-fit:contain;border-radius:10px;display:block;margin:auto;background:var(--bg)}
 .pil{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:0;font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;backdrop-filter:blur(2px)}
 .pil:hover:not(:disabled){background:rgba(0,0,0,.75)}
 .pil:disabled{opacity:0;pointer-events:none}
@@ -165,16 +168,21 @@ function openItem(it,n){
   var p=el("div","panel");
 
   // --- Vänster: bilden, med pilarna ovanpå sidokanterna (som på Blocket) ---
+  // Pilarna ligger i en ram som krymper med själva bilden. Låg de direkt i
+  // gridcellen hamnade de utanför bildens kant när bilden blev smalare
+  // än cellen (object-fit:contain lämnar luft på sidorna).
   var vb=el("div","vkall");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;vb.appendChild(im)}
-  else vb.appendChild(el("div","ph big"));
+  var ram=el("div","ram");
+  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;ram.appendChild(im)}
+  else ram.appendChild(el("div","ph big"));
   var prev=el("button","pil forra","‹");prev.disabled=idx<=0;
   prev.setAttribute("aria-label","Föregående vara");
   prev.onclick=function(){if(idx>0)openItem(vis[idx-1],idx-1)};
   var next=el("button","pil nasta","›");next.disabled=idx>=vis.length-1;
   next.setAttribute("aria-label","Nästa vara");
   next.onclick=function(){if(idx<vis.length-1)openItem(vis[idx+1],idx+1)};
-  vb.appendChild(prev);vb.appendChild(next);
+  ram.appendChild(prev);ram.appendChild(next);
+  vb.appendChild(ram);
   p.appendChild(vb);
 
   // --- Höger: titel, kategori, pris, beskrivning ---
