@@ -78,5 +78,57 @@ if (kort[0]) {
   ok("detaljvyn läcker inte hyllplats", !/test 2/.test(d));
 }
 
+// --- vänster/höger-navigering i detaljvyn ---
+const knapp = ord => reg.detail.children.flatMap(function flat(e) {
+  return [e, ...e.children.flatMap(flat)];
+}).find(e => e.tagName === "BUTTON" && e.text().includes(ord));
+
+const titel = () => {
+  const alla = [];
+  (function walk(e) { alla.push(e); e.children.forEach(walk); })(reg.detail);
+  const h = alla.find(e => e.tagName === "H2");
+  return h ? h.textContent : null;
+};
+const raknare = () => {
+  const alla = [];
+  (function walk(e) { alla.push(e); e.children.forEach(walk); })(reg.detail);
+  const s = alla.find(e => e.classList.contains("pos"));
+  return s ? s.textContent : null;
+};
+
+if (kort[0]) {
+  kort[0].click();
+  ok("räknare visar '1 av 11'", raknare() === "1 av 11", raknare());
+
+  const prev0 = knapp("Föregående"), next0 = knapp("Nästa");
+  ok("både Föregående och Nästa finns", !!prev0 && !!next0);
+  ok("Föregående är inaktiverad på första varan", prev0.disabled === true);
+  ok("Nästa är aktiv på första varan", next0.disabled === false);
+
+  next0.click();
+  ok("Nästa går till vara 2", /Fyrkantigt fat/.test(titel() || ""), titel());
+  ok("räknaren följer med till '2 av 11'", raknare() === "2 av 11", raknare());
+  ok("Föregående blir aktiv på vara 2", knapp("Föregående").disabled === false);
+
+  knapp("Föregående").click();
+  ok("Föregående går tillbaka till vara 1", /Rund bricka/.test(titel() || ""), titel());
+
+  let varv = 0;
+  while (varv++ < 30) {
+    const n = knapp("Nästa");
+    if (!n || n.disabled) break;
+    n.click();
+  }
+  ok("kan bläddra till sista varan", /Bestickbunke/.test(titel() || ""), titel());
+  ok("räknare visar '11 av 11'", raknare() === "11 av 11", raknare());
+  ok("Nästa är inaktiverad på sista varan", knapp("Nästa").disabled === true);
+
+  knapp("Tillbaka").click();
+  ok("Tillbaka stänger detaljvyn", reg.detail.classList.contains("hide") && !reg.list.classList.contains("hide"));
+
+  kort[3].click();
+  ok("öppnar man vara 4 direkt visas '4 av 11'", raknare() === "4 av 11", raknare());
+}
+
 console.log(failures === 0 ? "\nALLA TESTER GICK IGENOM" : `\n${failures} TEST MISSLYCKADES`);
 process.exit(failures ? 1 : 0);

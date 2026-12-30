@@ -1,12 +1,28 @@
-﻿{
+{
     "name":  "min-marknadsplats",
-    "version":  "2.0.0",
+    "version":  "2.1.0",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
-    "releaseDate":  "2026-12-24",
+    "releaseDate":  "2026-12-31",
     "artifacts":  {
-                      "marknad.html":  null
+                      "index.html":  "2.1.0"
                   },
     "history":  [
+                    {
+                        "version":  "2.1.0",
+                        "type":  "minor",
+                        "date":  "2026-12-31",
+                        "summary":  "Bläddra mellan varor i detaljvyn; död kod borttagen",
+                        "changes":  [
+                                        "feat: knapparna Foregaende och Nasta i detaljvyn med raknare, t.ex. '3 av 11'",
+                                        "fix: knapparna gratonas i andarna av listan och foljer kategorifiltret",
+                                        "api: publish.mjs och generera.mjs borttagna - skrev base64-bilder och byggde in datan i marknad.html som inte finns",
+                                        "api: release.ps1 borttagen - laste versionen ur marknad.html",
+                                        "test: marknad.test.mjs borttagen - testade marknad.html och kraschade vid start",
+                                        "test: tretton nya kontroller for navigeringen, totalt tjugofyra",
+                                        "docs: saljobjekt-fardigheten beskriver den statiska sidan - data i index.html, bilder i bilder/",
+                                        "docs: README och CHANGELOG uppdaterade till den nya strukturen"
+                                    ]
+                    },
                     {
                         "version":  "2.0.0",
                         "type":  "major",

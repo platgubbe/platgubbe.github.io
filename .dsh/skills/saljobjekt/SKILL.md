@@ -1,12 +1,12 @@
 ---
 name: saljobjekt
-description: Hjälper användaren att sälja saker på den lokala sidan marknad.html. Tolkar uppladdade bilder, grupperar bilder som hör till samma föremål, fyller i titel/pris/kategori/beskrivning, sätter hyllplats från mappnamnet, visar en förhandsvisning och sparar till sidan först efter godkännande.
-whenToUse: När användaren laddar upp bilder på saker hon vill sälja, har en mapp med föremålsbilder, eller vill lägga upp/fylla i varor på marknadsplatsen.
+description: Hjälper användaren att sälja saker på den statiska sidan index.html. Tolkar uppladdade bilder, grupperar bilder som hör till samma föremål, fyller i titel/pris/kategori/beskrivning, sätter hyllplats från mappnamnet, visar en förhandsvisning och sparar till sidan först efter godkännande.
+whenToUse: När användaren laddar upp bilder på saker hon vill sälja, har en mapp med föremålsbilder, eller vill lägga upp/fylla i varor på sidan.
 ---
 
 # Säljobjekt — från bildmapp till varor på sidan
 
-Användaren fotograferar saker hon vill sälja och lägger bilderna i en mapp. Mappens **namn är hyllplatsen** i förrådet. Den här färdigheten gör om bilderna till färdiga varor på `marknad.html`.
+Användaren fotograferar saker hon vill sälja och lägger bilderna i en mapp. Mappens **namn är hyllplatsen** i förrådet. Den här färdigheten gör om bilderna till färdiga varor på `index.html`.
 
 ## Arbetsflöde
 
@@ -14,10 +14,15 @@ Gör stegen i ordning. **Spara aldrig till sidan utan att användaren först god
 
 Orden här betyder så här:
 
-- **"Spara till sidan"** = skriv varorna till `marknad.html` så att de finns kvar.
+- **"Spara till sidan"** = lägg in varorna i `index.html` så att de finns kvar.
   Inget skickas någonstans; det finns ingen server och ingen annan ser sidan.
   Använd det ordet mot användaren. Säg inte "publicera".
-- **Skriptfilerna** heter `publish.mjs` och `generera.mjs`; de behåller sina namn.
+- **Sidan är en enda fil.** Det finns inget publiceringsskript: datan ligger inbäddad
+  i `index.html` i `<script id="marknad-data">` som `window.MARKNAD_DATA`.
+- **Källan** till datan är `data/marknad-items.json`. Där finns varje varas
+  `bild` (väg till originalbilden) och `oval` (koordinaterna för den röda ringen
+  på fotot). `index.html` är den färdiga kopian med `bild: "bilder/x.jpg"`.
+- **Bilderna** som sidan visar ligger i `bilder/`, en fil per vara.
 
 ### 0. Hitta mappen
 
@@ -135,41 +140,44 @@ Fråga **en gång** och vänta på svar. Ändra det användaren säger och visa 
 
 ### 4. Spara till sidan
 
-När användaren godkänt, kör publiceringsskriptet:
+När användaren godkänt ska **två** saker göras. Det finns inget skript som gör det
+åt dig — gör det för hand och kontrollera resultatet.
 
-```
-node .dsh/skills/saljobjekt/scripts/publish.mjs <mapp> <json-fil>
-```
+**a) Bildfilen.** Kopiera eller krymp bilden så att den hamnar som
+`bilder/<namn>.jpg` (max 1200 px, JPEG). Filnamnet ska vara kort och gärna
+beskrivande, t.ex. `bilder/knivblock.jpg`.
 
-JSON-formatet (en post per föremål):
+**b) Posten.** Lägg in en ny post i listan i `index.html`, i
+`<script id="marknad-data">` → `window.MARKNAD_DATA` → `items`:
 
 ```json
 {
-  "plats": "test 1",
-  "objekt": [
-    {
-      "titel": "Fiskars Essential knivblock med 5 knivar",
-      "pris": 249,
-      "kategori": "Hem & hushåll",
-      "beskrivning": "...",
-      "bilder": ["20261229_094235[2].jpg", "20261229_094242[1].jpg"]
-    }
-  ]
+  "id": "i<unikt tal>",
+  "title": "Fiskars Essential knivblock med 5 knivar",
+  "price": 249,
+  "description": "...",
+  "category": "Hem & hushåll",
+  "status": "active",
+  "ts": <tal>,
+  "bilder": ["20261229_094235[2].jpg"],
+  "bild": "bilder/knivblock.jpg"
 }
 ```
 
-Skriptet:
+Fältet **`bild`** är det sidan använder för att visa bilden. `bilder` behålls
+som referens till originalfilerna i mappen.
 
-- krymper bilderna till max 1200 px JPEG, precis som sidan själv gör,
-- lägger objekten i `data/marknad-items.json`, som **är** filen sidan läser,
-- sätter **hyllplatsen** från mappnamnet (både på varan och i sidans `locs`),
-- kontrollerar att kategori och hyllplats stämmer med sidans regler,
-- bäddar automatiskt in listan i `marknad.html` via `generera.mjs`, så att varorna
-  syns även när sidan öppnas direkt från disken (`file://`, där webbläsaren ofta
-  förbjuder läsning av andra filer),
-- rapporterar när det är klart.
+Uppdatera också `data/marknad-items.json` med samma post — den är källan, och där
+ligger `bild` som väg till originalet samt `oval` med ringens koordinater.
 
-Säg att användaren ska **ladda om sidan** (`Ctrl + F5`) för att se varorna.
+**c) Kontrollera.** Kör testet och säg att användaren ska ladda om (`Ctrl + F5`):
+
+```
+node test/statisk.test.mjs
+```
+
+Sidan läser sitt data **inbäddat** i `index.html`. Den läser inte `data/`-mappen
+och inte `localStorage` — det fungerar inte från `file://` och är därför borttaget.
 
 ## Om något går fel
 
@@ -177,35 +185,34 @@ Säg att användaren ska **ladda om sidan** (`Ctrl + F5`) för att se varorna.
 |---|---|
 | "okänd kategori" | Använd exakt `Hem & hushåll`, `Kläder`, `Trädgård` eller `Verktyg` |
 | "bilden finns inte i mappen" | Kontrollera filnamnet, inklusive hakparenteser som `[1]` |
-| Varorna syns inte på sidan | Kör `node .dsh/skills/saljobjekt/scripts/generera.mjs` och ladda om |
-| Ingen hyllplats visas | Kör publiceringen igen — äldre versioner satte inte `locs` |
+| Varorna syns inte på sidan | Kontrollera att posten ligger i `window.MARKNAD_DATA` i `index.html` och att `bild` stämmer |
+| Bilden syns inte | Kontrollera att filen finns i `bilder/` och att `bild` skriver `bilder/<filnamn>.jpg` |
 | Tom bild (0 byte) | Bilden kan inte användas; be användaren kopiera om den |
-
-För att bara uppdatera sidan utan att lägga till nya varor:
-
-```
-node .dsh/skills/saljobjekt/scripts/generera.mjs
-```
 
 ## Sidans regler
 
 - Rubriken "Varor till salu" och kategorifiltren finns ovanför listan.
-- Bilderna krymps i webbläsaren vid manuell uppladdning; via skriptet sparas filen som den är (max 1200 px gäller för manuella uppladdningar).
 - Varor med `status: "sold"` visas med etiketten "Såld".
+- I detaljvyn kan man bläddra mellan varorna med **◀ Föregående** och **Nästa ▶**;
+  räknaren visar t.ex. "3 av 11".
 
 ## Så hänger det ihop med sidan
 
-`marknad.html` (v1.2.0 och senare) läser i den här ordningen:
+`index.html` är hela sidan: HTML, CSS, datan och skriptet i samma fil. Den läser
+**bara** sin egen inbäddade `window.MARKNAD_DATA` — därför fungerar sidan även när
+den öppnas direkt från disken (`file://`).
 
-1. `data/marknad-items.json` — redigerbar fil i mappen, om den finns,
-2. annars webbläsarens `localStorage`.
+`data/marknad-items.json` är **källan**: den har originalbildernas vägar och
+ovalernas koordinater, och används när man lägger till eller rättar en vara.
 
-Därför räcker det att skriva filen; inget behöver klickas i webbläsaren. Skriptet bevarar allt som redan ligger i filen och lägger till de nya varorna.
+`statisk-skript.js` är skriptet i läsbar form. Om du ändrar skriptet ska samma
+ändring göras i `<script>`-blocket i `index.html` — testet kontrollerar inte att
+de är identiska, så håll dem i takt för hand.
 
 ## Viktigt
 
 - **Spara inte till sidan utan godkännande.** Steg 3 är ett krav, inte en rekommendation.
-- **Ändra inte sidan** (`marknad.html`) som en del av publiceringen.
 - Om en bild är suddig eller otydlig, säg det och föreslå att användaren fotar om — hitta inte på detaljer.
 - Allt som står på sidan ska vara på svenska.
-- Kör `node test/marknad.test.mjs marknad.html` efter ändringar i sidan, men färdigheten i sig rör inte sidan.
+- Kör `node test/statisk.test.mjs` efter ändringar i sidan.
+- Lägg aldrig in base64-bilder i `index.html` — sidan ska visa bilder från `bilder/`. Välj i stället att **lägga undan och fråga** när du är osäker.

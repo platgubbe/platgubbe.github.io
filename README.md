@@ -8,18 +8,20 @@ En statisk säljsida för begagnade saker. Ligger på
 Det finns **en** sida och **en** datakälla:
 
 ```
-index.html                  ← sidan som publiceras (bilder inbäddade)
-data/marknad-items.json     ← varorna som data (referenser, inga bilder)
+index.html                  ← sidan som publiceras (data inbäddad i filen)
+data/marknad-items.json     ← källan: varorna, bildvägar och oval-koordinater
+bilder/                     ← bilderna sidan visar (en per vara)
 bilder till hemsidan/       ← originalbilderna per hylla
 ```
 
-`index.html` är byggd av de andra två. Den innehåller allt som behövs för att
-visas: varorna, texterna och bilderna som `data:`-URL:er. En statisk sida kan
-inte läsa andra filer, så bilderna måste ligga inuti den.
+`index.html` innehåller allt som behövs för att sidan ska visas: varorna, texterna
+och skriptet. Datan ligger inbäddad i `<script id="marknad-data">` som
+`window.MARKNAD_DATA`. En statisk sida kan inte läsa andra filer, så datan måste
+ligga inuti den — men **bilderna** är vanliga filer i `bilder/` och länkas dit.
 
-`data/marknad-items.json` är **7 kB** och innehåller bara titel, pris, kategori,
-beskrivning och en referens till originalbilden. Inga bilddata. Den är
-arbetsfilen som varorna skrivs till.
+`data/marknad-items.json` är **7 kB** och innehåller titel, pris, kategori,
+beskrivning, vägen till originalbilden och **ovalens koordinater** — den röda ring
+som markerar varan på fotot. Inga bilddata. Den är källan som varorna rättas i.
 
 ## Lägga upp nya varor
 
@@ -28,10 +30,11 @@ Använd färdigheten **saljobjekt** (`.dsh/skills/saljobjekt/`):
 1. Lägg bilderna i en mapp under `bilder till hemsidan/`. **Mappens namn blir hyllplatsen.**
 2. Be agenten tolka mappen. Den grupperar bilder per föremål, fyller i fälten
    och visar en förhandsvisning.
-3. Godkänn. Då skrivs varorna till `data/marknad-items.json` och `index.html`
-   byggs om och laddas upp.
+3. Godkänn. Då skrivs varan in i `data/marknad-items.json` och i `index.html`,
+   och bilden läggs i `bilder/`.
 
-Sidan byggs aldrig för hand — den genereras från datan.
+Det finns inget byggskript längre: agenten lägger in posten för hand och kör
+`node test/statisk.test.mjs` för att kontrollera resultatet.
 
 ## Varfor inget formulär längre
 
@@ -55,9 +58,8 @@ och mappen `/ (root)`.
 Projektet följer [Semantic Versioning](https://semver.org/lang/sv/): `MAJOR.MINOR.PATCH`.
 Se `CHANGELOG.md` och `version.json`.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File release.ps1 -Check
-```
+Versionen står på två ställen som ska vara lika: `<meta name="version">` i
+`index.html` och `version` i `version.json`. Uppdatera båda för hand.
 
 ## Tester
 
@@ -69,11 +71,11 @@ node test/statisk.test.mjs      # att index.html ritar varorna
 
 | Fil | Roll |
 |---|---|
-| `index.html` | Sidan som publiceras. Genereras, redigeras inte för hand. |
-| `data/marknad-items.json` | Varorna som data. |
+| `index.html` | Sidan som publiceras: data, CSS och skript i en fil. |
+| `data/marknad-items.json` | Källan: varor, bildvägar och oval-koordinater. |
+| `bilder/` | Bilderna sidan visar. |
 | `statisk-skript.js` | Skriptet som ritar listan i `index.html`. |
 | `CNAME` | Domänen för GitHub Pages. |
 | `bilder till hemsidan/` | Originalbilder per hylla (versionshanteras inte). |
 | `legacy/` | Originalversionerna från claude.ai. |
 | `test/` | Tester. |
-| `release.ps1` | Kontrollerar och höjer versionen. |

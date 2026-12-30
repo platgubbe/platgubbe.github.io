@@ -11,8 +11,32 @@ och strukturen i [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/).
 - **MINOR** — ny funktion som är bakåtkompatibel (ny knapp, nytt filter, sortering).
 - **PATCH** — felrättningar och små förbättringar utan ny funktion.
 
-Versionen står i `version.json`. Hjälpskriptet `release.ps1` kontrollerar att den
-stämmer med `index.html`.
+Versionen står i `version.json` och i `<meta name="version">` i `index.html`;
+de två ska vara lika och uppdateras för hand.
+
+---
+
+## [2.1.0] — 2026-12-31
+
+### Nytt
+- **Bläddra mellan varor i detaljvyn.** Knapparna **◀ Föregående** och **Nästa ▶**
+  tar dig till varan före och efter utan att gå tillbaka till listan. En räknare
+  visar läget, t.ex. "3 av 11". Knapparna är gråtonade i ändarna av listan och
+  följer det valda kategorifiltret.
+
+### Borttaget
+- `publish.mjs` och `generera.mjs` — de skrev base64-bilder och byggde in datan i
+  `marknad.html`, som inte längre finns. Sidan visar nu bilder från `bilder/`.
+- `release.ps1` — läste versionen ur `marknad.html` och kunde inte köras längre.
+- `test/marknad.test.mjs` — testade `marknad.html`; kraschade vid start.
+  Det aktiva testet är `test/statisk.test.mjs`.
+
+### Ändrat
+- Färdigheten `saljobjekt` beskriver nu den statiska sidan: datan läggs in i
+  `index.html` (`window.MARKNAD_DATA`), bilden i `bilder/`, och källan
+  `data/marknad-items.json` behåller originalbildens väg och ovalens koordinater.
+- `README.md` beskriver den nya strukturen.
+- Testet har 13 nya kontroller för navigeringen, totalt 24.
 
 ---
 
