@@ -65,13 +65,13 @@ function openItem(it,n){
   if(vis.length>1)bar.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
   D.appendChild(bar);
   var p=el("div","panel");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";p.appendChild(im)}
+  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;p.appendChild(im)}
   var h=el("h2",null,it.title);h.tabIndex=-1;p.appendChild(h);
   if(it.category)p.appendChild(el("span","tag",it.category));
   p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
   p.appendChild(el("p",null,it.description||""));
   // Skarmlasaren ska fa hora vilken vara som visades och var i raden vi ar.
-  p.appendChild(el("p","mu kbd","Bläddra med ← → · stäng med Esc"));
+  p.appendChild(el("p","mu kbd","Bläddra med ← → · svep · stäng med Esc"));
   D.appendChild(p);
   if(vis.length>1){var s=$("status");if(s){s.textContent="Vara "+(idx+1)+" av "+vis.length+": "+it.title;s.classList.remove("hide")}}
   window.scrollTo(0,0);
@@ -105,6 +105,31 @@ document.addEventListener("keydown",function(e){
     e.preventDefault();closeItem();
   }
 });
+
+// Svep i sidled i detaljvyn byter vara. Tröskeln på 50 px gör att ett
+// vanligt tryck eller en liten darrande tumme inte räknas som svep.
+// Vi kräver också att rörelsen är mer vågrät än lodrät, så att vanlig
+// scrollning uppåt/nedåt aldrig byter vara.
+var svepX=0,svepY=0,svepAktiv=false;
+document.addEventListener("touchstart",function(e){
+  if($("detail").classList.contains("hide")||e.touches.length!==1)return;
+  svepX=e.touches[0].clientX;svepY=e.touches[0].clientY;svepAktiv=true;
+},{passive:true});
+
+document.addEventListener("touchend",function(e){
+  if(!svepAktiv)return;
+  svepAktiv=false;
+  if($("detail").classList.contains("hide"))return;
+  var t=e.changedTouches&&e.changedTouches[0];
+  if(!t)return;
+  var dx=t.clientX-svepX,dy=t.clientY-svepY;
+  if(Math.abs(dx)<50||Math.abs(dx)<=Math.abs(dy))return;
+  if(dx<0){                       // svep åt vänster: nästa vara
+    if(idx<vis.length-1)openItem(vis[idx+1],idx+1);
+  }else{                          // svep åt höger: föregående vara
+    if(idx>0)openItem(vis[idx-1],idx-1);
+  }
+},{passive:true});
 
 function load(){
   var d=window.MARKNAD_DATA||{items:[]};

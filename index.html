@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.2.0">
+<meta name="version" content="2.3.0">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -23,7 +23,9 @@ main{max-width:1000px;margin:auto;padding:8px 16px 40px}
 .sold{color:var(--er);font-weight:600}
 button{font:inherit;min-height:44px;touch-action:manipulation;border:0;border-radius:8px;padding:10px 16px;background:var(--ac);color:var(--acx);cursor:pointer}
 button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}
-button:disabled{opacity:.55;cursor:default}
+/* Inaktiverade knappar: behåll full textkontrast i stället för 55 % opacitet
+   (som gav 3,84:1 och gjorde pilarna nästan osynliga) */
+button:disabled{opacity:1;background:var(--bg);color:var(--mu);border:1px solid var(--bd);cursor:default}
 input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);margin:4px 0 12px}
 .sect{font-size:1.15rem;margin:22px 0 6px}
 #admin .sect{margin-top:0}
@@ -39,7 +41,7 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .mu{color:var(--mu);font-size:.9rem}
 .hide{display:none}
 .big{width:100%;max-height:420px;object-fit:contain;background:var(--bd);border-radius:10px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips button{min-height:36px;padding:6px 14px}.chips button.on{background:var(--ac);color:var(--acx)}.tag{display:inline-block;font-size:.75rem;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 8px;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips button{padding:6px 16px}.chips button.on{background:var(--ac);color:var(--acx)}.tag{display:inline-block;font-size:.75rem;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 8px;margin-top:2px}
 .ver{font-size:.75rem;color:var(--mu);text-decoration:none}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.actions button{margin:0!important}
 .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.nav button{margin:0!important}.nav .pos{margin-left:auto}
@@ -48,6 +50,10 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .card:focus-visible{outline-offset:-3px}
 .card:hover{border-color:var(--ac)}
 .kbd{font-size:.75rem;margin:10px 0 0}
+/* Svep i detaljvyn: bilden ska inte gå att dra iväg, och lodrät scroll ska
+   fortfarande fungera obehindrat */
+#detail .big,.panel{user-select:none;-webkit-user-drag:none}
+#detail{touch-action:pan-y}
 .card h2:focus,.card h2:focus-visible{outline:none}
 @media(hover:none){.kbd{display:none}}
 body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
@@ -134,13 +140,13 @@ function openItem(it,n){
   if(vis.length>1)bar.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
   D.appendChild(bar);
   var p=el("div","panel");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";p.appendChild(im)}
+  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;p.appendChild(im)}
   var h=el("h2",null,it.title);h.tabIndex=-1;p.appendChild(h);
   if(it.category)p.appendChild(el("span","tag",it.category));
   p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
   p.appendChild(el("p",null,it.description||""));
   // Skarmlasaren ska fa hora vilken vara som visades och var i raden vi ar.
-  p.appendChild(el("p","mu kbd","Bläddra med ← → · stäng med Esc"));
+  p.appendChild(el("p","mu kbd","Bläddra med ← → · svep · stäng med Esc"));
   D.appendChild(p);
   if(vis.length>1){var s=$("status");if(s){s.textContent="Vara "+(idx+1)+" av "+vis.length+": "+it.title;s.classList.remove("hide")}}
   window.scrollTo(0,0);
@@ -174,6 +180,31 @@ document.addEventListener("keydown",function(e){
     e.preventDefault();closeItem();
   }
 });
+
+// Svep i sidled i detaljvyn byter vara. Tröskeln på 50 px gör att ett
+// vanligt tryck eller en liten darrande tumme inte räknas som svep.
+// Vi kräver också att rörelsen är mer vågrät än lodrät, så att vanlig
+// scrollning uppåt/nedåt aldrig byter vara.
+var svepX=0,svepY=0,svepAktiv=false;
+document.addEventListener("touchstart",function(e){
+  if($("detail").classList.contains("hide")||e.touches.length!==1)return;
+  svepX=e.touches[0].clientX;svepY=e.touches[0].clientY;svepAktiv=true;
+},{passive:true});
+
+document.addEventListener("touchend",function(e){
+  if(!svepAktiv)return;
+  svepAktiv=false;
+  if($("detail").classList.contains("hide"))return;
+  var t=e.changedTouches&&e.changedTouches[0];
+  if(!t)return;
+  var dx=t.clientX-svepX,dy=t.clientY-svepY;
+  if(Math.abs(dx)<50||Math.abs(dx)<=Math.abs(dy))return;
+  if(dx<0){                       // svep åt vänster: nästa vara
+    if(idx<vis.length-1)openItem(vis[idx+1],idx+1);
+  }else{                          // svep åt höger: föregående vara
+    if(idx>0)openItem(vis[idx-1],idx-1);
+  }
+},{passive:true});
 
 function load(){
   var d=window.MARKNAD_DATA||{items:[]};

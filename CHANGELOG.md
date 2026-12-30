@@ -16,6 +16,26 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.3.0] — 2026-12-31
+
+### Nytt
+- **Svep för att byta vara på mobil.** I detaljvyn går det att svepa åt vänster
+  för nästa vara och åt höger för föregående. Svepet kräver minst 50 px och måste
+  vara mer vågrätt än lodrätt, så vanlig scrollning byter aldrig vara av misstag.
+
+### Fixat
+- **Kategorichipsen var bara 36 px höga** och därmed svårare att träffa än
+  tumregeln på 44 px. De följer nu samma mått som övriga knappar.
+- **Inaktiverade knappar var nästan osynliga.** Genomskinligheten på 55 % gav
+  textkontrast 3,84:1 (under kravet 4,5:1). De har nu egen bakgrund och full
+  textkontrast.
+- **Bilden i detaljvyn går inte längre att dra iväg** av misstag när man sveper.
+
+### Ändrat
+- Testet har 8 nya kontroller för svep, totalt 57.
+
+---
+
 ## [2.2.0] — 2026-12-31
 
 ### Nytt

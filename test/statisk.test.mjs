@@ -48,11 +48,15 @@ for (const m of html.matchAll(/<(\w+)([^>]*\bid="([^"]+)"[^>]*)>/g)) {
 }
 
 const lyssnare = [];
+const touchLyssnare = { touchstart: [], touchend: [] };
 const doc = {
   createElement: t => new El(t),
   createTextNode: t => { const e = new El("#text"); e._text = String(t); return e; },
   getElementById: id => reg[id] || null,
-  addEventListener: (typ, fn) => { if (typ === "keydown") lyssnare.push(fn); },
+  addEventListener: (typ, fn) => {
+    if (typ === "keydown") lyssnare.push(fn);
+    else if (touchLyssnare[typ]) touchLyssnare[typ].push(fn);
+  },
   body: new El("body"),
 };
 globalThis.window = { scrollTo() {} };
@@ -164,6 +168,48 @@ if (kort[0]) {
   kort[0].keydown(" ");
   ok("Space öppnar också detaljvyn", !reg.detail.classList.contains("hide"));
   knapp("Tillbaka").click();
+}
+
+// --- svep i sidled i detaljvyn ---
+const svep = (dx, dy = 0) => {
+  const x0 = 200, y0 = 300;
+  touchLyssnare.touchstart.forEach(fn => fn({ touches: [{ clientX: x0, clientY: y0 }] }));
+  touchLyssnare.touchend.forEach(fn => fn({ changedTouches: [{ clientX: x0 + dx, clientY: y0 + dy }] }));
+};
+const öppnaFörsta = () => {
+  reg.detail.classList.add("hide");
+  reg.list.classList.remove("hide");
+  kort[0].click();
+};
+
+if (kort[0]) {
+  ok("sveplyssnare är registrerade", touchLyssnare.touchstart.length === 1 && touchLyssnare.touchend.length === 1);
+
+  öppnaFörsta();
+  ok("utgångsläge inför svep: vara 1", raknare() === "1 av 11", raknare());
+
+  svep(-120);
+  ok("svep åt vänster går till vara 2", /Fyrkantigt fat/.test(titel() || ""), titel());
+
+  svep(-120);
+  ok("svep vänster igen går till vara 3", raknare() === "3 av 11", raknare());
+
+  svep(120);
+  ok("svep åt höger går tillbaka till vara 2", raknare() === "2 av 11", raknare());
+
+  svep(-30);
+  ok("litet svep (30 px) byter inte vara", raknare() === "2 av 11", raknare());
+
+  svep(-40, 90);
+  ok("lodrätt rörelse byter inte vara", raknare() === "2 av 11", raknare());
+
+  öppnaFörsta();
+  svep(120);
+  ok("svep höger på första varan går inte förbi", raknare() === "1 av 11", raknare());
+
+  knapp("Tillbaka").click();
+  svep(-120);
+  ok("svep gör inget när detaljvyn är stängd", reg.detail.classList.contains("hide") === true);
 }
 
 // --- piltangenterna i detaljvyn ---
