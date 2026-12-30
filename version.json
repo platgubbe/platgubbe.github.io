@@ -1,12 +1,23 @@
 {
     "name":  "min-marknadsplats",
-    "version":  "2.1.1",
+    "version":  "2.1.2",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-31",
     "artifacts":  {
-                      "index.html":  "2.1.1"
+                      "index.html":  "2.1.2"
                   },
     "history":  [
+                    {
+                        "version":  "2.1.2",
+                        "type":  "patch",
+                        "date":  "2026-12-31",
+                        "summary":  "Laddar-texten lag inte kvar pa sidan",
+                        "changes":  [
+                                        "fix: statusraden 'Laddar...' toms och doljs nar listan ar ritad",
+                                        "fix: ett overflodigt </div> efter statusraderna - obalanserad markup",
+                                        "test: tva nya kontroller for statusraden, totalt fyrtiotre"
+                                    ]
+                    },
                     {
                         "version":  "2.1.1",
                         "type":  "patch",

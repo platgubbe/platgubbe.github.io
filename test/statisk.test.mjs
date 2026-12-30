@@ -69,6 +69,8 @@ ok("såld-status inte satt", !/Såld/.test(txt));
 ok("alla har bild", kort.every(c => c.children[0] && c.children[0].tagName === "IMG"));
 ok("hyllplats visas inte", !/test 2 flera saker/.test(txt));
 ok("kategorichips ritas", reg.chips.children.length >= 2, String(reg.chips.children.length));
+ok("statusraden 'Laddar…' döljs när sidan är klar", reg.status.classList.contains("hide") === true);
+ok("statusraden är tom när sidan är klar", String(reg.status.textContent).trim() === "", JSON.stringify(reg.status.textContent));
 
 // klick ska öppna detaljvyn
 if (kort[0]) {

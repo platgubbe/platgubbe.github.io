@@ -88,10 +88,13 @@ function load(){
   items.forEach(function(x){if(x.category&&!seen[x.category]){seen[x.category]=1;cats.push(x.category)}});
   cats.sort();
   renderList();
+  // Statusraden ("Laddar…") ska bara synas tillfälligt och försvinna när
+  // listan är ritad. Den används annars enbart för felbesked.
+  var s=$("status");if(s){s.textContent="";s.classList.add("hide")}
 }
 
 try{load()}catch(e){
-  var s=$("status");if(s){s.textContent="Kunde inte visa varorna."}
+  var s=$("status");if(s){s.textContent="Kunde inte visa varorna.";s.classList.remove("hide")}
 }
 })();
 </script>

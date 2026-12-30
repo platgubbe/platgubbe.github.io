@@ -16,6 +16,19 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.1.2] — 2026-12-31
+
+### Fixat
+- **"Laddar…" låg kvar under rubriken** efter att sidan laddats klart. Statusraden
+  töms och döljs nu när listan är ritad, och används bara för felbesked.
+- **Ett överflödigt `</div>`** efter statusraderna gjorde att webbläsaren hamnade i
+  ett udda läge med obalanserad markup. Strukturen är nu korrekt.
+
+### Ändrat
+- Testet har 2 nya kontroller för statusraden, totalt 43.
+
+---
+
 ## [2.1.1] — 2026-12-31
 
 ### Nytt

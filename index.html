@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.1.1">
+<meta name="version" content="2.1.2">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -49,9 +49,8 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 </style></head><body>
 <header><h1>🛍️ Lasses Loppis i By</h1><div id="top"><a class="ver" id="ver" href="#" title="Sida med information om lagring och säkerhetskopiering"></a></div></header>
 <main>
-<div id="status" class="mu">Laddar…</div>
+<div id="status" class="mu hide"></div>
 <div id="stat" class="mu hide"></div>
-</div>
 <h2 class="sect">Varor till salu</h2>
 <div id="chips" class="chips"></div>
 <div id="list" class="grid"></div>
@@ -151,10 +150,13 @@ function load(){
   items.forEach(function(x){if(x.category&&!seen[x.category]){seen[x.category]=1;cats.push(x.category)}});
   cats.sort();
   renderList();
+  // Statusraden ("Laddar…") ska bara synas tillfälligt och försvinna när
+  // listan är ritad. Den används annars enbart för felbesked.
+  var s=$("status");if(s){s.textContent="";s.classList.add("hide")}
 }
 
 try{load()}catch(e){
-  var s=$("status");if(s){s.textContent="Kunde inte visa varorna."}
+  var s=$("status");if(s){s.textContent="Kunde inte visa varorna.";s.classList.remove("hide")}
 }
 })();
 </script></body></html>
