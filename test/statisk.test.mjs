@@ -112,12 +112,45 @@ if (kort[0]) {
     const l = reg.live;
     return l && l.classList.contains("sr-only") && /Vara 1 av 11/.test(l.textContent);
   })(), reg.live && reg.live.textContent);
+
+  // --- tvåkolumnslayout och pilar ovanpå bilden ---
+  const alla = [];
+  (function walk(e) { alla.push(e); e.children.forEach(walk); })(reg.detail);
+  const spanEl = alla.find(e => e.className && e.className.includes("vkall"));
+  ok("bilden ligger i en egen spalt (.vkall)", !!spanEl);
+  ok("pilarna ligger i samma spalt som bilden", (() => {
+    if (!spanEl) return false;
+    const iS = [];
+    (function w(e) { iS.push(e); e.children.forEach(w); })(spanEl);
+    const prev = iS.find(e => String(e.getAttribute && e.getAttribute("aria-label") || "").includes("Föregående"));
+    const next = iS.find(e => String(e.getAttribute && e.getAttribute("aria-label") || "").includes("Nästa"));
+    return !!prev && !!next;
+  })());
 }
 
 // --- vänster/höger-navigering i detaljvyn ---
+// Letar knappar både på synlig text och på aria-label, eftersom
+// pilarna är ikoner (‹ ›) med etikett i stället för text.
 const knapp = ord => reg.detail.children.flatMap(function flat(e) {
   return [e, ...e.children.flatMap(flat)];
-}).find(e => e.tagName === "BUTTON" && e.text().includes(ord));
+}).find(e => e.tagName === "BUTTON" && (e.text().includes(ord) || String(e.getAttribute("aria-label") || "").includes(ord)));
+
+if (kort[0]) {
+  kort[0].click();
+  ok("pilarna är ikoner, inte text", (() => {
+    const p = knapp("Föregående");
+    return p && p.textContent.trim() === "‹";
+  })(), knapp("Föregående") && knapp("Föregående").textContent);
+  ok("pilarna har läsbar etikett för skärmläsare", (() => {
+    const p = knapp("Föregående"), n = knapp("Nästa");
+    return p && n && p.getAttribute("aria-label") === "Föregående vara" && n.getAttribute("aria-label") === "Nästa vara";
+  })());
+  ok("Tillbaka ligger ovanför panelen", (() => {
+    const iD = reg.detail.children.findIndex(e => e.className && e.className.includes("top"));
+    const iP = reg.detail.children.findIndex(e => e.className && e.className.includes("panel"));
+    return iD >= 0 && iP >= 0 && iD < iP;
+  })());
+}
 
 const titel = () => {
   const alla = [];

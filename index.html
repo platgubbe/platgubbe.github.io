@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.4.0">
+<meta name="version" content="2.5.0">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -40,17 +40,32 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .msg small{display:block;opacity:.75;font-size:.75rem}
 .mu{color:var(--mu);font-size:.9rem}
 .hide{display:none}
-.big{width:100%;max-height:min(72vh,640px);object-fit:contain;background:var(--bg);border-radius:10px;display:block}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips button{padding:6px 16px}.chips button.on{background:var(--ac);color:var(--acx)}.tag{display:inline-block;font-size:.75rem;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 8px;margin-top:2px}
 .ver{font-size:.75rem;color:var(--mu);text-decoration:none}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.actions button{margin:0!important}
 .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0}.nav button{margin:0!important}.nav .pos{margin-left:auto}
-.panel .nav{margin-top:10px}
-.panel h2{margin:6px 0 4px;font-size:1.15rem;line-height:1.3}
-.panel .price{margin-bottom:6px}
+/* Detaljvyn: smal rad överst med Tillbaka + räknare */
+.top{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.top .pos{margin-left:auto;font-size:.85rem}
+/* Panelen är en spalt på mobil och två spalter på bred skärm */
+.panel{display:grid;gap:16px;grid-template-columns:1fr}
+.panel h2{margin:0 0 4px;font-size:1.25rem;line-height:1.3}
+.panel .price{font-size:1.35rem;margin:8px 0 4px}
 .panel p{margin:6px 0}
-.nav.under{margin-top:12px}
-.nav.under button{flex:1 1 auto}
+/* Bilden med pilarna ovanpå sidokanterna - de tar ingen extra höjd */
+.vkall{position:relative;min-width:0}
+.big{width:100%;max-height:min(74vh,660px);object-fit:contain;background:var(--bg);border-radius:10px;display:block}
+.pil{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:0;font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;backdrop-filter:blur(2px)}
+.pil:hover:not(:disabled){background:rgba(0,0,0,.75)}
+.pil:disabled{opacity:0;pointer-events:none}
+.pil.forra{left:10px}
+.pil.nasta{right:10px}
+/* Två spalter från 900 px: bild vänster, uppgifterna höger (som Blocket/Marktplaats) */
+@media(min-width:900px){
+  .panel{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:24px;align-items:start}
+  .big{max-height:min(78vh,720px)}
+  .pil{width:52px;height:52px;font-size:1.8rem}
+}
 /* Synlig fokusring: sidan var tidigare helt beroende av webbläsarens standardring */
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
 .card:focus-visible{outline-offset:-3px}
@@ -66,7 +81,7 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 @media(hover:none){.kbd{display:none}}
 body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
-@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:300px}input[type=file]{padding:8px}}
+@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:min(66vh,520px)}.pil{width:44px;height:44px;font-size:1.5rem}input[type=file]{padding:8px}}
 </style></head><body>
 <header><h1>🛍️ Lasses Loppis i By</h1><div id="top"><a class="ver" id="ver" href="#" title="Sida med information om lagring och säkerhetskopiering"></a></div></header>
 <main>
@@ -140,29 +155,36 @@ function openItem(it,n){
   idx=typeof n==="number"?n:vis.indexOf(it);
   var D=$("detail");D.classList.remove("hide");D.textContent="";
 
-  // Bilden forst och storst - det ar den man vill se. Rubrik och text under.
+  // Överst en smal rad: Tillbaka + räknare. Tar minimal höjd.
+  var topp=el("div","top");
+  var back=el("button","s","← Tillbaka");back.onclick=closeItem;topp.appendChild(back);
+  if(vis.length>1)topp.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
+  D.appendChild(topp);
+
+  // Två spalter på bred skärm: bild till vänster, uppgifterna till höger.
   var p=el("div","panel");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;p.appendChild(im)}
 
-  // Nagra knappar overst, tat intill bilden: Tillbaka + raknare.
-  var ovre=el("div","nav");
-  var back=el("button","s","← Tillbaka");back.onclick=closeItem;ovre.appendChild(back);
-  if(vis.length>1)ovre.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
-  p.appendChild(ovre);
-
-  var h=el("h2",null,it.title);h.tabIndex=-1;p.appendChild(h);
-  if(it.category)p.appendChild(el("span","tag",it.category));
-  p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
-  p.appendChild(el("p",null,it.description||""));
-
-  // Foregaende/Nasta under texten, sa de sitter nara tummen nar man last klart.
-  var bar=el("div","nav under");
-  var prev=el("button","s","◀ Föregående");prev.disabled=idx<=0;
+  // --- Vänster: bilden, med pilarna ovanpå sidokanterna (som på Blocket) ---
+  var vb=el("div","vkall");
+  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;vb.appendChild(im)}
+  else vb.appendChild(el("div","ph big"));
+  var prev=el("button","pil forra","‹");prev.disabled=idx<=0;
+  prev.setAttribute("aria-label","Föregående vara");
   prev.onclick=function(){if(idx>0)openItem(vis[idx-1],idx-1)};
-  var next=el("button","s","Nästa ▶");next.disabled=idx>=vis.length-1;
+  var next=el("button","pil nasta","›");next.disabled=idx>=vis.length-1;
+  next.setAttribute("aria-label","Nästa vara");
   next.onclick=function(){if(idx<vis.length-1)openItem(vis[idx+1],idx+1)};
-  bar.appendChild(prev);bar.appendChild(next);
-  p.appendChild(bar);
+  vb.appendChild(prev);vb.appendChild(next);
+  p.appendChild(vb);
+
+  // --- Höger: titel, kategori, pris, beskrivning ---
+  var info=el("div","info");
+  var h=el("h2",null,it.title);h.tabIndex=-1;info.appendChild(h);
+  if(it.category)info.appendChild(el("span","tag",it.category));
+  info.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
+  info.appendChild(el("p",null,it.description||""));
+  p.appendChild(info);
+
   D.appendChild(p);
   // Skarmlasaren far hora vilken vara som visas, men texten ska INTE synas
   // pa skarmen - den ligger i en osynlig live-region.

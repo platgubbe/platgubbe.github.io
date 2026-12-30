@@ -16,6 +16,29 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.5.0] — 2026-12-31
+
+### Nytt
+- **Två spalter på bred skärm.** Från 900 px bredd ligger bilden till vänster
+  och titel, pris och beskrivning till höger — som på Blocket och Marktplaats.
+  Tidigare staplades allt vertikalt, så halva skärmen var tom och man fick
+  scrolla för att se priset.
+- **Pilarna ligger ovanpå bildens sidokanter**, som på Blocket. De tar ingen
+  extra höjd och syns bara när det finns en vara åt det hållet.
+- **Pilarna är ikoner (‹ ›) i stället för texten "Föregående"/"Nästa".**
+  Två pilar säger mer än fyra ord och tar mindre plats. De har fortfarande
+  läsbar etikett ("Föregående vara") för skärmläsare.
+
+### Ändrat
+- "← Tillbaka" och räknaren "10 av 11" ligger på en egen smal rad överst.
+- Bilden får upp till 78 % av skärmhöjden på bred skärm (74 % annars).
+- Priset är större (1,35 rem) och titeln tydligare.
+
+### Ändrat i testet
+- 7 nya kontroller för layouten. Totalt 69.
+
+---
+
 ## [2.4.0] — 2026-12-31
 
 ### Ändrat

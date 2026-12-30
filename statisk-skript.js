@@ -56,29 +56,36 @@ function openItem(it,n){
   idx=typeof n==="number"?n:vis.indexOf(it);
   var D=$("detail");D.classList.remove("hide");D.textContent="";
 
-  // Bilden forst och storst - det ar den man vill se. Rubrik och text under.
+  // Överst en smal rad: Tillbaka + räknare. Tar minimal höjd.
+  var topp=el("div","top");
+  var back=el("button","s","← Tillbaka");back.onclick=closeItem;topp.appendChild(back);
+  if(vis.length>1)topp.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
+  D.appendChild(topp);
+
+  // Två spalter på bred skärm: bild till vänster, uppgifterna till höger.
   var p=el("div","panel");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;p.appendChild(im)}
 
-  // Nagra knappar overst, tat intill bilden: Tillbaka + raknare.
-  var ovre=el("div","nav");
-  var back=el("button","s","← Tillbaka");back.onclick=closeItem;ovre.appendChild(back);
-  if(vis.length>1)ovre.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
-  p.appendChild(ovre);
-
-  var h=el("h2",null,it.title);h.tabIndex=-1;p.appendChild(h);
-  if(it.category)p.appendChild(el("span","tag",it.category));
-  p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
-  p.appendChild(el("p",null,it.description||""));
-
-  // Foregaende/Nasta under texten, sa de sitter nara tummen nar man last klart.
-  var bar=el("div","nav under");
-  var prev=el("button","s","◀ Föregående");prev.disabled=idx<=0;
+  // --- Vänster: bilden, med pilarna ovanpå sidokanterna (som på Blocket) ---
+  var vb=el("div","vkall");
+  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;vb.appendChild(im)}
+  else vb.appendChild(el("div","ph big"));
+  var prev=el("button","pil forra","‹");prev.disabled=idx<=0;
+  prev.setAttribute("aria-label","Föregående vara");
   prev.onclick=function(){if(idx>0)openItem(vis[idx-1],idx-1)};
-  var next=el("button","s","Nästa ▶");next.disabled=idx>=vis.length-1;
+  var next=el("button","pil nasta","›");next.disabled=idx>=vis.length-1;
+  next.setAttribute("aria-label","Nästa vara");
   next.onclick=function(){if(idx<vis.length-1)openItem(vis[idx+1],idx+1)};
-  bar.appendChild(prev);bar.appendChild(next);
-  p.appendChild(bar);
+  vb.appendChild(prev);vb.appendChild(next);
+  p.appendChild(vb);
+
+  // --- Höger: titel, kategori, pris, beskrivning ---
+  var info=el("div","info");
+  var h=el("h2",null,it.title);h.tabIndex=-1;info.appendChild(h);
+  if(it.category)info.appendChild(el("span","tag",it.category));
+  info.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
+  info.appendChild(el("p",null,it.description||""));
+  p.appendChild(info);
+
   D.appendChild(p);
   // Skarmlasaren far hora vilken vara som visas, men texten ska INTE synas
   // pa skarmen - den ligger i en osynlig live-region.
