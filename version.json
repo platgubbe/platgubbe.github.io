@@ -1,12 +1,27 @@
 ﻿{
     "name":  "min-marknadsplats",
-    "version":  "1.3.3",
+    "version":  "2.0.0",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-24",
     "artifacts":  {
-                      "marknad.html":  "1.3.3"
+                      "marknad.html":  null
                   },
     "history":  [
+                    {
+                        "version":  "2.0.0",
+                        "type":  "major",
+                        "date":  "2026-12-30",
+                        "summary":  "Ren statisk saljsida; formularet och dubblerade filer borttagna",
+                        "changes":  [
+                                        "api: formularet togs bort ur den publicerade sidan (en statisk sida kan inte ta emot data)",
+                                        "api: marknad.html togs bort - en sida, en kalla",
+                                        "api: publicera.mjs togs bort - mellanlager som bara korde git-kommandon",
+                                        "fix: marknad-items.json innehaller inte langre bilddata (1,58 MB -\u003e 7 kB)",
+                                        "fix: marknad.html lag oavsiktligt ute pa webben",
+                                        "feat: index.html byggs fran statisk-skript.js",
+                                        "test: elva kontroller for den statiska sidan"
+                                    ]
+                    },
                     {
                         "version":  "1.3.3",
                         "type":  "patch",

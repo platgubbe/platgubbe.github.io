@@ -11,11 +11,38 @@ och strukturen i [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/).
 - **MINOR** — ny funktion som är bakåtkompatibel (ny knapp, nytt filter, sortering).
 - **PATCH** — felrättningar och små förbättringar utan ny funktion.
 
-Utöver `version.json` finns versionen på tre ställen som ska hållas i takt:
-`<meta name="version">` och `var VERSION` i `marknad.html`, samt `version` i `version.json`.
-Hjälpskriptet `release.ps1` kontrollerar att de stämmer.
+Versionen står i `version.json`. Hjälpskriptet `release.ps1` kontrollerar att den
+stämmer med `index.html`.
 
 ---
+
+## [2.0.0] — 2026-12-30
+
+Sidan är nu en ren statisk säljsida på GitHub Pages. **Brytande:** den lokala
+redigeringsfilen och publiceringsskriptet är borta.
+
+### Borttaget
+- **Formuläret "Lägg upp en vara"** ur den publicerade sidan. En statisk sida kan
+  inte ta emot data; allt som fylldes i sparades bara i besökarens egen webbläsare
+  och försvann vid omslag. Formuläret såg dessutom ut att höra till säljaren, vilket
+  gav en falsk förväntan. Finns kvar i historiken under taggen `v1.3.3-formular`.
+- `marknad.html` — den lokala redigeringsfilen. Den visade samma sak som
+  `index.html` men med formulär, och riskerade att komma i ofas med den.
+  En sida, en källa.
+- `publicera.mjs` — ett mellanlager som bara körde git-kommandon. `index.html`
+  genereras direkt i stället. Skriptet kopierade dessutom `marknad.html` till
+  repot, så redigeringsfilen låg ute på webben utan att vara avsedd för det.
+
+### Ändrat
+- `data/marknad-items.json` innehåller inte längre bilddata: **1,58 MB → 7 kB**.
+  Filen har nu referenser till originalbilderna och ovalernas koordinater.
+  Bilderna bäddas bara in i `index.html`, där de faktiskt behövs.
+- `index.html` byggs från `statisk-skript.js` och ritar skyltfönstret: rubrik,
+  kategorifilter, varor och detaljvy.
+
+### Tillagt
+- `test/statisk.test.mjs` — elva kontroller att den statiska sidan ritar rätt.
+- `.gitignore` utesluter föremålsbilderna men versionshanterar `data/`.
 
 ## [1.1.2] — 2026-12-29
 

@@ -27,9 +27,10 @@ Min marknadsplats*.html
 # (samma bild finns versionshanterad som docs/referens-formular.png)
 Screenshot*.png
 
-# Föremålsbilder att sälja (kan bli stora)
-test 1/
-test 2*/
-
-# Beroende på sida; datafilen är källan men marknad.html har en inbäddad kopia
-data/
+# Föremålsbilder att sälja (kan bli stora).
+# De ligger i bilder till hemsidan/ och baker in i index.html vid publicering,
+# sa de behover inte versionshanteras sjalva.
+bilder till hemsidan/*/*.jpg
+bilder till hemsidan/*/*.jpeg
+bilder till hemsidan/*/*.png
+bilder till hemsidan/*/*.heic

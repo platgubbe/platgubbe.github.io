@@ -1,73 +1,79 @@
-# Min marknadsplats
+# Lasses Loppis i By
 
-En fristående sida för att sälja begagnat — **en enda HTML-fil**, ingen server, inget konto, ingen AI. Öppna `marknad.html` i webbläsaren och börja lägga upp varor.
+En statisk säljsida för begagnade saker. Ligger på
+**https://lassesloppisiby.se** via GitHub Pages.
 
-Den är en omskrivning av en sida som först bara fungerade på claude.ai. Originalen finns kvar orörda i `legacy/` som referens.
+## Så hänger det ihop
 
-## Använda sidan
+Det finns **en** sida och **en** datakälla:
 
-Öppna `marknad.html` genom att dubbelklicka på den.
+```
+index.html                  ← sidan som publiceras (bilder inbäddade)
+data/marknad-items.json     ← varorna som data (referenser, inga bilder)
+bilder till hemsidan/       ← originalbilderna per hylla
+```
 
-- **Lägg upp en vara** — titel, pris, kategori, beskrivning och en bild. Bilden krymps automatiskt till max 1200 px så den inte tar onödig plats.
-- **Plats i förrådet** — en egen anteckning per vara (t.ex. "Förråd A, hylla 3") som bara *du* ser. Använd den för att hitta varan när någon vill köpa den.
-- **Filtrera** — klicka på en kategori, eller välj en hyllplats i listan ovanför varorna.
-- **Sälj en vara** — öppna den och tryck "Markera som såld". Den ligger kvar i listan men märks tydligt.
-- **Redigera eller ta bort** — knapparna finns i varans detaljvy.
+`index.html` är byggd av de andra två. Den innehåller allt som behövs för att
+visas: varorna, texterna och bilderna som `data:`-URL:er. En statisk sida kan
+inte läsa andra filer, så bilderna måste ligga inuti den.
 
-## Viktigt om var datan sparas
+`data/marknad-items.json` är **7 kB** och innehåller bara titel, pris, kategori,
+beskrivning och en referens till originalbilden. Inga bilddata. Den är
+arbetsfilen som varorna skrivs till.
 
-Allt sparas i **webbläsarens localStorage på just den datorn** — inte i filen och inte på någon server. Det betyder:
+## Lägga upp nya varor
 
-- Samma varor syns bara i den webbläsaren på den datorn.
-- Rensar du webbläsarens data, eller byter dator, är allt borta.
-- Utrymmet är begränsat till ungefär 5 MB, vilket räcker till **15–25 varor med bild**.
+Använd färdigheten **saljobjekt** (`.dsh/skills/saljobjekt/`):
 
-**Ta därför en säkerhetskopia då och då**: klicka på versionnumret (t.ex. `v1.0.1`) uppe till höger och välj "Ladda ner säkerhetskopia". Du får en JSON-fil som du kan spara i molnet eller på en USB-sticka. Panelen visar också när du tog den senaste kopian.
+1. Lägg bilderna i en mapp under `bilder till hemsidan/`. **Mappens namn blir hyllplatsen.**
+2. Be agenten tolka mappen. Den grupperar bilder per föremål, fyller i fälten
+   och visar en förhandsvisning.
+3. Godkänn. Då skrivs varorna till `data/marknad-items.json` och `index.html`
+   byggs om och laddas upp.
 
-Vill du flytta allt till en annan dator eller webbläsare: ta en kopia på den första, öppna sidan på den andra och välj "Läs in säkerhetskopia".
+Sidan byggs aldrig för hand — den genereras från datan.
 
-## Filer i projektet
+## Varfor inget formulär längre
 
-| Fil | Vad det är |
-|---|---|
-| `marknad.html` | Hela sidan. Det här är den enda fil du behöver. |
-| `version.json` | Nuvarande version och hela versionshistoriken. |
-| `CHANGELOG.md` | Vad som ändrats i varje version. |
-| `release.ps1` | Hjälper till att höja versionen på rätt sätt. |
-| `legacy/` | Originalen från claude.ai, oförändrade. |
-| `LASMIG.txt` | Följde med den ursprungliga exporten. |
+Den första versionen hade ett formulär ("Lägg upp en vara"). Det togs bort
+eftersom det var vilseledande: en statisk sida kan inte ta emot data, så allt
+som fylldes i sparades bara i besökarens egen webbläsare och försvann vid
+omslag. Formuläret finns kvar i git-historiken under taggen
+`v1.3.3-formular` om det skulle behövas.
+
+## Publicering
+
+Repot på GitHub är `platgubbe/loppisiby`. GitHub Pages bygger från `main`
+och mappen `/ (root)`.
+
+- `CNAME` innehåller `lassesloppisiby.se`
+- DNS pekar mot GitHubs fyra A-adresser
+- Adressen `platgubbe.github.io/loppisiby/` fungerar också
 
 ## Versionshantering
 
 Projektet följer [Semantic Versioning](https://semver.org/lang/sv/): `MAJOR.MINOR.PATCH`.
-
-- **MAJOR** — något bryter mot tidigare (t.ex. att gamla data inte längre läses).
-- **MINOR** — ny funktion som är bakåtkompatibel.
-- **PATCH** — felrättningar.
-
-Versionen står på tre ställen och ska alltid vara densamma: `<meta name="version">` och `var VERSION` i `marknad.html`, samt `"version"` i `version.json`.
-
-Kontrollera att allt stämmer:
+Se `CHANGELOG.md` och `version.json`.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File release.ps1 -Check
 ```
 
-Gör en ny release (höjer versionen, skriver i CHANGELOG, committar och taggar):
+## Tester
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File release.ps1 patch   # eller minor / major
+node test/statisk.test.mjs      # att index.html ritar varorna
 ```
 
-Git-historiken visar hela resan:
+## Filer
 
-```powershell
-git log --oneline --decorate
-git show v1.0.1 --stat
-```
-
-## Kända begränsningar
-
-- Lagringsutrymmet i localStorage räcker till ungefär 15–25 varor med bild. Fler bilder än så kräver IndexedDB (möjlig framtida förbättring).
-- Meddelanden sparas lokalt och skickas inte till någon — de är en anteckningslista, inte en riktig chatt.
-- Inga konton: den som öppnar filen på din dator har full tillgång. Dela inte filen med innehållet om du inte vill det.
+| Fil | Roll |
+|---|---|
+| `index.html` | Sidan som publiceras. Genereras, redigeras inte för hand. |
+| `data/marknad-items.json` | Varorna som data. |
+| `statisk-skript.js` | Skriptet som ritar listan i `index.html`. |
+| `CNAME` | Domänen för GitHub Pages. |
+| `bilder till hemsidan/` | Originalbilder per hylla (versionshanteras inte). |
+| `legacy/` | Originalversionerna från claude.ai. |
+| `test/` | Tester. |
+| `release.ps1` | Kontrollerar och höjer versionen. |

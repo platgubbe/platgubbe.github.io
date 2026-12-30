@@ -1,0 +1,240 @@
+{
+  "app": "min-marknadsplats",
+  "version": 1,
+  "items": [
+    {
+      "id": "i1798560800614",
+      "title": "Rund bricka i silvrig metall med mönstrad kant",
+      "price": 120,
+      "description": "Rund bricka i silvrig metall. Kanten är upphöjd och mönstrad. Metallen är mörk och oxiderad i partier. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800615,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "bricka.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 172,
+        "cy": 400,
+        "rx": 115,
+        "ry": 100
+      }
+    },
+    {
+      "id": "i1798560800616",
+      "title": "Fyrkantigt fat i silvrig metall med mönstrad kant",
+      "price": 90,
+      "description": "Grunt, fyrkantigt fat i silvrig metall. Kanten är upphöjd och mönstrad. Metallen har mörka partier. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800617,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "fat_lock.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 232,
+        "cy": 368,
+        "rx": 66,
+        "ry": 55
+      }
+    },
+    {
+      "id": "i1798560800618",
+      "title": "Liten rund skål i silvrig metall med handtag",
+      "price": 60,
+      "description": "Rund, öppen skål i silvrig metall med handtag. Kraftig mörk beläggning. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800619,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "sassnipa.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 138,
+        "cy": 370,
+        "rx": 50,
+        "ry": 42
+      }
+    },
+    {
+      "id": "i1798560800620",
+      "title": "Liten skål med blå emalj och metallkant",
+      "price": 50,
+      "description": "Liten, grund skål med blå emalj och ljus metallkant. Emaljen har ett ljusare motiv i mitten. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800621,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "sockerskal.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 300,
+        "cy": 447,
+        "rx": 38,
+        "ry": 42
+      }
+    },
+    {
+      "id": "i1798560800622",
+      "title": "Två små bägare med fot i mässingsfärgad metall",
+      "price": 70,
+      "description": "Två små bägare med fot i mässingsfärgad metall. Ljusare, blanka partier med mörkare nyanser. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800623,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "bagare.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 95,
+        "cy": 490,
+        "rx": 58,
+        "ry": 52
+      }
+    },
+    {
+      "id": "i1798560800624",
+      "title": "Grillbestick i oöppnat paket",
+      "price": 150,
+      "description": "Grillbestick i oöppnad plastförpackning. Gul etikett märkt ”GRILLBESTICK” med bilder av bestick. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800625,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "grillbestick.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 428,
+        "cy": 335,
+        "rx": 140,
+        "ry": 72
+      }
+    },
+    {
+      "id": "i1798560800626",
+      "title": "Två skedar i röd ask med blå kant",
+      "price": 40,
+      "description": "Två skedar i en ask med röd inredning och blå kant. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800627,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "skedar_rod.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 671,
+        "cy": 415,
+        "rx": 70,
+        "ry": 76
+      }
+    },
+    {
+      "id": "i1798560800628",
+      "title": "Två redskap i mörk träask",
+      "price": 80,
+      "description": "Två redskap med långa träfärgade skaft och silvriga huvuden, i en mörk träask. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800629,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "salton.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 783,
+        "cy": 418,
+        "rx": 78,
+        "ry": 95
+      }
+    },
+    {
+      "id": "i1798560800630",
+      "title": "Två små mässingsfärgade föremål med fot",
+      "price": 90,
+      "description": "Två små föremål med rund skålform och fot i mässingsfärgad metall. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800631,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "ljusstakar.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 597,
+        "cy": 420,
+        "rx": 62,
+        "ry": 50
+      }
+    },
+    {
+      "id": "i1798560800632",
+      "title": "Klocka med handtag i mässingsfärgad metall",
+      "price": 70,
+      "description": "Klocka med handtag i mässingsfärgad metall. Mörkare nyanser i metallen. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800633,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "klocka.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 658,
+        "cy": 528,
+        "rx": 60,
+        "ry": 55
+      }
+    },
+    {
+      "id": "i1798560800634",
+      "title": "Bestickbunke i blandat parti",
+      "price": 150,
+      "description": "Bestick i silvrig metall – knivar, gafflar och skedar i blandade modeller. Säljs som den är.",
+      "category": "Hem & hushåll",
+      "status": "active",
+      "ts": 1798560800635,
+      "plats": "test 2 flera saker",
+      "bilder": [
+        "bestick.jpg"
+      ],
+      "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
+      "oval": {
+        "cx": 345,
+        "cy": 488,
+        "rx": 128,
+        "ry": 72
+      }
+    }
+  ],
+  "locs": {
+    "i1798560800614": "test 2 flera saker",
+    "i1798560800616": "test 2 flera saker",
+    "i1798560800618": "test 2 flera saker",
+    "i1798560800620": "test 2 flera saker",
+    "i1798560800622": "test 2 flera saker",
+    "i1798560800624": "test 2 flera saker",
+    "i1798560800626": "test 2 flera saker",
+    "i1798560800628": "test 2 flera saker",
+    "i1798560800630": "test 2 flera saker",
+    "i1798560800632": "test 2 flera saker",
+    "i1798560800634": "test 2 flera saker"
+  },
+  "msgs": []
+}
