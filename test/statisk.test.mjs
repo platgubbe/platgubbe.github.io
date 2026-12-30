@@ -99,6 +99,19 @@ if (kort[0]) {
   const d = reg.detail.text().replace(/\s+/g, " ");
   ok("detaljvyn har titel och beskrivning", /Rund bricka/.test(d) && /silvrig metall/.test(d), d.slice(0, 80));
   ok("detaljvyn läcker inte hyllplats", !/test 2/.test(d));
+  ok("bilden ligger före titeln i detaljvyn", (() => {
+    const alla = [];
+    (function walk(e) { alla.push(e); e.children.forEach(walk); })(reg.detail);
+    const img = alla.findIndex(e => e.tagName === "IMG");
+    const h2 = alla.findIndex(e => e.tagName === "H2");
+    return img >= 0 && h2 >= 0 && img < h2;
+  })());
+  ok("detaljvyn har ingen synlig 'Bläddra med'-text", !/Bläddra med/.test(d));
+  ok("detaljvyn har ingen synlig 'Vara N av N'-text", !/Vara \d+ av \d+/.test(d));
+  ok("skärmläsartexten ligger i en osynlig live-region", (() => {
+    const l = reg.live;
+    return l && l.classList.contains("sr-only") && /Vara 1 av 11/.test(l.textContent);
+  })(), reg.live && reg.live.textContent);
 }
 
 // --- vänster/höger-navigering i detaljvyn ---

@@ -55,31 +55,40 @@ function openItem(it,n){
   $("list").classList.add("hide");$("chips").classList.add("hide");
   idx=typeof n==="number"?n:vis.indexOf(it);
   var D=$("detail");D.classList.remove("hide");D.textContent="";
-  var bar=el("div","nav");
-  var back=el("button","s","← Tillbaka");back.onclick=closeItem;bar.appendChild(back);
+
+  // Bilden forst och storst - det ar den man vill se. Rubrik och text under.
+  var p=el("div","panel");
+  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;p.appendChild(im)}
+
+  // Nagra knappar overst, tat intill bilden: Tillbaka + raknare.
+  var ovre=el("div","nav");
+  var back=el("button","s","← Tillbaka");back.onclick=closeItem;ovre.appendChild(back);
+  if(vis.length>1)ovre.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
+  p.appendChild(ovre);
+
+  var h=el("h2",null,it.title);h.tabIndex=-1;p.appendChild(h);
+  if(it.category)p.appendChild(el("span","tag",it.category));
+  p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
+  p.appendChild(el("p",null,it.description||""));
+
+  // Foregaende/Nasta under texten, sa de sitter nara tummen nar man last klart.
+  var bar=el("div","nav under");
   var prev=el("button","s","◀ Föregående");prev.disabled=idx<=0;
   prev.onclick=function(){if(idx>0)openItem(vis[idx-1],idx-1)};
   var next=el("button","s","Nästa ▶");next.disabled=idx>=vis.length-1;
   next.onclick=function(){if(idx<vis.length-1)openItem(vis[idx+1],idx+1)};
   bar.appendChild(prev);bar.appendChild(next);
-  if(vis.length>1)bar.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
-  D.appendChild(bar);
-  var p=el("div","panel");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;p.appendChild(im)}
-  var h=el("h2",null,it.title);h.tabIndex=-1;p.appendChild(h);
-  if(it.category)p.appendChild(el("span","tag",it.category));
-  p.appendChild(el("div","price",kr(it.price)+(it.status==="sold"?" · Såld":"")));
-  p.appendChild(el("p",null,it.description||""));
-  // Skarmlasaren ska fa hora vilken vara som visades och var i raden vi ar.
-  p.appendChild(el("p","mu kbd","Bläddra med ← → · svep · stäng med Esc"));
+  p.appendChild(bar);
   D.appendChild(p);
-  if(vis.length>1){var s=$("status");if(s){s.textContent="Vara "+(idx+1)+" av "+vis.length+": "+it.title;s.classList.remove("hide")}}
+  // Skarmlasaren far hora vilken vara som visas, men texten ska INTE synas
+  // pa skarmen - den ligger i en osynlig live-region.
+  if(vis.length>1){var sr=$("live");if(sr)sr.textContent="Vara "+(idx+1)+" av "+vis.length+": "+it.title}
   window.scrollTo(0,0);
   try{h.focus({preventScroll:true})}catch(e){}
 }
 function closeItem(){
   $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");
-  var s=$("status");if(s){s.textContent="";s.classList.add("hide")}
+  var sr=$("live");if(sr)sr.textContent="";
   renderList();
   // Tillbaka till kortet man kom ifran, och till samma scroll-lage.
   window.scrollTo(0,sparadScroll);

@@ -16,6 +16,31 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.4.0] — 2026-12-31
+
+### Ändrat
+- **Bilden först i detaljvyn.** Den låg tidigare under en rad navigeringsknappar;
+  nu kommer bilden överst och får upp till 72 % av skärmhöjden (max 640 px).
+- **Navigeringen delad.** "← Tillbaka" och räknaren "10 av 11" ligger tätt ovanför
+  bilden, medan "◀ Föregående" och "Nästa ▶" ligger under beskrivningen — nära
+  tummen när man läst klart.
+- **Statusraden tog plats i onödan.** Skärmläsartexten ("Vara 10 av 11: Klocka med
+  handtag…") skrevs in i den *synliga* statusraden och tog en hel rad ovanför
+  innehållet. Den ligger nu i en osynlig live-region (`.sr-only`) — hörs av
+  skärmläsare men tar ingen plats.
+- **Hjälptexten "Bläddra med ← → · svep · stäng med Esc" är borttagen** från
+  detaljvyn. Den tog plats utan att göra nytta för den som redan använder knapparna.
+- Panelen har mindre inre luft (12 px i stället för 16 px).
+
+### Fixat
+- En onödig `D.appendChild(p)` hade hamnat på samma rad som hjälptexten.
+
+### Ändrat i testet
+- 5 nya kontroller: bilden ligger före titeln, ingen synlig statusrad i detaljvyn,
+  och att skärmläsartexten finns i den osynliga regionen. Totalt 62.
+
+---
+
 ## [2.3.0] — 2026-12-31
 
 ### Nytt
