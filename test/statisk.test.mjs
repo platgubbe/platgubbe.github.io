@@ -7,6 +7,28 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 let failures = 0;
 const ok = (n, c, x = "") => { console.log(`${c ? "PASS" : "FAIL"}  ${n}${x ? "  -> " + x : ""}`); if (!c) failures++; };
 
+// --- Källfilen måste vara exakt identisk med <script>-blocket i index.html ---
+// De redigeras för hand på två ställen, och driver de isär gäller olika kod
+// beroende på vilken man tittar i.
+{
+  const kallfil = fs.readFileSync("statisk-skript.js", "utf8");
+  ok("statisk-skript.js är identisk med <script>-blocket", kallfil === `<script>${script}</script>`,
+     kallfil === `<script>${script}</script>` ? "" : "filerna har drivit isär");
+}
+
+// --- Alla bild- och förstoringsvägar måste finnas som filer ---
+{
+  const data = JSON.parse(dataBlock.match(/window\.MARKNAD_DATA=(\s*\{[\s\S]*\});?\s*$/)[1]);
+  const saknas = [];
+  for (const it of data.items) {
+    if (it.bild && !fs.existsSync(it.bild)) saknas.push(it.bild);
+    if (it.stor && !fs.existsSync(it.stor)) saknas.push(it.stor);
+  }
+  ok("alla bildvägar finns på disk", saknas.length === 0, saknas.join(", "));
+  ok("alla varor har en förstoring", data.items.every(it => !!it.stor),
+     data.items.filter(it => !it.stor).length + " saknar");
+}
+
 class CL {
   constructor() { this.s = new Set(); }
   add(...c) { c.forEach(x => this.s.add(x)); }
@@ -387,6 +409,54 @@ if (kort[0]) {
   const hInput = tangent("ArrowRight", { target: { tagName: "INPUT", isContentEditable: false } });
   ok("piltangent i skrivfält rör inte varan", raknare() === "1 av 11", raknare());
   ok("piltangent i skrivfält hindrar inte fältet", hInput.defaultPrevented === false);
+}
+
+// --- förstoringen: öppna, stäng, Escape ---
+if (kort[0]) {
+  reg.detail.classList.add("hide"); reg.list.classList.remove("hide"); reg.chips.classList.remove("hide");
+  kort[0].click();
+  const klickbarBild = (() => {
+    const hitta = e => {
+      if (e.tagName === "IMG" && String(e.className).includes("kan-klickas")) return e;
+      for (const c of e.children) { const r = hitta(c); if (r) return r; }
+      return null;
+    };
+    return hitta(reg.detail);
+  })();
+
+  ok("förstoringen är stängd innan man klickar", reg.storbild.classList.contains("hide") === true);
+  klickbarBild.click();
+  ok("klick på bilden öppnar förstoringen", reg.storbild.classList.contains("hide") === false);
+  ok("förstoringen visar en bild", !!reg.storbild.children.find(c => c.tagName === "IMG"));
+  ok("bakgrunden låses när förstoringen är öppen", String(document.body.style.overflow) === "hidden",
+     String(document.body.style.overflow));
+
+  // Escape ska stänga förstoringen, inte detaljvyn
+  const hEsc = tangent("Escape");
+  ok("Escape stänger förstoringen", reg.storbild.classList.contains("hide") === true);
+  ok("Escape stänger inte detaljvyn samtidigt", reg.detail.classList.contains("hide") === false);
+  ok("Escape hindrade standardbeteendet", hEsc.defaultPrevented === true);
+  ok("bakgrunden låses upp igen", String(document.body.style.overflow) === "",
+     JSON.stringify(document.body.style.overflow));
+
+  // Stäng-knappen
+  klickbarBild.click();
+  const stangKnapp = (() => {
+    const hitta = e => {
+      if (e.tagName === "BUTTON" && String(e.className).includes("stor-stang")) return e;
+      for (const c of e.children) { const r = hitta(c); if (r) return r; }
+      return null;
+    };
+    return hitta(reg.storbild);
+  })();
+  ok("förstoringen har en stäng-knapp", !!stangKnapp);
+  if (stangKnapp) {
+    stangKnapp.click();
+    ok("stäng-knappen stänger förstoringen", reg.storbild.classList.contains("hide") === true);
+  }
+  ok("emojin/ikonen i stäng-knappen finns",
+     !!stangKnapp && String(stangKnapp.textContent).includes("Stäng"),
+     stangKnapp && stangKnapp.textContent);
 }
 
 console.log(failures === 0 ? "\nALLA TESTER GICK IGENOM" : `\n${failures} TEST MISSLYCKADES`);

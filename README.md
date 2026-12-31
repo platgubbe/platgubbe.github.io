@@ -19,7 +19,7 @@ och skriptet. Datan ligger inbäddad i `<script id="marknad-data">` som
 `window.MARKNAD_DATA`. En statisk sida kan inte läsa andra filer, så datan måste
 ligga inuti den — men **bilderna** är vanliga filer i `data/bilder/` och länkas dit.
 
-`data/marknad-items.json` är **7 kB** och innehåller titel, pris, kategori,
+`data/marknad-items.json` är **8 kB** och innehåller titel, pris, kategori,
 beskrivning, vägen till originalbilden och **ovalens koordinater** — den röda ring
 som markerar varan på fotot. Inga bilddata. Den är källan som varorna rättas i.
 
@@ -67,12 +67,12 @@ omslag. Formuläret finns kvar i git-historiken under taggen
 
 ## Publicering
 
-Repot på GitHub är `platgubbe/loppisiby`. GitHub Pages bygger från `main`
+Repot på GitHub är `platgubbe/platgubbe.github.io`. GitHub Pages bygger från `main`
 och mappen `/ (root)`.
 
 - `CNAME` innehåller `lassesloppisiby.se`
 - DNS pekar mot GitHubs fyra A-adresser
-- Adressen `platgubbe.github.io/loppisiby/` fungerar också
+- Adressen `platgubbe.github.io/` fungerar också
 
 ## Versionshantering
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.11.0">
+<meta name="version" content="2.11.1">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -28,23 +28,11 @@ button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}
 /* Inaktiverade knappar: behåll full textkontrast i stället för 55 % opacitet
    (som gav 3,84:1 och gjorde pilarna nästan osynliga) */
 button:disabled{opacity:1;background:var(--bg);color:var(--mu);border:1px solid var(--bd);cursor:default}
-input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);margin:4px 0 12px}
 .sect{font-size:1.15rem;margin:22px 0 6px}
-#admin .sect{margin-top:0}
-.field{margin-bottom:4px}
-.field label{display:block;font-weight:600;margin-bottom:4px;line-height:1.35}
-.field label .mu{font-weight:400;margin-left:6px;font-size:.8rem}
-.mu.warn{color:var(--er);font-weight:600}
-#prev{max-width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid var(--bd);background:var(--bd);margin-top:8px;display:block}
 .panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
-.msg{padding:8px 12px;border-radius:10px;margin:6px 0;max-width:85%;background:var(--bd)}
-.msg.me{margin-left:auto;background:var(--ac);color:var(--acx)}
-.msg small{display:block;opacity:.75;font-size:.75rem}
 .mu{color:var(--mu);font-size:.9rem}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips button{padding:6px 16px}.chips button.on{background:var(--ac);color:var(--acx)}.tag{display:inline-block;font-size:.75rem;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 8px;margin-top:2px}
 .ver{font-size:.75rem;color:var(--mu);text-decoration:none}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.actions button{margin:0!important}
-.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0}.nav button{margin:0!important}.nav .pos{margin-left:auto}
 /* Detaljvyn: smal rad överst med Tillbaka + räknare */
 .top{display:flex;align-items:center;gap:12px;margin:0 0 8px}
 .top .pos{margin-left:auto;font-size:.85rem}
@@ -105,25 +93,20 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .card:hover{border-color:var(--ac)}
 /* Rubriken får fokus programmatiskt för skärmläsaren - den ska inte ritas med ring */
 .panel h2:focus,.panel h2:focus-visible{outline:none}
-.kbd{font-size:.75rem;margin:10px 0 0}
 /* Text för skärmläsare: hörs men tar ingen plats på skärmen */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Svep i detaljvyn: bilden ska inte gå att dra iväg, och lodrät scroll ska
-   fortfarande fungera obehindrat */
-/* Svep i detaljvyn: bilden ska inte gå att dra iväg, och lodrät scroll ska
-   fortfarande fungera. Markeringen stängs av BARA på bilden - texten i
+   fortfarande fungera. Markeringen är avstängd BARA på bilden - texten i
    beskrivningen måste gå att markera och kopiera som vanligt. */
 #detail .big{-webkit-user-drag:none;user-select:none}
 #detail{touch-action:pan-y}
-.card h2:focus,.card h2:focus-visible{outline:none}
 @media(hover:none){.kbd{display:none}}
 body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
-@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:min(66vh,520px)}
-  input[type=file]{padding:8px}}
-/* Klickbar bild i detaljvyn: markera att den gar att forstora */
-/* Vanlig handpekare, som på Blocket och Marktplaats - inte förstoringsglas.
-   Glaset antyder att bilden skalas på plats; här öppnas en egen vy. */
+@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.big{max-height:min(66vh,520px)}}
+/* Klickbar bild i detaljvyn. Vanlig handpekare, som på Blocket och
+   Marktplaats - inte förstoringsglas. Glaset antyder att bilden skalas på
+   plats; här öppnas en egen vy. */
 .kan-klickas{cursor:pointer}
 .kan-klickas:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 /* Overlagg for den stora bilden */
@@ -201,7 +184,7 @@ function renderList(){
   });
 }
 
-var sistFokus=null,sparadScroll=0;
+var sistFokus=null,sparadScroll=0,storFokus=null;
 
 function openItem(it,n){
   if($("detail").classList.contains("hide")){
@@ -282,6 +265,8 @@ function openItem(it,n){
 function visaStor(it){
   var o=$("storbild");
   if(!o)return;
+  // Kom ihag var fokus stod, sa att vi kan lamna tillbaka den vid stangning.
+  storFokus=document.activeElement;
   o.textContent="";
   // Klick pa bakgrunden stanger - klick pa bilden gor det inte.
   o.onclick=function(e){if(e.target===o)stangStor()};
@@ -301,6 +286,10 @@ function stangStor(){
   if(!o)return;
   o.classList.add("hide");o.textContent="";
   document.body.style.overflow="";
+  // Tillbaka till den bild man kom ifran - annars hamnar fokus pa <body>
+  // och man far tabba genom hela listan igen.
+  if(storFokus&&storFokus.focus){try{storFokus.focus({preventScroll:true})}catch(e){}}
+  storFokus=null;
 }
 
 function closeItem(){

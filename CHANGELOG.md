@@ -16,6 +16,37 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.11.1] — 2026-12-31
+
+Rättelser efter en kritisk kodgranskning.
+
+### Fixat
+- **Fokus tappades när förstoringen stängdes.** Fokus låg på stäng-knappen, som
+  doldes — webbläsaren flyttade då fokus till `<body>` och man fick tabba genom
+  hela listan igen. Fokus går nu tillbaka till bilden man kom ifrån.
+- **`statisk-skript.js` och skriptblocket i `index.html` skilde sig** på en
+  avslutande nyrad. Nu är de exakt identiska.
+- `_granska-stor.html` saknades i `.gitignore` och kunde hamna i rotkatalogen.
+- **README pekade på fel repo** (`platgubbe/loppisiby` i stället för
+  `platgubbe/platgubbe.github.io`) och sade 7 kB där filen är 8 kB.
+
+### Borttaget
+- **Död CSS** som blev kvar efter att formuläret togs bort i 2.0.0:
+  `input,textarea,select`, `#admin`, `.field`, `#prev`, `.msg`, `.actions`,
+  `.nav`, `.kbd` och `.card h2` (korten har ingen `h2`). De fick det att se ut
+  som att funktioner fanns kvar som inte gör det.
+
+### Ändrat i testet
+- **3 nya kontroller:** att `statisk-skript.js` är exakt identisk med
+  `<script>`-blocket, att alla bildvägar finns på disk, och att alla varor har
+  en förstoring. Den första fångade genast att filerna drev isär.
+- **9 nya kontroller av förstoringen:** att den öppnas, låser bakgrunden,
+  stängs av Escape utan att stänga detaljvyn, och har en stäng-knapp.
+  Zoomvyn var tidigare helt otestad.
+- Totalt **92** kontroller.
+
+---
+
 ## [2.11.0] — 2026-12-31
 
 ### Ändrat

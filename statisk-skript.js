@@ -45,7 +45,7 @@ function renderList(){
   });
 }
 
-var sistFokus=null,sparadScroll=0;
+var sistFokus=null,sparadScroll=0,storFokus=null;
 
 function openItem(it,n){
   if($("detail").classList.contains("hide")){
@@ -126,6 +126,8 @@ function openItem(it,n){
 function visaStor(it){
   var o=$("storbild");
   if(!o)return;
+  // Kom ihag var fokus stod, sa att vi kan lamna tillbaka den vid stangning.
+  storFokus=document.activeElement;
   o.textContent="";
   // Klick pa bakgrunden stanger - klick pa bilden gor det inte.
   o.onclick=function(e){if(e.target===o)stangStor()};
@@ -145,6 +147,10 @@ function stangStor(){
   if(!o)return;
   o.classList.add("hide");o.textContent="";
   document.body.style.overflow="";
+  // Tillbaka till den bild man kom ifran - annars hamnar fokus pa <body>
+  // och man far tabba genom hela listan igen.
+  if(storFokus&&storFokus.focus){try{storFokus.focus({preventScroll:true})}catch(e){}}
+  storFokus=null;
 }
 
 function closeItem(){
