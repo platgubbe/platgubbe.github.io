@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="3.1.0">
+<meta name="version" content="3.1.1">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -78,6 +78,7 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 .stor-overlagg{position:fixed;inset:0;z-index:50;background:rgba(12,12,10,.92);
      display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer;
      overflow:auto}
+.stor-overlagg:focus,.stor-overlagg:focus-visible{outline:none}
 .stor-bild{max-width:100%;max-height:calc(100vh - 32px);width:auto;height:auto;object-fit:contain;
      border-radius:8px;display:block;cursor:default}
 .stor-stang{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;
@@ -111,9 +112,9 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 <div id="list" class="grid"></div>
 <div id="detail" class="hide"></div>
 </main>
-<div id="storbild" class="stor-overlagg hide" role="dialog" aria-modal="true" aria-label="Större bild"></div>
+<div id="storbild" class="stor-overlagg hide" tabindex="-1" role="dialog" aria-modal="true" aria-label="Större bild"></div>
 <script id="marknad-data">
-window.MARKNAD_DATA={"grupper":[{"id":"g1","namn":"Silver, mässing och bestick","beskrivning":"Elva föremål i silver och mässing: brickor, bägare, ljusstake, klocka och bestick.","bild":"data/bilder/grupp-silver.jpg","stor":"data/bilder/grupp-silver_stor.jpg","objekt":[{"nr":1,"titel":"Silverbricka med mindre silverföremål","pris":150,"beskrivning":"Rund silverbricka med en liten bägare, en skål med öra och ett mindre vågigt fat."},{"nr":2,"titel":"Två mässingsbägare på fot","pris":70,"beskrivning":"Två bägare i mässingsfärgad metall, båda med fot."},{"nr":3,"titel":"Liten dosa med blå ovansida och ljushållare","pris":40,"beskrivning":"Liten ask med blå ovansida, samt en liten ljushållare i metall."},{"nr":4,"titel":"Grillbestick i 12 delar","pris":150,"beskrivning":"Oöppnad förpackning med grillbestick. Etiketten anger 12 delar."},{"nr":5,"titel":"Lösa bestick i silverfärgad metall","pris":80,"beskrivning":"Knivar, gafflar och matskedar i blandade modeller."},{"nr":6,"titel":"Fem små teskedar","pris":40,"beskrivning":"Fem teskedar i silverfärgad metall."},{"nr":7,"titel":"Ljusstake i mässingsfärgad metall","pris":90,"beskrivning":"Ljusstake med fot och ljushållare."},{"nr":8,"titel":"Klocka i mässingsfärgad metall","pris":70,"beskrivning":"Bordsringklocka med långt tvinnat skaft och handtag."},{"nr":9,"titel":"Blå låda med två serveringsbestick","pris":90,"beskrivning":"Låda med röd insida och två serveringsbestick."},{"nr":10,"titel":"Mörk låda med två bestick i träskaft","pris":80,"beskrivning":"Mörk låda med två salladsbestick med träskaft."},{"nr":11,"titel":"Tårtspade och dessertgafflar","pris":50,"beskrivning":"Tårtspade och mönstrade dessertgafflar i silverfärgad metall."}],"forbehall":"Säljs som de är.","kategori":"Hem & hushåll","plats":"test 2 flera saker"},{"id":"g2","namn":"Telefoner och tillbehör","beskrivning":"Tio föremål: sex telefoner, två telefonjack, en sladd och adaptrar.","bild":"data/bilder/grupp-telefoner.jpg","stor":"data/bilder/grupp-telefoner_stor.jpg","objekt":[{"nr":1,"titel":"Knapptelefon i kartong","pris":150,"beskrivning":"Vit telefon med stora knappar, i öppnad kartong med bruksanvisning."},{"nr":2,"titel":"Telefon med extra stora knappar och display","pris":120,"beskrivning":"Vit telefon med display och förstorade knappar."},{"nr":3,"titel":"Smal telefon med knappsats på luren","pris":70,"beskrivning":"Smal vit lur med inbyggd knappsats."},{"nr":4,"titel":"Större runt telefonjack","pris":50,"beskrivning":"Vitt jack för väggmontage."},{"nr":5,"titel":"Knapptelefon med display","pris":130,"beskrivning":"Vit telefon med display och knappsats, grön och röd knapp nederst."},{"nr":6,"titel":"Beige knapptelefon av äldre modell","pris":110,"beskrivning":"Klassisk beige telefon med knappsats och sladd."},{"nr":7,"titel":"Mindre runt telefonjack","pris":40,"beskrivning":"Vitt jack för väggmontage."},{"nr":8,"titel":"Ihoprullad telefonkabel","pris":30,"beskrivning":"Vit förlängningssladd på rulle."},{"nr":9,"titel":"Telefonproppar och adaptrar","pris":20,"beskrivning":"En liten vit och en beige adapter."},{"nr":10,"titel":"Svart telefon i kartong","pris":150,"beskrivning":"Svart telefon i öppnad kartong."}],"forbehall":"Säljs som de är.","kategori":"Elektronik","plats":"test 2 flera saker"}]};
+window.MARKNAD_DATA={"grupper":[{"id":"g1","namn":"Silver, mässing och bestick","beskrivning":"Elva föremål i silver och mässing: brickor, bägare, ljusstake, klocka och bestick.","bild":"data/bilder/grupp-silver.jpg","stor":"data/bilder/grupp-silver_stor.jpg","objekt":[{"nr":1,"titel":"Silverbricka med mindre silverföremål","pris":150,"beskrivning":"Rund silverbricka med en liten bägare, en skål med öra och ett mindre vågigt fat."},{"nr":2,"titel":"Två mässingsbägare på fot","pris":70,"beskrivning":"Två bägare i mässingsfärgad metall, båda med fot."},{"nr":3,"titel":"Liten dosa med blå ovansida och ljushållare","pris":40,"beskrivning":"Liten ask med blå ovansida, samt en liten ljushållare i metall."},{"nr":4,"titel":"Grillbestick i 12 delar","pris":150,"beskrivning":"Oöppnad förpackning med grillbestick. Etiketten anger 12 delar."},{"nr":5,"titel":"Lösa bestick i silverfärgad metall","pris":80,"beskrivning":"Knivar, gafflar och matskedar i blandade modeller."},{"nr":6,"titel":"Fem små teskedar","pris":40,"beskrivning":"Fem teskedar i silverfärgad metall."},{"nr":7,"titel":"Ljusstake i mässingsfärgad metall","pris":90,"beskrivning":"Ljusstake med fot och ljushållare."},{"nr":8,"titel":"Klocka i mässingsfärgad metall","pris":70,"beskrivning":"Bordsringklocka i mässingsfärgad metall."},{"nr":9,"titel":"Blå låda med två serveringsbestick","pris":90,"beskrivning":"Låda med röd insida och två serveringsbestick."},{"nr":10,"titel":"Mörk låda med två bestick i träskaft","pris":80,"beskrivning":"Mörk låda med två salladsbestick med träskaft."},{"nr":11,"titel":"Tårtspade och dessertgafflar","pris":50,"beskrivning":"Tårtspade och mönstrade dessertgafflar i silverfärgad metall."}],"forbehall":"Säljs som de är.","kategori":"Hem & hushåll","plats":"test 2 flera saker"},{"id":"g2","namn":"Telefoner och tillbehör","beskrivning":"Tio föremål: sex telefoner, två telefonjack, en sladd och adaptrar.","bild":"data/bilder/grupp-telefoner.jpg","stor":"data/bilder/grupp-telefoner_stor.jpg","objekt":[{"nr":1,"titel":"Knapptelefon i kartong","pris":150,"beskrivning":"Vit telefon med stora knappar, i öppnad kartong med bruksanvisning."},{"nr":2,"titel":"Telefon med extra stora knappar och display","pris":120,"beskrivning":"Vit telefon med display och förstorade knappar."},{"nr":3,"titel":"Smal telefon med knappsats på luren","pris":70,"beskrivning":"Smal vit lur med inbyggd knappsats."},{"nr":4,"titel":"Större runt telefonjack","pris":50,"beskrivning":"Vitt jack för väggmontage."},{"nr":5,"titel":"Knapptelefon med display","pris":130,"beskrivning":"Vit telefon med display och knappsats, grön och röd knapp nederst."},{"nr":6,"titel":"Beige knapptelefon av äldre modell","pris":110,"beskrivning":"Klassisk beige telefon med knappsats och sladd."},{"nr":7,"titel":"Mindre runt telefonjack","pris":40,"beskrivning":"Vitt jack för väggmontage."},{"nr":8,"titel":"Ihoprullad telefonkabel","pris":30,"beskrivning":"Vit förlängningssladd på rulle."},{"nr":9,"titel":"Telefonproppar och adaptrar","pris":20,"beskrivning":"En liten vit och en beige adapter."},{"nr":10,"titel":"Svart telefon i kartong","pris":150,"beskrivning":"Svart telefon i öppnad kartong."}],"forbehall":"Säljs som de är.","kategori":"Elektronik","plats":"test 2 flera saker"}]};
 </script>
 <script>
 (function(){
@@ -311,7 +312,14 @@ function visaStor(g, franHistorik){
   if(!o||!o.classList.contains("hide"))return;
   storFokus=document.activeElement;
   o.textContent="";
-  o.onclick=function(e){if(e.target===o)stangStor()};
+  // Klick på bakgrunden stänger. Klick på själva bilden ska inte släppa ut
+  // tangentbordsfokus till body: lägg då fokus på överlägget (tabindex -1).
+  o.onclick=function(e){
+    if(e.target===o){stangStor()}
+    else if(e.target&&e.target.classList&&e.target.classList.contains("stor-bild")){
+      try{o.focus({preventScroll:true})}catch(x){}
+    }
+  };
   var bild=el("img","stor-bild");
   bild.src=bildUrl(g.stor||g.bild);bild.alt=bildAlt(g);
   bild.setAttribute("width",String(GRUPP_BILD));bild.setAttribute("height",String(GRUPP_BILD));
@@ -350,7 +358,17 @@ function closeGrupp(franHistorik){
   // Listan byggs INTE om här. Korten är kvar i DOM:en och därför kan fokus
   // återlämnas till kortet man kom från; annars pekar sistFokus på en borttagen nod.
   window.scrollTo(0,sparadScroll);
-  if(sistFokus&&sistFokus.focus){try{sistFokus.focus({preventScroll:true})}catch(e){}}
+  var mal=sistFokus;
+  // Har man kommit via en adress/historik finns inget kort att gå tillbaka
+  // till (activeElement var body). Fokusera då första kortet i listan hellre
+  // än att lämna fokus på sidans början.
+  if(!mal||mal===document.body||(document.contains&&!document.contains(mal))){
+    mal=null;
+    var L=$("list");
+    for(var mi=0;mi<L.children.length;mi++){if(L.children[mi].tagName==="DIV"){mal=L.children[mi];break}}
+    if(!mal){var C=$("chips");if(C&&C.children.length)mal=C.children[0]}
+  }
+  if(mal&&mal.focus){try{mal.focus({preventScroll:true})}catch(e){}}
   sistFokus=null;
   if(!franHistorik){
     if(historikTryckt){
@@ -371,6 +389,13 @@ function synkaFranAdress(){
     if(!$("detail").classList.contains("hide"))closeGrupp(true);
     historikTryckt=false;
     return;
+  }
+  // Adressen kan peka på en grupp som inte matchar det aktiva filtret, t.ex.
+  // när man trycker Framåt till en grupp man öppnat innan ett filter valdes.
+  // Nollställ då filtret och rita om, så att räknaren och pilarna stämmer med
+  // listan när gruppen stängs.
+  if(filter&&g.kategori!==filter){
+    filter="";renderList();
   }
   historikTryckt=!!(st&&st.grupp);
   if(vald!==g||$("detail").classList.contains("hide"))openGrupp(g,true);
