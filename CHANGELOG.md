@@ -16,6 +16,30 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.12.0] — 2026-12-31
+
+### Nytt
+- **Sex telefoner, ny kategori "Elektronik".** Från en ny gruppbild: trådlös
+  telefon i kartong, lös lur, beige bordsmodell, beige med display, mörk i
+  kartong, vit med display. Tillbehören (två dosor, sladd, kontakt) säljs
+  styckvis för 10 kr och nämns i varje beskrivning.
+
+### Ändrat
+- **Ny basbild för alla elva metallvarorna.** Föremålen ligger nu åtskilda i
+  stället för i en hög, så var och en syns tydligt. Alla ovaler är utritade på
+  nytt mot den nya bilden, och den används också som förstoring utan ringar.
+- **Grillbesticket beskrivs som vara, inte som förpackning.** "Gul etikett märkt
+  GRILLBESTICK med bilder av bestick" sade ingenting för en köpare. Nu: "Grillbestick
+  i 12 delar, oöppnad förpackning. Besticken har träfärgade skaft."
+
+### Ändrat i testet
+- **Testerna är dataoberoende.** Antalet varor läses ur datan i stället för att
+  hårdkodas till 11 — annars faller 22 kontroller så fort en vara läggs till.
+  Nu står det `N varor i listan` och `1 av N`, och sviten klarar vilket antal som
+  helst. Fortfarande 92 kontroller.
+
+---
+
 ## [2.11.1] — 2026-12-31
 
 Rättelser efter en kritisk kodgranskning.

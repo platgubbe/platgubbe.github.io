@@ -16,10 +16,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 172,
-        "cy": 400,
-        "rx": 115,
-        "ry": 100
+        "cx": 171,
+        "cy": 356,
+        "rx": 132,
+        "ry": 105
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -37,10 +37,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 232,
-        "cy": 368,
-        "rx": 66,
-        "ry": 55
+        "cx": 200,
+        "cy": 355,
+        "rx": 67,
+        "ry": 53
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -58,9 +58,9 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 138,
-        "cy": 370,
-        "rx": 50,
+        "cx": 123,
+        "cy": 338,
+        "rx": 51,
         "ry": 42
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
@@ -79,10 +79,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 300,
-        "cy": 447,
-        "rx": 38,
-        "ry": 42
+        "cx": 290,
+        "cy": 444,
+        "rx": 40,
+        "ry": 37
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -100,10 +100,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 95,
-        "cy": 490,
-        "rx": 58,
-        "ry": 52
+        "cx": 104,
+        "cy": 482,
+        "rx": 95,
+        "ry": 72
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -111,7 +111,7 @@
       "id": "i1798560800624",
       "title": "Grillbestick i oöppnat paket",
       "price": 150,
-      "description": "Grillbestick i oöppnad plastförpackning. Gul etikett märkt ”GRILLBESTICK” med bilder av bestick. Säljs som den är.",
+      "description": "Grillbestick i 12 delar, oöppnad förpackning. Besticken har träfärgade skaft. Säljs som den är.",
       "category": "Hem & hushåll",
       "status": "active",
       "ts": 1798560800625,
@@ -122,9 +122,9 @@
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
         "cx": 428,
-        "cy": 335,
-        "rx": 140,
-        "ry": 72
+        "cy": 356,
+        "rx": 114,
+        "ry": 85
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -142,10 +142,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 671,
-        "cy": 415,
-        "rx": 70,
-        "ry": 76
+        "cx": 652,
+        "cy": 400,
+        "rx": 75,
+        "ry": 95
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -163,9 +163,9 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 783,
-        "cy": 418,
-        "rx": 78,
+        "cx": 788,
+        "cy": 380,
+        "rx": 83,
         "ry": 95
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
@@ -184,10 +184,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 597,
-        "cy": 420,
-        "rx": 62,
-        "ry": 50
+        "cx": 576,
+        "cy": 338,
+        "rx": 54,
+        "ry": 69
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -205,10 +205,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 658,
-        "cy": 528,
-        "rx": 60,
-        "ry": 55
+        "cx": 635,
+        "cy": 543,
+        "rx": 57,
+        "ry": 54
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -226,12 +226,132 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 345,
-        "cy": 488,
-        "rx": 128,
-        "ry": 72
+        "cx": 397,
+        "cy": 482,
+        "rx": 116,
+        "ry": 81
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
+    },
+    {
+      "id": "i1798560800700",
+      "title": "Trådlös telefon i kartong",
+      "price": 150,
+      "description": "Trådlös telefon med laddstation i öppnad kartong. Svart/vit, knappsats med display. Bruksanvisning medföljer. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "category": "Elektronik",
+      "status": "active",
+      "ts": 1798679868779,
+      "bilder": [
+        "i1798560800700-telefon_vit_kartong.jpg"
+      ],
+      "bild": "data/bilder/i1798560800700-telefon_vit_kartong.jpg",
+      "stor": "data/bilder/stor/grupp-20261214_telefoner_stor.jpg",
+      "oval": {
+        "cx": 145,
+        "cy": 431,
+        "rx": 119,
+        "ry": 92
+      }
+    },
+    {
+      "id": "i1798560800702",
+      "title": "Telefonlur i vitt",
+      "price": 40,
+      "description": "Lös telefonlur i vitt med sladd. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "category": "Elektronik",
+      "status": "active",
+      "ts": 1798679868799,
+      "bilder": [
+        "i1798560800702-telefon_lur_vit.jpg"
+      ],
+      "bild": "data/bilder/i1798560800702-telefon_lur_vit.jpg",
+      "stor": "data/bilder/stor/grupp-20261214_telefoner_stor.jpg",
+      "oval": {
+        "cx": 352,
+        "cy": 439,
+        "rx": 62,
+        "ry": 92
+      }
+    },
+    {
+      "id": "i1798560800704",
+      "title": "Bordstelefon i beige med knappsats",
+      "price": 120,
+      "description": "Bordstelefon i beige med knappsats och sladd. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "category": "Elektronik",
+      "status": "active",
+      "ts": 1798679868821,
+      "bilder": [
+        "i1798560800704-telefon_beige_bordsmodell.jpg"
+      ],
+      "bild": "data/bilder/i1798560800704-telefon_beige_bordsmodell.jpg",
+      "stor": "data/bilder/stor/grupp-20261214_telefoner_stor.jpg",
+      "oval": {
+        "cx": 642,
+        "cy": 369,
+        "rx": 112,
+        "ry": 86
+      }
+    },
+    {
+      "id": "i1798560800706",
+      "title": "Bordstelefon i beige med display",
+      "price": 130,
+      "description": "Bordstelefon i beige med display och knappsats. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "category": "Elektronik",
+      "status": "active",
+      "ts": 1798679868842,
+      "bilder": [
+        "i1798560800706-telefon_beige_display.jpg"
+      ],
+      "bild": "data/bilder/i1798560800706-telefon_beige_display.jpg",
+      "stor": "data/bilder/stor/grupp-20261214_telefoner_stor.jpg",
+      "oval": {
+        "cx": 510,
+        "cy": 497,
+        "rx": 92,
+        "ry": 114
+      }
+    },
+    {
+      "id": "i1798560800708",
+      "title": "Telefon i mörkt utförande i kartong",
+      "price": 150,
+      "description": "Telefon i mörkt utförande med sladd i öppnad kartong. Bruksanvisning medföljer. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "category": "Elektronik",
+      "status": "active",
+      "ts": 1798679868861,
+      "bilder": [
+        "i1798560800708-telefon_mork_kartong.jpg"
+      ],
+      "bild": "data/bilder/i1798560800708-telefon_mork_kartong.jpg",
+      "stor": "data/bilder/stor/grupp-20261214_telefoner_stor.jpg",
+      "oval": {
+        "cx": 866,
+        "cy": 457,
+        "rx": 110,
+        "ry": 110
+      }
+    },
+    {
+      "id": "i1798560800710",
+      "title": "Bordstelefon i vitt med display",
+      "price": 130,
+      "description": "Bordstelefon i vitt med display och knappsats, grön och röd knapp nederst. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "category": "Elektronik",
+      "status": "active",
+      "ts": 1798679868881,
+      "bilder": [
+        "i1798560800710-telefon_vit_display.jpg"
+      ],
+      "bild": "data/bilder/i1798560800710-telefon_vit_display.jpg",
+      "stor": "data/bilder/stor/grupp-20261214_telefoner_stor.jpg",
+      "oval": {
+        "cx": 163,
+        "cy": 615,
+        "rx": 107,
+        "ry": 105
+      }
     }
   ],
   "locs": {

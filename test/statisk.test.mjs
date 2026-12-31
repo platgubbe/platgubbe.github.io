@@ -3,6 +3,9 @@ import fs from "node:fs";
 
 const html = new TextDecoder("utf-8").decode(fs.readFileSync("index.html"));const dataBlock = html.match(/<script id="marknad-data">([\s\S]*?)<\/script>/)[1];
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const DATAT = JSON.parse(dataBlock.match(/window\.MARKNAD_DATA=(\s*\{[\s\S]*\});?\s*$/)[1]);
+const ANTAL = DATAT.items.length;
+const SISTA = ANTAL - 1;
 
 let failures = 0;
 const ok = (n, c, x = "") => { console.log(`${c ? "PASS" : "FAIL"}  ${n}${x ? "  -> " + x : ""}`); if (!c) failures++; };
@@ -94,7 +97,7 @@ try {
 console.log("=== Statisk sida (index.html) ===");
 ok("skriptet körs utan fel", !threw, threw && threw.message);
 const kort = reg.list.children.filter(c => c.tagName === "DIV");
-ok("elva varor i listan", kort.length === 11, String(kort.length));
+ok(`${ANTAL} varor i listan`, kort.length === ANTAL, String(kort.length));
 const txt = reg.list.text().replace(/\s+/g, " ");
 ok("brickan syns", /Rund bricka/.test(txt));
 ok("pris formaterat", /120 kr/.test(txt));
@@ -155,7 +158,7 @@ ok("bilden ligger före titeln i detaljvyn", (() => {
   ok("detaljvyn har ingen synlig 'Vara N av N'-text", !/Vara \d+ av \d+/.test(d));
   ok("skärmläsartexten ligger i en osynlig live-region", (() => {
     const l = reg.live;
-    return l && l.classList.contains("sr-only") && /Vara 1 av 11/.test(l.textContent);
+    return l && l.classList.contains("sr-only") && new RegExp("Vara 1 av "+ANTAL).test(l.textContent);
   })(), reg.live && reg.live.textContent);
 
   // --- tvåkolumnslayout och pilar ovanpå bilden ---
@@ -262,7 +265,7 @@ const raknare = () => {
 
 if (kort[0]) {
   kort[0].click();
-  ok("räknare visar '1 av 11'", raknare() === "1 av 11", raknare());
+  ok("räknare visar '1 av N'", raknare() === `1 av ${ANTAL}`, raknare());
 
   const prev0 = knapp("Föregående"), next0 = knapp("Nästa");
   ok("både Föregående och Nästa finns", !!prev0 && !!next0);
@@ -271,7 +274,7 @@ if (kort[0]) {
 
   next0.click();
   ok("Nästa går till vara 2", /Fyrkantigt fat/.test(titel() || ""), titel());
-  ok("räknaren följer med till '2 av 11'", raknare() === "2 av 11", raknare());
+  ok("räknaren följer med till '2 av N'", raknare() === `2 av ${ANTAL}`, raknare());
   ok("Föregående blir aktiv på vara 2", knapp("Föregående").disabled === false);
 
   knapp("Föregående").click();
@@ -283,15 +286,15 @@ if (kort[0]) {
     if (!n || n.disabled) break;
     n.click();
   }
-  ok("kan bläddra till sista varan", /Bestickbunke/.test(titel() || ""), titel());
-  ok("räknare visar '11 av 11'", raknare() === "11 av 11", raknare());
+  ok("kan bläddra till sista varan", titel() === DATAT.items[SISTA].title, titel());
+  ok("räknare visar 'N av N'", raknare() === `${ANTAL} av ${ANTAL}`, raknare());
   ok("Nästa är inaktiverad på sista varan", knapp("Nästa").disabled === true);
 
   knapp("Tillbaka").click();
   ok("Tillbaka stänger detaljvyn", reg.detail.classList.contains("hide") && !reg.list.classList.contains("hide"));
 
   kort[3].click();
-  ok("öppnar man vara 4 direkt visas '4 av 11'", raknare() === "4 av 11", raknare());
+  ok("öppnar man vara 4 direkt visas '4 av N'", raknare() === `4 av ${ANTAL}`, raknare());
 }
 
 // --- tangentbord: öppna ett kort med Enter/Space ---
@@ -327,26 +330,26 @@ if (kort[0]) {
   ok("sveplyssnare är registrerade", touchLyssnare.touchstart.length === 1 && touchLyssnare.touchend.length === 1);
 
   öppnaFörsta();
-  ok("utgångsläge inför svep: vara 1", raknare() === "1 av 11", raknare());
+  ok("utgångsläge inför svep: vara 1", raknare() === `1 av ${ANTAL}`, raknare());
 
   svep(-120);
   ok("svep åt vänster går till vara 2", /Fyrkantigt fat/.test(titel() || ""), titel());
 
   svep(-120);
-  ok("svep vänster igen går till vara 3", raknare() === "3 av 11", raknare());
+  ok("svep vänster igen går till vara 3", raknare() === `3 av ${ANTAL}`, raknare());
 
   svep(120);
-  ok("svep åt höger går tillbaka till vara 2", raknare() === "2 av 11", raknare());
+  ok("svep åt höger går tillbaka till vara 2", raknare() === `2 av ${ANTAL}`, raknare());
 
   svep(-30);
-  ok("litet svep (30 px) byter inte vara", raknare() === "2 av 11", raknare());
+  ok("litet svep (30 px) byter inte vara", raknare() === `2 av ${ANTAL}`, raknare());
 
   svep(-40, 90);
-  ok("lodrätt rörelse byter inte vara", raknare() === "2 av 11", raknare());
+  ok("lodrätt rörelse byter inte vara", raknare() === `2 av ${ANTAL}`, raknare());
 
   öppnaFörsta();
   svep(120);
-  ok("svep höger på första varan går inte förbi", raknare() === "1 av 11", raknare());
+  ok("svep höger på första varan går inte förbi", raknare() === `1 av ${ANTAL}`, raknare());
 
   knapp("Tillbaka").click();
   svep(-120);
@@ -365,31 +368,31 @@ if (kort[0]) {
 
   reg.detail.classList.add("hide");
   kort[0].click();
-  ok("utgångsläge: vara 1 av 11", raknare() === "1 av 11", raknare());
+  ok("utgångsläge: vara 1 av N", raknare() === `1 av ${ANTAL}`, raknare());
 
   const h1 = tangent("ArrowRight");
   ok("högerpil går till vara 2", /Fyrkantigt fat/.test(titel() || ""), titel());
   ok("högerpil hindrar sidans egen scrollning", h1.defaultPrevented === true);
 
   tangent("ArrowRight");
-  ok("högerpil igen går till vara 3", raknare() === "3 av 11", raknare());
+  ok("högerpil igen går till vara 3", raknare() === `3 av ${ANTAL}`, raknare());
 
   tangent("ArrowLeft");
-  ok("vänsterpil går tillbaka till vara 2", raknare() === "2 av 11", raknare());
+  ok("vänsterpil går tillbaka till vara 2", raknare() === `2 av ${ANTAL}`, raknare());
 
   tangent("ArrowLeft");
-  ok("vänsterpil till vara 1", raknare() === "1 av 11", raknare());
+  ok("vänsterpil till vara 1", raknare() === `1 av ${ANTAL}`, raknare());
 
   const hEdge = tangent("ArrowLeft");
-  ok("vänsterpil på första varan går inte förbi", raknare() === "1 av 11", raknare());
+  ok("vänsterpil på första varan går inte förbi", raknare() === `1 av ${ANTAL}`, raknare());
   ok("vänsterpil i kanten hindrar inte scrollning", hEdge.defaultPrevented === false);
 
   // sista varan
   let vv = 0;
   while (vv++ < 30) tangent("ArrowRight");
-  ok("högerpil kan bläddra till sista varan", raknare() === "11 av 11", raknare());
+  ok("högerpil kan bläddra till sista varan", raknare() === `${ANTAL} av ${ANTAL}`, raknare());
   const hEdge2 = tangent("ArrowRight");
-  ok("högerpil på sista varan går inte förbi", raknare() === "11 av 11", raknare());
+  ok("högerpil på sista varan går inte förbi", raknare() === `${ANTAL} av ${ANTAL}`, raknare());
   ok("högerpil i kanten hindrar inte scrollning", hEdge2.defaultPrevented === false);
 
   // Escape stänger
@@ -402,12 +405,12 @@ if (kort[0]) {
   // snedstreck: pilar ska inte funka med ctrl/meta (t.ex. Ctrl+← i webbläsaren)
   kort[0].click();
   const hCtrl = tangent("ArrowRight", { ctrlKey: true });
-  ok("Ctrl+högerpil rör inte varan", raknare() === "1 av 11", raknare());
+  ok("Ctrl+högerpil rör inte varan", raknare() === `1 av ${ANTAL}`, raknare());
   ok("Ctrl+högerpil hindrar inte webbläsaren", hCtrl.defaultPrevented === false);
 
   // skrivfält ska inte påverkas
   const hInput = tangent("ArrowRight", { target: { tagName: "INPUT", isContentEditable: false } });
-  ok("piltangent i skrivfält rör inte varan", raknare() === "1 av 11", raknare());
+  ok("piltangent i skrivfält rör inte varan", raknare() === `1 av ${ANTAL}`, raknare());
   ok("piltangent i skrivfält hindrar inte fältet", hInput.defaultPrevented === false);
 }
 
