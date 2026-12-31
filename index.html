@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="3.1.1">
+<meta name="version" content="3.1.2">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -34,6 +34,7 @@ main{max-width:1000px;margin:auto;padding:8px 16px 40px;box-sizing:border-box;ov
    kolumnerna spiller över kanten. */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer;min-width:0}
+.card .b{padding:12px 14px 14px}
 .card img,.ph{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;display:block;background:var(--bd)}
 button{font:inherit;min-height:44px;touch-action:manipulation;border:0;border-radius:8px;padding:10px 16px;background:var(--ac);color:var(--acx);cursor:pointer}
 button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}button:disabled{opacity:1;background:var(--bg);color:var(--mu);border:1px solid var(--bd);cursor:default}
@@ -68,7 +69,7 @@ button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}butto
 #detail{touch-action:pan-y}
 body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
-@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.big{max-height:min(66vh,520px)}}
+@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:10px 12px 12px;font-size:.95rem}.panel{padding:12px}.big{max-height:min(66vh,520px)}}
 /* Klickbar bild i detaljvyn. Vanlig handpekare, som på Blocket och
    Marktplaats - inte förstoringsglas. Glaset antyder att bilden skalas på
    plats; här öppnas en egen vy. */
@@ -182,7 +183,6 @@ function renderList(){
     var c=el("div","card");
     c.tabIndex=0;c.setAttribute("role","button");
     c.setAttribute("aria-label",g.namn+", "+antal(g)+" föremål");
-    if(g.id)c.setAttribute("data-gid",g.id);
     var im=el("img");im.loading="lazy";im.src=bildUrl(g.bild);im.alt="";
     im.setAttribute("width",String(KORT_BILD));im.setAttribute("height",String(KORT_BILD));
     im.onerror=function(){var d=document.createElement("div");d.className="ph";
