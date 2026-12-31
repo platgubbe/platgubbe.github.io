@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="3.0.0">
+<meta name="version" content="3.0.1">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -20,18 +20,13 @@ main{max-width:1000px;margin:auto;padding:8px 16px 40px;box-sizing:border-box;ov
    minmax(0,1fr) låter kolumnerna krympa i stället för att spilla över kanten. */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer;min-width:0}
-.card img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bd)}
-.card .b{padding:12px}.price{font-weight:700;color:var(--ac)}
-.sold{color:var(--er);font-weight:600}
+.card img,.ph{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;background:var(--bd)}
 button{font:inherit;min-height:44px;touch-action:manipulation;border:0;border-radius:8px;padding:10px 16px;background:var(--ac);color:var(--acx);cursor:pointer}
-button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}
-/* Inaktiverade knappar: behåll full textkontrast i stället för 55 % opacitet
-   (som gav 3,84:1 och gjorde pilarna nästan osynliga) */
-button:disabled{opacity:1;background:var(--bg);color:var(--mu);border:1px solid var(--bd);cursor:default}
+button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}button:disabled{opacity:1;background:var(--bg);color:var(--mu);border:1px solid var(--bd);cursor:default}
 .sect{font-size:1.15rem;margin:22px 0 6px}
 .panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
 .mu{color:var(--mu);font-size:.9rem}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips button{padding:6px 16px}.chips button.on{background:var(--ac);color:var(--acx)}.tag{display:inline-block;font-size:.75rem;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 8px;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips button{padding:6px 16px}.chips button.on{background:var(--ac);color:var(--acx)}
 .ver{font-size:.75rem;color:var(--mu);text-decoration:none}
 /* Detaljvyn: smal rad överst med Tillbaka + räknare */
 .top{display:flex;align-items:center;gap:12px;margin:0 0 8px}
@@ -39,54 +34,18 @@ button:disabled{opacity:1;background:var(--bg);color:var(--mu);border:1px solid 
 /* Panelen är en spalt på mobil och två spalter på bred skärm */
 .panel{display:grid;gap:16px;grid-template-columns:1fr}
 .panel h2{margin:0 0 4px;font-size:1.25rem;line-height:1.3}
-.panel .price{font-size:1.35rem;margin:8px 0 4px}
-.panel p{margin:6px 0}
-/* Rammen är en egen yta några nyanser från sidan, och ger pilarna eget
-   utrymme så att de aldrig behöver ligga ovanpå motivet.
-   Pilarna tar alltid plats (även inaktiva) så att bilden sitter centrerad
-   och ramen inte hoppar när man bläddrar mellan första/sista varan. */
-.vkall{min-width:0;width:100%}
-.ram{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
-     gap:10px;padding:12px;border-radius:14px;background:var(--ram);
-     max-width:100%;box-sizing:border-box}
-/* Bilden tar mittenkolumnen och centreras där, så pilarnas plats är fast */
-.big{grid-column:2;justify-self:center;min-width:0;max-width:100%;
-     max-height:min(58vh,520px);width:auto;height:auto;
-     object-fit:contain;border-radius:8px;display:block}
+.panel
+.panel p{margin:6px 0}.vkall{min-width:0;width:100%}
+.ram{display:flex;align-items:center;justify-content:center;padding:12px;border-radius:14px;background:var(--ram);max-width:100%;box-sizing:border-box}.big{min-width:0;max-width:100%;max-height:min(62vh,560px);width:auto;height:auto;object-fit:contain;border-radius:8px;display:block}
 .ph.big{width:100%;aspect-ratio:4/3}
 /* Pilarna sitter i ramens ytterkanter, lodrätt centrerade */
 /* Pilen ritas med två vridna streck i stället för tecknet "›". Tecken som
    › och ‹ sitter snett i sin glyf, så de ser felcentrerade ut i en rund knapp.
    Ett streck-par kan vi placera exakt på mitten. */
-.pil{position:relative;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;
-     background:var(--card);color:transparent;border:1px solid var(--bd);font-size:0;
-     cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.10);
-     transition:background .15s;display:none}
-/* Chevronens synliga massa ligger i vänsterkanten där strecken möts, inte i
-   mitten av sin ruta. En rak -50% centrerar rutan men lämnar pilen förskjuten
-   åt höger. Vi flyttar därför 1,2 px åt vänster så att tyngdpunkten hamnar mitt
-   i knappen. Högerpil och vänsterpil är spegelvända och behöver var sin
-   justering. */
-.pil::before{content:"";position:absolute;top:50%;left:50%;
-     width:9px;height:9px;border-top:2px solid var(--tx);border-right:2px solid var(--tx);
-     transform:translate(calc(-50% - 1.2px),-50%) rotate(45deg);border-radius:1px}
-.pil.forra::before{transform:translate(calc(-50% + 1.2px),-50%) rotate(-135deg)}
-.pil.forra{grid-column:1;grid-row:1}
-.pil.nasta{grid-column:3;grid-row:1}
-.pil:hover:not(:disabled){background:var(--ac);border-color:var(--ac)}
-.pil:hover:not(:disabled)::before{border-color:var(--acx)}
-/* Inaktiva pilar syns kvar men dämpade - utrymmet ska vara detsamma */
-.pil:disabled{opacity:.3;cursor:default}
-/* Piltrad för mobil - dold från 900 px, där ramen tar hand om pilarna */
-.piller{display:flex;gap:8px;margin:0 0 10px}
-.piller button{flex:1 1 0;min-width:0}
 /* Två spalter från 900 px: bild vänster, uppgifterna höger (som Blocket/Marktplaats) */
 @media(min-width:900px){
   .panel{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:24px;align-items:start}
-  .big{max-height:min(70vh,640px)}
-  .pil{display:block;width:48px;height:48px}   /* ramen tar över */
-  .piller{display:none}   /* piltraden behövs bara på mobil */
-}
+  .big{max-height:min(70vh,640px)}   /* ramen tar över */   }
 /* Synlig fokusring: sidan var tidigare helt beroende av webbläsarens standardring */
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
 .card:focus-visible{outline-offset:-3px}
@@ -100,7 +59,7 @@ button:disabled{opacity:1;background:var(--bg);color:var(--mu);border:1px solid 
    beskrivningen måste gå att markera och kopiera som vanligt. */
 #detail .big{-webkit-user-drag:none;user-select:none}
 #detail{touch-action:pan-y}
-@media(hover:none){.kbd{display:none}}
+@media(hover:none){}
 body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
 @media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.big{max-height:min(66vh,520px)}}
@@ -140,16 +99,14 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 <main>
 <div id="status" class="mu hide"></div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
-<div id="stat" class="mu hide"></div>
-<h2 class="sect" id="sect">Varor till salu</h2>
+<h2 class="sect" id="sect">Till salu</h2>
 <div id="chips" class="chips"></div>
 <div id="list" class="grid"></div>
 <div id="detail" class="hide"></div>
 <div id="storbild" class="stor-overlagg hide" role="dialog" aria-modal="true" aria-label="Större bild"></div>
-<datalist id="placelist"></datalist>
 </main>
 <script id="marknad-data">
-window.MARKNAD_DATA={"app":"lnb","version":2,"grupper":[{"id":"g1","namn":"Silver, mässing och bestick","beskrivning":"Elva föremål i silver och mässing: brickor, bägare, ljusstake, klocka och bestick.","bild":"data/bilder/grupp-silver.jpg","stor":"data/bilder/grupp-silver_stor.jpg","objekt":[{"nr":1,"titel":"Silverbricka med mindre silverföremål","pris":150,"beskrivning":"Rund silverbricka med en liten bägare, en skål med öra och ett mindre vågigt fat."},{"nr":2,"titel":"Två mässingsbägare på fot","pris":70,"beskrivning":"Två bägare i mässingsfärgad metall, båda med fot."},{"nr":3,"titel":"Liten dosa med blå ovansida och ljushållare","pris":40,"beskrivning":"Liten ask med blå ovansida, samt en liten ljushållare i metall."},{"nr":4,"titel":"Grillbestick i 12 delar","pris":150,"beskrivning":"Oöppnad förpackning med grillbestick. Etiketten anger 12 delar."},{"nr":5,"titel":"Lösa bestick i silverfärgad metall","pris":80,"beskrivning":"Knivar, gafflar och matskedar i blandade modeller."},{"nr":6,"titel":"Fem små teskedar","pris":40,"beskrivning":"Fem teskedar i silverfärgad metall."},{"nr":7,"titel":"Ljusstake i mässingsfärgad metall","pris":90,"beskrivning":"Ljusstake med fot och ljushållare."},{"nr":8,"titel":"Klocka i mässingsfärgad metall","pris":70,"beskrivning":"Bordsringklocka med långt tvinnat skaft och handtag."},{"nr":9,"titel":"Blå låda med två serveringsbestick","pris":90,"beskrivning":"Låda med röd insida och två serveringsbestick."},{"nr":10,"titel":"Mörk låda med två bestick i träskaft","pris":80,"beskrivning":"Mörk låda med två salladsbestick med träskaft."},{"nr":11,"titel":"Tårtspade och dessertgafflar","pris":50,"beskrivning":"Tårtspade och mönstrade dessertgafflar i silverfärgad metall."}],"forbehall":"Säljs som den är.","kategori":"Hem & hushåll"},{"id":"g2","namn":"Telefoner och tillbehör","beskrivning":"Tio föremål: fyra telefoner, en lös lur, två telefonjack, sladd, adaptrar och en telefon i kartong.","bild":"data/bilder/grupp-telefoner.jpg","stor":"data/bilder/grupp-telefoner_stor.jpg","objekt":[{"nr":1,"titel":"Knapptelefon i kartong","pris":150,"beskrivning":"Vit telefon med stora knappar, i öppnad kartong med bruksanvisning."},{"nr":2,"titel":"Telefon med extra stora knappar och display","pris":120,"beskrivning":"Vit telefon med display och förstorade knappar."},{"nr":3,"titel":"Smal telefon med knappsats på luren","pris":70,"beskrivning":"Smal vit lur med inbyggd knappsats."},{"nr":4,"titel":"Större runt telefonjack","pris":50,"beskrivning":"Vitt jack för väggmontage."},{"nr":5,"titel":"Knapptelefon med display","pris":130,"beskrivning":"Vit telefon med display och knappsats, grön och röd knapp nederst."},{"nr":6,"titel":"Beige knapptelefon av äldre modell","pris":110,"beskrivning":"Klassisk beige telefon med knappsats och sladd."},{"nr":7,"titel":"Mindre runt telefonjack","pris":40,"beskrivning":"Vitt jack för väggmontage."},{"nr":8,"titel":"Ihoprullad telefonkabel","pris":30,"beskrivning":"Vit förlängningssladd på rulle."},{"nr":9,"titel":"Telefonproppar och adaptrar","pris":20,"beskrivning":"En liten vit och en beige adapter."},{"nr":10,"titel":"Svart telefon i kartong","pris":150,"beskrivning":"Svart telefon i öppnad kartong."}],"forbehall":"Säljs som den är.","kategori":"Elektronik"}]};
+window.MARKNAD_DATA={"app":"lnb","version":2,"grupper":[{"id":"g1","namn":"Silver, mässing och bestick","beskrivning":"Elva föremål i silver och mässing: brickor, bägare, ljusstake, klocka och bestick.","bild":"data/bilder/grupp-silver.jpg","stor":"data/bilder/grupp-silver_stor.jpg","objekt":[{"nr":1,"titel":"Silverbricka med mindre silverföremål","pris":150,"beskrivning":"Rund silverbricka med en liten bägare, en skål med öra och ett mindre vågigt fat."},{"nr":2,"titel":"Två mässingsbägare på fot","pris":70,"beskrivning":"Två bägare i mässingsfärgad metall, båda med fot."},{"nr":3,"titel":"Liten dosa med blå ovansida och ljushållare","pris":40,"beskrivning":"Liten ask med blå ovansida, samt en liten ljushållare i metall."},{"nr":4,"titel":"Grillbestick i 12 delar","pris":150,"beskrivning":"Oöppnad förpackning med grillbestick. Etiketten anger 12 delar."},{"nr":5,"titel":"Lösa bestick i silverfärgad metall","pris":80,"beskrivning":"Knivar, gafflar och matskedar i blandade modeller."},{"nr":6,"titel":"Fem små teskedar","pris":40,"beskrivning":"Fem teskedar i silverfärgad metall."},{"nr":7,"titel":"Ljusstake i mässingsfärgad metall","pris":90,"beskrivning":"Ljusstake med fot och ljushållare."},{"nr":8,"titel":"Klocka i mässingsfärgad metall","pris":70,"beskrivning":"Bordsringklocka med långt tvinnat skaft och handtag."},{"nr":9,"titel":"Blå låda med två serveringsbestick","pris":90,"beskrivning":"Låda med röd insida och två serveringsbestick."},{"nr":10,"titel":"Mörk låda med två bestick i träskaft","pris":80,"beskrivning":"Mörk låda med två salladsbestick med träskaft."},{"nr":11,"titel":"Tårtspade och dessertgafflar","pris":50,"beskrivning":"Tårtspade och mönstrade dessertgafflar i silverfärgad metall."}],"forbehall":"Säljs som den är.","kategori":"Hem & hushåll","plats":"test 2 flera saker"},{"id":"g2","namn":"Telefoner och tillbehör","beskrivning":"Tio föremål: fem telefoner, två telefonjack, en sladd och adaptrar.","bild":"data/bilder/grupp-telefoner.jpg","stor":"data/bilder/grupp-telefoner_stor.jpg","objekt":[{"nr":1,"titel":"Knapptelefon i kartong","pris":150,"beskrivning":"Vit telefon med stora knappar, i öppnad kartong med bruksanvisning."},{"nr":2,"titel":"Telefon med extra stora knappar och display","pris":120,"beskrivning":"Vit telefon med display och förstorade knappar."},{"nr":3,"titel":"Smal telefon med knappsats på luren","pris":70,"beskrivning":"Smal vit lur med inbyggd knappsats."},{"nr":4,"titel":"Större runt telefonjack","pris":50,"beskrivning":"Vitt jack för väggmontage."},{"nr":5,"titel":"Knapptelefon med display","pris":130,"beskrivning":"Vit telefon med display och knappsats, grön och röd knapp nederst."},{"nr":6,"titel":"Beige knapptelefon av äldre modell","pris":110,"beskrivning":"Klassisk beige telefon med knappsats och sladd."},{"nr":7,"titel":"Mindre runt telefonjack","pris":40,"beskrivning":"Vitt jack för väggmontage."},{"nr":8,"titel":"Ihoprullad telefonkabel","pris":30,"beskrivning":"Vit förlängningssladd på rulle."},{"nr":9,"titel":"Telefonproppar och adaptrar","pris":20,"beskrivning":"En liten vit och en beige adapter."},{"nr":10,"titel":"Svart telefon i kartong","pris":150,"beskrivning":"Svart telefon i öppnad kartong."}],"forbehall":"Säljs som den är.","kategori":"Elektronik","plats":"test 2 flera saker"}]};
 </script>
 <script>
 (function(){

@@ -16,6 +16,39 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [3.0.1] — 2026-12-31
+
+Rättelser efter en riktad granskning av 3.0.0.
+
+### Fixat
+- **`plats` hade fallit bort ur datan.** Hyllplatsen försvann tyst när modellen
+  byggdes om — ingen post nämnde det, och inget test fångade det. Nu tillbaka på
+  båda grupperna.
+- **Gruppbeskrivningen för telefonerna räknade fel.** Den räknade upp elva saker
+  men rubriken sade tio. Nu "Tio föremål: fem telefoner, två telefonjack, en
+  sladd och adaptrar."
+- **Kortbilderna beskars.** `aspect-ratio:4/3` med `object-fit:cover` skar bort
+  en fjärdedel av de kvadratiska bilderna. Nu `1/1` med `contain`.
+- **Rubriken "Varor till salu"** stämde inte när sidan visar grupper. Nu "Till salu".
+
+### Borttaget
+- **Död CSS från den gamla modellen:** `.pil` (nio regler), `.piller`, `.price`,
+  `.sold`, `.kbd`, `.tag`, plus `grid-template-columns` i `.ram` som lämnade två
+  tomma kolumner där pilarna satt. Samt kommentarer som beskrev pilar som inte
+  finns.
+- **Oanvända element:** `<datalist id="placelist">` och `#stat`.
+
+### Skrivet om
+- **`SKILL.md` beskriver nu gruppmodellen.** Den beskrev den gamla modellen rakt
+  igenom — `items` med `oval` per vara, och `stor` som "förstoring **utan**
+  ringar" när det nu är tvärtom. En agent som följt den hade skrivit data i ett
+  format sidan inte läser.
+
+### Ändrat i testet
+- **4 nya kontroller:** att gruppbeskrivningen räknar samma antal som det finns
+  objekt, att alla grupper har en hyllplats, att alla har ett förbehåll, och att
+  förbehållet inte upprepas i objekten. Totalt **43**.
+
 ## [3.0.0] — 2026-12-31
 
 **Brytande:** sidan är inte längre en lista av enskilda varor. Den visar grupper.

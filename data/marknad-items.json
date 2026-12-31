@@ -77,12 +77,13 @@
         }
       ],
       "forbehall": "Säljs som den är.",
-      "kategori": "Hem & hushåll"
+      "kategori": "Hem & hushåll",
+      "plats": "test 2 flera saker"
     },
     {
       "id": "g2",
       "namn": "Telefoner och tillbehör",
-      "beskrivning": "Tio föremål: fyra telefoner, en lös lur, två telefonjack, sladd, adaptrar och en telefon i kartong.",
+      "beskrivning": "Tio föremål: fem telefoner, två telefonjack, en sladd och adaptrar.",
       "bild": "data/bilder/grupp-telefoner.jpg",
       "stor": "data/bilder/grupp-telefoner_stor.jpg",
       "objekt": [
@@ -148,7 +149,8 @@
         }
       ],
       "forbehall": "Säljs som den är.",
-      "kategori": "Elektronik"
+      "kategori": "Elektronik",
+      "plats": "test 2 flera saker"
     }
   ]
 }

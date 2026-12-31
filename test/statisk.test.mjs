@@ -47,6 +47,35 @@ const ok = (n, c, x = "") => {
      dubbletter.map((g) => g.id).join(", "));
 }
 
+// --- beskrivningen ska räkna samma antal som det finns objekt ---
+// Gruppbeskrivningen inleds med antalet utskrivet ("Elva föremål…", "Tio
+// föremål…"). Stämmer det inte luras läsaren om hur mycket som säljs.
+{
+  const ORD = ["noll","ett","två","tre","fyra","fem","sex","sju","åtta","nio","tio",
+               "elva","tolv","tretton","fjorton","femton"];
+  const fel = [];
+  for (const g of DATA.grupper) {
+    const m = /^\s*(\w+)\s+föremål/i.exec(g.beskrivning || "");
+    if (!m) { fel.push(`${g.id}: beskrivningen börjar inte med antalet`); continue; }
+    const sagt = ORD.indexOf(m[1].toLowerCase());
+    if (sagt < 0) { fel.push(`${g.id}: okänt räkneord "${m[1]}"`); continue; }
+    if (sagt !== g.objekt.length) {
+      fel.push(`${g.id}: säger ${m[1]} men har ${g.objekt.length}`);
+    }
+  }
+  ok("beskrivningen räknar rätt antal föremål", fel.length === 0, fel.join("; "));
+
+  const utanPlats = DATA.grupper.filter((g) => !g.plats);
+  ok("alla grupper har en hyllplats", utanPlats.length === 0, utanPlats.map((g) => g.id).join(", "));
+
+  const utanForbehall = DATA.grupper.filter((g) => !g.forbehall);
+  ok("alla grupper har ett förbehåll", utanForbehall.length === 0);
+
+  const forbehallIListan = DATA.grupper.filter((g) =>
+    g.objekt.some((o) => /säljs som den är/i.test(o.beskrivning || "")));
+  ok("förbehållet upprepas inte i objekten", forbehallIListan.length === 0,
+     forbehallIListan.map((g) => g.id).join(", "));
+}
 // --- simulerad DOM ---
 class CL {
   constructor() { this.s = new Set(); }
