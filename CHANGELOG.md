@@ -17,6 +17,11 @@ den här filen. `test/statisk.test.mjs` kontrollerar att alla stämmer.
 
 ---
 
+## [3.1.5] — 2026-12-31
+
+### Ändrat
+- fix: g1 nr 10 'Mörk låda med två bestick i träskaft' höjt från 80 till 150 kr
+
 ## [3.1.4] — 2026-12-31
 
 ### Ändrat
