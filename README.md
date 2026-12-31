@@ -1,101 +1,159 @@
 # Lasses Loppis i By
 
-En statisk säljsida för begagnade saker. Ligger på
-**https://lassesloppisiby.se** via GitHub Pages.
+En statisk säljsida för begagnade saker, publicerad på
+**https://lassesloppisiby.se** via GitHub Pages (repot
+`platgubbe/platgubbe.github.io`).
+
+Sidan visar **grupper**: ett foto av flera föremål. På startsidan ligger bilden
+utan ringar och en kort beskrivning. Klickar man på en grupp visas fotot med
+numrerade röda ringar och en lista med nummer, titel, beskrivning och pris.
+Föremålen i listan har samma nummer som ringarna i bilden.
+
+## Två grenar
+
+| Gren | Innehåll | Publiceras? |
+|---|---|---|
+| `main` | Utveckling: sida, data, bilder, tester, dokumentation, rapport | Nej |
+| `webpage` | Endast det sidan behöver: `index.html`, `data/bilder/`, `CNAME`, `robots.txt`, `sitemap.xml`, `.nojekyll` och en whitelist-`.gitignore` | **Ja** |
+
+GitHub Pages ska vara inställt på **`webpage` / `(root)`**. README, SKILL,
+CHANGELOG, tester och den interna datakällan ligger då kvar på `main` men går
+inte att läsa via domänen. `webpage`-grenens `.gitignore` släpper bara igenom
+det som står i tabellen, så arbetsfiler råkar inte följa med av misstag.
 
 ## Så hänger det ihop
 
-Det finns **en** sida och **en** datakälla:
-
 ```
-index.html                  ← sidan som publiceras (data inbäddad i filen)
-data/marknad-items.json     ← källan: varorna, bildvägar och oval-koordinater
-data/bilder/                ← bilderna sidan visar (en per vara)
-bilder till hemsidan/       ← originalbilderna per hylla
-```
-
-`index.html` innehåller allt som behövs för att sidan ska visas: varorna, texterna
-och skriptet. Datan ligger inbäddad i `<script id="marknad-data">` som
-`window.MARKNAD_DATA`. En statisk sida kan inte läsa andra filer, så datan måste
-ligga inuti den — men **bilderna** är vanliga filer i `data/bilder/` och länkas dit.
-
-`data/marknad-items.json` är **8 kB** och innehåller titel, pris, kategori,
-beskrivning, vägen till originalbilden och **ovalens koordinater** — den röda ring
-som markerar varan på fotot. Inga bilddata. Den är källan som varorna rättas i.
-
-## Lägga upp nya varor
-
-Använd färdigheten **saljobjekt** (`.dsh/skills/saljobjekt/`):
-
-1. Lägg bilderna i en mapp under `bilder till hemsidan/`. **Mappens namn blir hyllplatsen.**
-2. Be agenten tolka mappen. Den grupperar bilder per föremål, fyller i fälten
-   och visar en förhandsvisning.
-3. Godkänn. Då skrivs varan in i `data/marknad-items.json` och i `index.html`,
-   och bilden läggs i `data/bilder/`.
-
-Det finns inget byggskript längre: agenten lägger in posten för hand och kör
-`node test/statisk.test.mjs` för att kontrollera resultatet.
-
-## Namn på bilderna
-
-Bilderna i `data/bilder/` namnges **`<varans id>-<kortnamn>.jpg`**:
-
-```
-data/bilder/i1798560800614-bricka.jpg
-data/bilder/i1798560800616-fat_lock.jpg
-data/bilder/i1798560800618-sassnipa.jpg
+index.html                  ← sidan som publiceras (data, CSS och skript i en fil)
+statisk-skript.js           ← skriptets källa; kopieras in i index.html
+data/marknad-items.json     ← källan: grupper, objekt, priser och bildvägar
+data/bilder/                ← bilderna sidan visar
+bilder till hemsidan/       ← originalbilderna (versionshanteras inte)
+test/                       ← statiskt test, webbläsartest och skärmbildsverktyg
 ```
 
-- **`id`** först — det är unikt, ändras aldrig och kan inte kollidera. Två klockor
-  i olika hyllor får olika id och därmed olika filnamn.
-- **Kortnamnet** efter — så att en människa som bläddrar i mappen ser vad bilden
-  föreställer. Använd bara `a-z`, `0-9` och `_`. Inga å, ä, ö eller mellanslag, av
-  samma skäl som i webbadresser.
-- **Flera bilder på samma vara:** lägg ett löpnummer sist, så att varans bilder
-  sorteras ihop: `i1798560800614-bricka-1.jpg`, `i1798560800614-bricka-2.jpg`.
+En statisk sida kan inte läsa andra filer, så datan måste ligga inuti
+`index.html` — i `<script id="marknad-data">` som `window.MARKNAD_DATA`.
+Bilderna är vanliga filer i `data/bilder/` och länkas dit.
 
-Byter du namn på en vara räcker det att byta kortnamnet — `id` håller kvar
-kopplingen till posten.
+**Två saker ska hållas i takt för hand:**
 
-## Varfor inget formulär längre
+1. `data/marknad-items.json` och datan i `index.html` ska vara identiska.
+2. `statisk-skript.js` och `<script>`-blocket i `index.html` ska vara identiska.
 
-Den första versionen hade ett formulär ("Lägg upp en vara"). Det togs bort
-eftersom det var vilseledande: en statisk sida kan inte ta emot data, så allt
-som fylldes i sparades bara i besökarens egen webbläsare och försvann vid
-omslag. Formuläret finns kvar i git-historiken under taggen
-`v1.3.3-formular` om det skulle behövas.
+`test/statisk.test.mjs` jämför båda och larmar om de driver isär. Det finns
+inget byggskript.
 
-## Publicering
+## Datastrukturen
 
-Repot på GitHub är `platgubbe/platgubbe.github.io`. GitHub Pages bygger från `main`
-och mappen `/ (root)`.
+`data/marknad-items.json` har formen `{ "grupper": [ … ] }`. Varje grupp kan
+ha:
 
-- `CNAME` innehåller `lassesloppisiby.se`
-- DNS pekar mot GitHubs fyra A-adresser
-- Adressen `platgubbe.github.io/` fungerar också
+| Fält | Innehåll |
+|---|---|
+| `id` | `g1`, `g2` … Används i adressen (`#g1`). Unikt. |
+| `namn` | Gruppens rubrik. |
+| `beskrivning` | En eller två meningar. Ska inledas med antalet, t.ex. "Elva föremål …", och räkna rätt. |
+| `kategori` | En av sidans kategorier, t.ex. `Hem & hushåll` eller `Elektronik`. Chipsen byggs från datan. |
+| `plats` | Hyllplats (arbetsmappens namn). Spåras i datan men visas inte på sidan. |
+| `bild` | Kortets bild — **utan** ringar, 900×900. |
+| `stor` | Gruppvyns bild — **med** ringar, 1400×1400. |
+| `forbehall` | Samma text i alla grupper: `Säljs som de är.` Sidan ritar den en gång, sist i gruppen. |
+| `objekt` | Lista med `{ nr, titel, pris, beskrivning }`. `nr` är 1, 2, 3 … och motsvarar ringens nummer. |
 
-## Versionshantering
+`app` och `version` på toppnivå togs bort i 3.1.0; de användes inte.
 
-Projektet följer [Semantic Versioning](https://semver.org/lang/sv/): `MAJOR.MINOR.PATCH`.
-Se `CHANGELOG.md` och `version.json`.
+## Ändra eller lägga till innehåll
 
-Versionen står på två ställen som ska vara lika: `<meta name="version">` i
-`index.html` och `version` i `version.json`. Uppdatera båda för hand.
+- **Text och pris:** ändra i `data/marknad-items.json` **och** i datablocket i
+  `index.html`. Kopiera helst den serialiserade datan från JSON-filen så att
+  tecken och ordning blir lika.
+- **Skriptet:** ändra i `statisk-skript.js` och kopiera in exakt samma sak i
+  `<script>`-blocket i `index.html`.
+- **Nya bilder:** följ färdigheten **saljobjekt**
+  (`.dsh/skills/saljobjekt/SKILL.md`). Kortet ska vara den rena basbilden och
+  gruppvyn den med ringar. Kontrollera varje ring för hand — testerna kan inte
+  se om en ring saknas eller sitter på fel föremål.
+
+Sidans bildadresser får `?v=<version>` automatiskt (t.ex.
+`grupp-silver.jpg?v=3.1.0`). Höj versionen varje gång en bild byts ut, så att
+besökarnas cache inte visar den gamla bilden.
+
+## Publicera
+
+1. Gör ändringarna på `main`, kör testerna och bumpa versionen (se nedan).
+2. Committa och pusha `main`.
+3. Synka de publika filerna till `webpage` och pusha den:
+
+```powershell
+git switch webpage
+git checkout main -- index.html CNAME robots.txt sitemap.xml .nojekyll data/bilder
+git add -A
+git commit -m "publicera v3.1.0"
+git push origin webpage
+git switch main
+```
+
+`webpage`-grenens `.gitignore` ser till att bara de filerna kan hamna i
+committen. Om en bild tas bort från `main` måste den också tas bort på
+`webpage` (`git rm data/bilder/…`); `git checkout` lägger bara till och
+uppdaterar.
+
+GitHub Pages bygger från `webpage` / `(root)` och cachar i upp till tio
+minuter (`Cache-Control: max-age=600`). `no-cache`-meta-taggarna i sidhuvudet
+styr inte GitHub Pages; de finns kvar från tiden då sidan öppnades lokalt.
+
+## Versioner
+
+Projektet följer [Semantic Versioning](https://semver.org/lang/sv/) och
+[Keep a Changelog](https://keepachangelog.com/sv/1.1.0/).
+
+Versionen ska stämma på alla ställen:
+
+- `<meta name="version">` i `index.html`
+- `version` och `artifacts.index.html` i `version.json`
+- `history[0].version` i `version.json`
+- senaste rubriken i `CHANGELOG.md`
+
+`test/statisk.test.mjs` kontrollerar det. För nya versioner: lägg till en post
+i `CHANGELOG.md` och i `version.json:s history` (på svenska, med å, ä och ö).
+`version.json` och `CHANGELOG.md` publiceras inte på `webpage`.
 
 ## Tester
 
 ```powershell
-node test/statisk.test.mjs      # att index.html ritar varorna
+node test/statisk.test.mjs        # datan, HTML-strukturen, gruppvyn och filtret (simulerad DOM)
+node test/interaktion.test.mjs    # riktig webbläsare: fokus, Tab, svep, pilar, historik
+node test/granska.mjs             # skärmbilder i test/_skarm/
 ```
+
+`interaktion.test.mjs` och `granska.mjs` kräver Chrome eller Edge (sökväg kan
+sättas med `CHROME`). Skärmbilderna är arbetsmaterial och versionshanteras
+inte: granska dem i 320–1920 px, grupp 1 och 2, ljust och mörkt läge, före
+publicering. Läs gärna `test/granska.mjs` innan du ändrar UI.
 
 ## Filer
 
 | Fil | Roll |
 |---|---|
-| `index.html` | Sidan som publiceras: data, CSS och skript i en fil. |
-| `data/marknad-items.json` | Källan: varor, bildvägar och oval-koordinater. |
-| `data/bilder/` | Bilderna sidan visar. |
-| `statisk-skript.js` | Skriptet som ritar listan i `index.html`. |
+| `index.html` | Sidan: data, CSS och skript i en fil. Publiceras. |
+| `statisk-skript.js` | Skriptets källa. Publiceras inte (ligger inbäddat i sidan). |
+| `data/marknad-items.json` | Källan till grupper, objekt och priser. Publiceras inte. |
+| `data/bilder/` | Bilderna sidan visar. Publiceras. |
 | `CNAME` | Domänen för GitHub Pages. |
-| `bilder till hemsidan/` | Originalbilder per hylla (versionshanteras inte). |
-| `test/` | Tester. |
+| `robots.txt`, `sitemap.xml` | Enkelt sökstöd. Publiceras. |
+| `test/statisk.test.mjs` | Statiska kontroller i simulerad DOM. |
+| `test/interaktion.test.mjs` | Webbläsartest via CDP. |
+| `test/granska.mjs` | Skärmbilder för visuell granskning. |
+| `version.json`, `CHANGELOG.md` | Versionsinformation (publiceras inte). |
+| `.dsh/skills/saljobjekt/` | Färdigheten för att lägga upp nya grupper. |
+| `bilder till hemsidan/` | Originalbilder och anteckningar (versionshanteras inte). |
+
+## Kända gränser
+
+- Sidan kräver JavaScript för att visa grupper och priser. Utan JavaScript
+  visas ett meddelande om det.
+- Ringarnas numrering kan inte verifieras maskinellt — bilderna är rasterfiler.
+  Kontrollera för hand vid varje bildbyte.
+- Det finns ännu ingen kontaktväg eller "såld"-markering på sidan. Det är ett
+  produktbeslut, inte ett fel.

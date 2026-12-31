@@ -24,9 +24,14 @@ bilder till hemsidan/
 # Intern arbetsanteckning (återuppta arbetet i nästa session) — versionshanteras inte
 resume.md
 
+# Intern granskningsrapport — arbetsmaterial, ska inte publiceras på sajten
+GRANSKNINGSRAPPORT.md
+
 # Skärmbilder från granskningsverktyget (skapas lokalt, granskas, kastas)
 test/_skarm/
+test/_interaktion_profil/
 _granska-detalj.html
+_granska-detalj2.html
 _granska-stor.html
 
 # Skärmdumpar och referensbilder är arbetsmaterial, inte en del av sajten.

@@ -11,10 +11,74 @@ och strukturen i [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/).
 - **MINOR** — ny funktion som är bakåtkompatibel (ny knapp, nytt filter, sortering).
 - **PATCH** — felrättningar och små förbättringar utan ny funktion.
 
-Versionen står i `version.json` och i `<meta name="version">` i `index.html`;
-de två ska vara lika och uppdateras för hand.
+Versionen står i `<meta name="version">` i `index.html`, i `version.json`
+(`version`, `artifacts.index.html` och `history[0]`) och som senaste rubrik i
+den här filen. `test/statisk.test.mjs` kontrollerar att alla stämmer.
 
 ---
+
+## [3.1.0] — 2026-12-31
+
+Rättelser efter den genomgång som finns i `GRANSKNINGSRAPPORT.md` (lokal,
+git-ignorerad). Dessutom har grupperna fått egna adresser och sidan flyttats
+till en egen publiceringsbranch.
+
+### Fixat
+- **Telefonbeskrivningen räknade fel igen.** "Tio föremål: fem telefoner …"
+  sade fem, men listan har sex telefoner (1, 2, 3, 5, 6 och 10). Nu står det
+  "Tio föremål: sex telefoner, två telefonjack, en sladd och adaptrar."
+- **Förbehållet lyder nu "Säljs som de är."** i stället för singularformen.
+- **Svep medan förstoringen är öppen** byter inte längre grupp bakom bilden.
+  Touch-lyssnarna saknade samma vakt som tangentbordslyssnaren hade.
+- **Fokus tappades när gruppvyn stängdes.** Listan byggs inte längre om vid
+  stängning; därför kan fokus återgå till kortet man kom från. Kategorichipsen
+  behåller också fokus efter att ha valts.
+- **Förstoringen är nu en riktig dialog.** Bakgrunden sätts `inert` och
+  `aria-hidden`, Tab/Shift+Tab stannar på "✕ Stäng", och fokus återgår till
+  bilden när man stänger. Den gamla, tomma `#ver`-länken (första tabbstoppet,
+  med okänd titel om säkerhetskopiering) är borttagen.
+- **Filtret, pilarna och räknaren säger nu samma sak.** Med "Elektronik" valt
+  visar räknaren "1 av 1" och pilarna går inte utanför filtret.
+- **Bruten CSS-regel från 3.0.1:** en ensam `.panel`-rad gjorde att regeln blev
+  `.panel .panel p` och aldrig matchade. Borttagen, tillsammans med resterna
+  `--er`, `.ph.big`, `.ver` och en tom `@media(hover:none)`.
+- **Bild-URL:er har nu `?v=<version>`.** GitHub Pages cachar i tio minuter; en
+  utbytt bild under samma filnamn kan annars ligga kvar hos besökaren.
+- **Flera små tillgänglighetsfixar:** `aria-pressed` på kategorichipsen,
+  talande alt-texter för gruppbilderna ("numrerade röda ringar"), `width`/
+  `height` på bilderna, och mörkare kantfärg (`--bd`) med minst 3:1 kontrast.
+- **Datafilen städad:** de oanvända toppfälten `app` och `version` är borta.
+  `version.json` har fått svensk stavning i 3.0.0–3.0.2-posterna och namn
+  `lasses-loppis-i-by`.
+
+### Tillagt
+- **Grupper har egna adresser.** `#g1`, `#g2` … uppdateras när man öppnar eller
+  byter grupp. Webbläsarens Bakåt/Framåt fungerar; en grupp kan länkas direkt;
+  omladdning behåller gruppvyn. Förstoringen har ett eget historiksteg, så
+  Bakåt stänger först förstoringen och sedan gruppen.
+- **Sökmotor- och delningsstöd:** `<meta name="description">`, canonical,
+  Open Graph (med bild), Twitter-kort, favicon (data-URI), `robots.txt` och
+  `sitemap.xml`. Utan JavaScript visas nu ett `<noscript>`-meddelande i
+  stället för en tom sida.
+
+### Publicering
+- **Ny branch `webpage`** innehåller bara det sidan behöver: `index.html`,
+  `data/bilder/`, `CNAME`, `robots.txt`, `sitemap.xml`, `.nojekyll` och en
+  whitelist-`.gitignore`. README, SKILL, CHANGELOG, tester, datafilen och
+  rapporter ligger kvar på `main` men publiceras inte. GitHub Pages ska ställas
+  in på `webpage` / `(root)`.
+
+### Ändrat i testet
+- **`test/statisk.test.mjs`** är utökad: källfilen jämförs mot den inbäddade
+  datan, versionen kontrolleras på alla ställen, **alla** grupper och deras
+  rader provas, förbehållet och uppräkningen i beskrivningen kontrolleras,
+  fokus, `aria-pressed`, `inert`, bildmått och fokusåterlämning testas.
+  Fejk-DOM:en fokuserar nu bara anslutna noder, så att fokusfel fångas.
+  **129 kontroller.**
+- **Nytt `test/interaktion.test.mjs`** kör sidan i Chrome/Edge via CDP:
+  tabbordning, chips, pilar, svep (även under förstoringen), fokusfälla,
+  Bakåt/Framåt, djupa länkar, omladdning och mobilbredd. **68 kontroller.**
+- `test/granska.mjs` tar nu även skärmbilder av grupp 2 och av mörkt läge.
 
 ## [3.0.2] — 2026-12-31
 

@@ -9,6 +9,8 @@
 // fel bild och tror att sidan är trasig när den inte är det.
 //
 // Bilderna hamnar i test/_skarm/. Granska dem före publicering.
+// Uppsättningen: listvyn och båda grupperna i sju bredder, förstoringen,
+// samt listvy och detaljvy i mörkt läge.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -58,6 +60,11 @@ const detaljFil = path.join(ROOT, "_granska-detalj.html");
 const idx = original.lastIndexOf("</body>");
 fs.writeFileSync(detaljFil, original.slice(0, idx) + hook + original.slice(idx), "utf8");
 
+// Kopia dar andra gruppen (telefonerna) oppnas.
+const hook2 = `<script>window.addEventListener("load",function(){setTimeout(function(){var c=document.querySelectorAll(".card")[1];if(c)c.click();},80)});</script>`;
+const detalj2Fil = path.join(ROOT, "_granska-detalj2.html");
+fs.writeFileSync(detalj2Fil, original.slice(0, idx) + hook2 + original.slice(idx), "utf8");
+
 // Kopia dar detaljvyn oppnas OCH den stora bilden visas.
 const hookStor = `<script>window.addEventListener("load",function(){setTimeout(function(){var c=document.querySelector(".card");if(c)c.click();setTimeout(function(){var im=document.querySelector(".kan-klickas");if(im)im.click();},250);},80)});</script>`;
 const storFil = path.join(ROOT, "_granska-stor.html");
@@ -94,7 +101,7 @@ function wsUrl() {
     .then((l) => l.find((t) => t.type === "page").webSocketDebuggerUrl);
 }
 
-async function fota(url, ut, bredd, hojd) {
+async function fota(url, ut, bredd, hojd, morkt = false) {
   const ws = new WebSocket(await wsUrl());
   let id = 0;
   const vantar = new Map();
@@ -112,6 +119,9 @@ async function fota(url, ut, bredd, hojd) {
     new Promise((r) => { const i = ++id; vantar.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 
   await skicka("Page.enable");
+  await skicka("Emulation.setEmulatedMedia", {
+    features: morkt ? [{ name: "prefers-color-scheme", value: "dark" }] : [],
+  });
   await skicka("Emulation.setDeviceMetricsOverride", {
     width: bredd, height: hojd, deviceScaleFactor: 1, mobile: bredd < 700,
   });
@@ -126,6 +136,8 @@ try {
   await vantanPaCdp();
   const fil = "file:///" + HTML.replace(/\\/g, "/");
   const detaljUrl = "file:///" + detaljFil.replace(/\\/g, "/");
+  const detalj2Url = "file:///" + detalj2Fil.replace(/\\/g, "/");
+  const storUrl = "file:///" + path.join(ROOT, "_granska-stor.html").replace(/\\/g, "/");
 
   console.log("Listvyn:");
   for (const l of LAGEN) {
@@ -135,24 +147,42 @@ try {
   }
 
   console.log("");
-  console.log("Detaljvyn:");
+  console.log("Detaljvyn, grupp 1 (silver):");
   for (const l of LAGEN) {
     const ut = path.join(UT, `detalj-${l.namn}.png`);
     await fota(detaljUrl, ut, l.bredd, l.hojd);
     console.log(`  detalj-${l.namn.padEnd(7)} ${String(l.bredd).padStart(4)}x${l.hojd}  ${Math.round(fs.statSync(ut).size / 1024)} kB`);
   }
   console.log("");
+  console.log("Detaljvyn, grupp 2 (telefoner):");
+  for (const l of LAGEN) {
+    const ut = path.join(UT, `detalj2-${l.namn}.png`);
+    await fota(detalj2Url, ut, l.bredd, l.hojd);
+    console.log(`  detalj2-${l.namn.padEnd(6)} ${String(l.bredd).padStart(4)}x${l.hojd}  ${Math.round(fs.statSync(ut).size / 1024)} kB`);
+  }
+  console.log("");
   console.log("Stor bild:");
   for (const l of [{ namn: "mobil-390", bredd: 390, hojd: 844 }, { namn: "laptop-1440", bredd: 1440, hojd: 900 }]) {
     const ut = path.join(UT, `stor-${l.namn}.png`);
-    await fota("file:///" + path.join(ROOT, "_granska-stor.html").replace(/\\/g, "/"), ut, l.bredd, l.hojd);
+    await fota(storUrl, ut, l.bredd, l.hojd);
     console.log(`  stor-${l.namn.padEnd(10)} ${String(l.bredd).padStart(4)}x${l.hojd}  ${Math.round(fs.statSync(ut).size / 1024)} kB`);
+  }
+  console.log("");
+  console.log("Mörkt läge:");
+  for (const l of [{ namn: "mobil-390", bredd: 390, hojd: 844 }, { namn: "laptop-1440", bredd: 1440, hojd: 900 }]) {
+    const utList = path.join(UT, `mork-${l.namn}.png`);
+    await fota(fil, utList, l.bredd, l.hojd, true);
+    console.log(`  mork-${l.namn.padEnd(10)} ${String(l.bredd).padStart(4)}x${l.hojd}  ${Math.round(fs.statSync(utList).size / 1024)} kB`);
+    const utDetalj = path.join(UT, `mork-detalj-${l.namn}.png`);
+    await fota(detaljUrl, utDetalj, l.bredd, l.hojd, true);
+    console.log(`  mork-detalj-${l.namn.padEnd(7)} ${String(l.bredd).padStart(4)}x${l.hojd}  ${Math.round(fs.statSync(utDetalj).size / 1024)} kB`);
   }
 } finally {
   barn.kill();
   await sov(400);
   fs.rmSync(PROFIL, { recursive: true, force: true });
   fs.rmSync(detaljFil, { force: true });
+  fs.rmSync(detalj2Fil, { force: true });
   fs.rmSync(path.join(ROOT, "_granska-stor.html"), { force: true });
 }
 

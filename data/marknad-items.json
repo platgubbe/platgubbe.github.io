@@ -1,6 +1,4 @@
 {
-  "app": "lnb",
-  "version": 2,
   "grupper": [
     {
       "id": "g1",
@@ -76,14 +74,14 @@
           "beskrivning": "Tårtspade och mönstrade dessertgafflar i silverfärgad metall."
         }
       ],
-      "forbehall": "Säljs som den är.",
+      "forbehall": "Säljs som de är.",
       "kategori": "Hem & hushåll",
       "plats": "test 2 flera saker"
     },
     {
       "id": "g2",
       "namn": "Telefoner och tillbehör",
-      "beskrivning": "Tio föremål: fem telefoner, två telefonjack, en sladd och adaptrar.",
+      "beskrivning": "Tio föremål: sex telefoner, två telefonjack, en sladd och adaptrar.",
       "bild": "data/bilder/grupp-telefoner.jpg",
       "stor": "data/bilder/grupp-telefoner_stor.jpg",
       "objekt": [
@@ -148,7 +146,7 @@
           "beskrivning": "Svart telefon i öppnad kartong."
         }
       ],
-      "forbehall": "Säljs som den är.",
+      "forbehall": "Säljs som de är.",
       "kategori": "Elektronik",
       "plats": "test 2 flera saker"
     }

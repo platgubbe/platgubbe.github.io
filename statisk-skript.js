@@ -6,19 +6,54 @@ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cl
 var cats=[];
 function kr(n){return Number(n||0).toLocaleString("sv-SE")+" kr"}
 function antal(g){return (g.objekt||[]).length}
+// Gruppen visas bara om den passar det valda filtret. Pilarna och svepet går
+// genom samma urval, så att räknaren "1 av 2" alltid stämmer med listan.
+function synliga(){return grupper.filter(function(g){return !filter||g.kategori===filter})}
+function bildAlt(g){return g.namn+": "+antal(g)+" föremål med numrerade röda ringar"}
+
+// Kortbilderna är 900×900 och gruppbilderna 1400×1400 (se SKILL.md).
+// Måtten sätts som attribut så att webbläsaren reserverar rätt plats.
+var KORT_BILD=900, GRUPP_BILD=1400;
+
+// Bildadresserna får sidans versionsnummer som frågetillägg. GitHub Pages
+// cachar bilder i tio minuter; med ?v=... slipper en ny bild-version ligga
+// kvar i besökarens cache under samma adress.
+var BILD_VERSION="";
+try{var metaV=document.querySelector('meta[name="version"]');BILD_VERSION=(metaV&&metaV.content)||""}catch(e){}
+function bildUrl(p){return BILD_VERSION?p+"?v="+encodeURIComponent(BILD_VERSION):p}
+
+// Sant när gruppvyn har ett eget historiksteg som går tillbaka till listan.
+// Då ska "Tillbaka"/Escape gå tillbaka i historiken i stället för att bara
+// byta vy, så att webbläsarens bakåtknapp och vår egen knapp gör samma sak.
+var historikTryckt=false;
+
+function historikState(){try{return window.history.state||null}catch(e){return null}}
+function adressFor(g){return "#"+encodeURIComponent(g.id||"")}
 
 function drawChips(){
   var C=$("chips");C.textContent="";
   [""].concat(cats).forEach(function(c){
     var b=el("button",c===filter?"on":"s",""===c?"Alla":c);
-    b.onclick=function(){filter=c;renderList()};C.appendChild(b)});
+    // För skärmläsare: markera vilket filter som är valt, inte bara med färg.
+    b.setAttribute("aria-pressed",c===filter?"true":"false");
+    b.onclick=function(){
+      filter=c;renderList();
+      // Knappen byggs om av renderList; håll kvar fokus på samma filter.
+      for(var j=0;j<C.children.length;j++){
+        if(C.children[j].textContent===(""===c?"Alla":c)){
+          try{C.children[j].focus({preventScroll:true})}catch(e){}
+          break;
+        }
+      }
+    };
+    C.appendChild(b)});
 }
 
 // --- Startsidan: ett kort per grupp, med basbilden utan ringar ---
 function renderList(){
   var L=$("list");L.textContent="";
   drawChips();
-  var vis=grupper.filter(function(g){return !filter||g.kategori===filter});
+  var vis=synliga();
   if(!vis.length){
     L.appendChild(el("p","mu",grupper.length
       ?"Inga grupper i den här kategorin."
@@ -29,7 +64,9 @@ function renderList(){
     var c=el("div","card");
     c.tabIndex=0;c.setAttribute("role","button");
     c.setAttribute("aria-label",g.namn+", "+antal(g)+" föremål");
-    var im=el("img");im.loading="lazy";im.src=g.bild;im.alt="";
+    if(g.id)c.setAttribute("data-gid",g.id);
+    var im=el("img");im.loading="lazy";im.src=bildUrl(g.bild);im.alt="";
+    im.setAttribute("width",String(KORT_BILD));im.setAttribute("height",String(KORT_BILD));
     im.onerror=function(){var d=document.createElement("div");d.className="ph";
       this.parentNode.replaceChild(d,this)};
     c.appendChild(im);
@@ -48,9 +85,19 @@ function renderList(){
 
 var sistFokus=null,sparadScroll=0,storFokus=null;
 
+// Gruppen i adressen, om det finns en. Hash:en är gruppens id (#g1, #g2 …).
+function gruppFranHash(){
+  var h=(window.location.hash||"").replace(/^#/,"");
+  if(!h)return null;
+  try{h=decodeURIComponent(h)}catch(e){}
+  for(var i=0;i<grupper.length;i++){if(grupper[i].id===h)return grupper[i]}
+  return null;
+}
+
 // --- Gruppvyn: bilden med ringarna + listan över föremålen ---
-function openGrupp(g){
-  if($("detail").classList.contains("hide")){
+function openGrupp(g, franHistorik){
+  var varStängd=$("detail").classList.contains("hide");
+  if(varStängd){
     sistFokus=document.activeElement;sparadScroll=window.pageYOffset||0;
   }
   vald=g;
@@ -58,8 +105,11 @@ function openGrupp(g){
   var D=$("detail");D.classList.remove("hide");D.textContent="";
 
   var topp=el("div","top");
-  var back=el("button","s","← Tillbaka");back.onclick=closeGrupp;topp.appendChild(back);
-  topp.appendChild(el("span","mu pos",grupper.indexOf(g)+1+" av "+grupper.length));
+  var back=el("button","s","← Tillbaka");back.onclick=function(){closeGrupp()};topp.appendChild(back);
+  // Räknaren följer samma urval som listan (filtret), inte alla grupper.
+  var syn=synliga();var pos=syn.indexOf(g);
+  if(pos<0){syn=grupper;pos=syn.indexOf(g)}
+  topp.appendChild(el("span","mu pos",(pos+1)+" av "+syn.length));
   D.appendChild(topp);
 
   var p=el("div","panel");
@@ -68,7 +118,8 @@ function openGrupp(g){
   var vb=el("div","vkall");
   var ram=el("div","ram");
   var im=el("img","big kan-klickas");
-  im.src=g.stor||g.bild;im.alt=g.namn||"";im.draggable=false;
+  im.src=bildUrl(g.stor||g.bild);im.alt=bildAlt(g);im.draggable=false;
+  im.setAttribute("width",String(GRUPP_BILD));im.setAttribute("height",String(GRUPP_BILD));
   im.tabIndex=0;im.setAttribute("role","button");
   im.setAttribute("aria-label","Visa större bild av "+g.namn);
   im.onclick=function(){visaStor(g)};
@@ -102,89 +153,172 @@ function openGrupp(g){
   if(sr)sr.textContent=g.namn+", "+antal(g)+" föremål";
   window.scrollTo(0,0);
   try{h.focus({preventScroll:true})}catch(e){}
+
+  // Lägg gruppen i adressen. Första gången blir det ett nytt historiksteg;
+  // byter man grupp med pilarna/svepet uppdateras samma steg.
+  if(!franHistorik){
+    try{
+      if(varStängd){
+        window.history.pushState({grupp:g.id},"",adressFor(g));
+        historikTryckt=true;
+      }else{
+        window.history.replaceState(historikTryckt?{grupp:g.id}:null,"",adressFor(g));
+      }
+    }catch(e){}
+  }
+}
+
+// Gör sidhuvudet och huvuddelen otillgängliga medan förstoringen är öppen,
+// så att varken Tab eller skärmläsaren når innehållet bakom.
+function låsBakgrund(lås){
+  ["sidhuvud","huvud"].forEach(function(id){
+    var d=$(id);if(!d)return;
+    if(lås){d.setAttribute("inert","");d.setAttribute("aria-hidden","true")}
+    else{d.removeAttribute("inert");d.removeAttribute("aria-hidden")}
+  });
+}
+
+// Håller Tab/Shift+Tab inom förstoringen. Där finns bara stängknappen.
+function fokusInom(rot,baklanges){
+  var f=[];
+  try{f=Array.prototype.slice.call(rot.querySelectorAll("button,a[href],input,select,textarea,[tabindex]"))}catch(e){}
+  if(!f.length)return;
+  var i=f.indexOf(document.activeElement),n;
+  if(baklanges){n=i<=0?f.length-1:i-1}else{n=(i<0||i>=f.length-1)?0:i+1}
+  try{f[n].focus()}catch(e){}
 }
 
 // Overlagg med storre version av gruppbilden
-function visaStor(g){
+function visaStor(g, franHistorik){
   var o=$("storbild");
-  if(!o)return;
+  if(!o||!o.classList.contains("hide"))return;
   storFokus=document.activeElement;
   o.textContent="";
   o.onclick=function(e){if(e.target===o)stangStor()};
   var bild=el("img","stor-bild");
-  bild.src=g.stor||g.bild;bild.alt=g.namn||"";
+  bild.src=bildUrl(g.stor||g.bild);bild.alt=bildAlt(g);
+  bild.setAttribute("width",String(GRUPP_BILD));bild.setAttribute("height",String(GRUPP_BILD));
   o.appendChild(bild);
   var stang=el("button","stor-stang","✕ Stäng");
   stang.setAttribute("aria-label","Stäng den stora bilden");
-  stang.onclick=stangStor;
+  stang.onclick=function(){stangStor()};
   o.appendChild(stang);
   o.classList.remove("hide");
   document.body.style.overflow="hidden";
   try{stang.focus()}catch(e){}
+  låsBakgrund(true);
+  // Eget historiksteg: webbläsarens Bakåt stänger då bara förstoringen.
+  if(!franHistorik){try{window.history.pushState({grupp:g.id,stor:true},"",adressFor(g))}catch(e){}}
 }
-function stangStor(){
+function stangStor(franHistorik){
   var o=$("storbild");
-  if(!o)return;
+  if(!o||o.classList.contains("hide"))return;
   o.classList.add("hide");o.textContent="";
   document.body.style.overflow="";
+  låsBakgrund(false);
   if(storFokus&&storFokus.focus){try{storFokus.focus({preventScroll:true})}catch(e){}}
   storFokus=null;
+  if(!franHistorik){
+    var st=historikState();
+    if(st&&st.stor){try{window.history.back()}catch(e){}}
+  }
 }
 
-function closeGrupp(){
+function closeGrupp(franHistorik){
+  if(!$("storbild").classList.contains("hide"))stangStor(true);
   $("detail").classList.add("hide");
   $("chips").classList.remove("hide");$("list").classList.remove("hide");$("sect").classList.remove("hide");
   var sr=$("live");if(sr)sr.textContent="";
   vald=null;
-  renderList();
+  // Listan byggs INTE om här. Korten är kvar i DOM:en och därför kan fokus
+  // återlämnas till kortet man kom från; annars pekar sistFokus på en borttagen nod.
   window.scrollTo(0,sparadScroll);
   if(sistFokus&&sistFokus.focus){try{sistFokus.focus({preventScroll:true})}catch(e){}}
   sistFokus=null;
+  if(!franHistorik){
+    if(historikTryckt){
+      try{window.history.back()}catch(e){}
+    }else if(window.location.hash){
+      try{window.history.replaceState(null,"",window.location.pathname+window.location.search)}catch(e){}
+    }
+  }
 }
 
-// Escape stanger overlagget forst, sedan gruppvyn.
+// Håller vyn i takt med adressen vid Bakåt/Framåt och vid djupa länkar.
+function synkaFranAdress(){
+  var g=gruppFranHash();
+  var st=historikState();
+  var stor=$("storbild");
+  if(!g){
+    if(stor&&!stor.classList.contains("hide"))stangStor(true);
+    if(!$("detail").classList.contains("hide"))closeGrupp(true);
+    historikTryckt=false;
+    return;
+  }
+  historikTryckt=!!(st&&st.grupp);
+  if(vald!==g||$("detail").classList.contains("hide"))openGrupp(g,true);
+  if(st&&st.stor){
+    if(stor.classList.contains("hide"))visaStor(g,true);
+  }else if(!stor.classList.contains("hide")){
+    stangStor(true);
+  }
+}
+
+// Nästa/föregående grupp inom det aktiva filtret.
+function stegGrupp(riktning){
+  var syn=synliga();var i=syn.indexOf(vald);
+  if(i<0)return false;
+  var n=i+riktning;
+  if(n<0||n>=syn.length)return false;
+  openGrupp(syn[n]);
+  return true;
+}
+
+// Escape stänger överlägget först, sedan gruppvyn. Tab hålls i överlägget.
 document.addEventListener("keydown",function(e){
   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
   var k=e.key;
   var stor=$("storbild");
   if(stor&&!stor.classList.contains("hide")){
     if(k==="Escape"){e.preventDefault();stangStor()}
+    else if(k==="Tab"){e.preventDefault();fokusInom(stor,e.shiftKey)}
     return;
   }
   if($("detail").classList.contains("hide"))return;
   var t=e.target;
   if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
   if(k==="ArrowLeft"){
-    var i=grupper.indexOf(vald);
-    if(i<=0)return;
-    e.preventDefault();openGrupp(grupper[i-1]);
+    if(stegGrupp(-1))e.preventDefault();
   }else if(k==="ArrowRight"){
-    var j=grupper.indexOf(vald);
-    if(j>=grupper.length-1)return;
-    e.preventDefault();openGrupp(grupper[j+1]);
+    if(stegGrupp(1))e.preventDefault();
   }else if(k==="Escape"){
     e.preventDefault();closeGrupp();
   }
 });
 
-// Svep i sidled byter grupp
+// Svep i sidled byter grupp. Medan förstoringen är öppen gör svep ingenting.
 var svepX=0,svepY=0,svepAktiv=false;
 document.addEventListener("touchstart",function(e){
   if($("detail").classList.contains("hide")||e.touches.length!==1)return;
+  var stor=$("storbild");
+  if(stor&&!stor.classList.contains("hide"))return;
   svepX=e.touches[0].clientX;svepY=e.touches[0].clientY;svepAktiv=true;
 },{passive:true});
 document.addEventListener("touchend",function(e){
   if(!svepAktiv)return;
   svepAktiv=false;
   if($("detail").classList.contains("hide"))return;
+  var stor=$("storbild");
+  if(stor&&!stor.classList.contains("hide"))return;
   var t=e.changedTouches&&e.changedTouches[0];
   if(!t)return;
   var dx=t.clientX-svepX,dy=t.clientY-svepY;
   if(Math.abs(dx)<50||Math.abs(dx)<=Math.abs(dy))return;
-  var i=grupper.indexOf(vald);
-  if(dx<0){ if(i<grupper.length-1)openGrupp(grupper[i+1]); }
-  else    { if(i>0)openGrupp(grupper[i-1]); }
+  stegGrupp(dx<0?1:-1);
 },{passive:true});
+
+window.addEventListener("popstate",synkaFranAdress);
+window.addEventListener("hashchange",synkaFranAdress);
 
 function load(){
   var d=window.MARKNAD_DATA||{grupper:[]};
@@ -193,6 +327,8 @@ function load(){
   grupper.forEach(function(g){if(g.kategori&&!seen[g.kategori]){seen[g.kategori]=1;cats.push(g.kategori)}});
   cats.sort();
   renderList();
+  historikTryckt=!!(historikState()&&historikState().grupp);
+  synkaFranAdress();
   var s=$("status");if(s){s.textContent="";s.classList.add("hide")}
 }
 

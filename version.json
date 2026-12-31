@@ -1,49 +1,69 @@
 {
-    "name": "min-marknadsplats",
-    "version": "3.0.2",
+    "name": "lasses-loppis-i-by",
+    "version": "3.1.0",
     "description": "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate": "2026-12-31",
     "artifacts": {
-        "index.html": "3.0.2"
+        "index.html": "3.1.0"
     },
     "history": [
+        {
+            "version": "3.1.0",
+            "type": "minor",
+            "date": "2026-12-31",
+            "summary": "Rättelser efter granskning, delbara grupper och en mindre publiceringsbranch",
+            "changes": [
+                "fix: telefonbeskrivningen säger nu sex telefoner i stället för fem",
+                "fix: förbehållet heter 'Säljs som de är.'",
+                "fix: svep medan förstoringen är öppen byter inte längre grupp",
+                "fix: fokus återgår till kortet när gruppvyn stängs",
+                "fix: förstoringen är en fokusfälla med inert bakgrund; den gamla tomma #ver-länken är borttagen",
+                "fix: kategorichips har aria-pressed, skärmläsartexter och bildmått; filtret styr även pilar och räknare",
+                "fix: bruten .panel-regel och död CSS borttagna",
+                "feat: grupper har egen adress (#g1, #g2), delbar länk och stöd för Bakåt/Framåt",
+                "feat: SEO-beskrivning, Open Graph, favicon, robots.txt och sitemap.xml; noscript-meddelande",
+                "test: statiska sviten utökad och nytt webbläsartest för interaktion",
+                "publicering: sidan publiceras nu från en minimal webpage-branch med egen .gitignore",
+                "docs: README, SKILL.md och resume.md uppdaterade för gruppmodellen och webpage-branchen"
+            ]
+        },
         {
             "version": "3.0.2",
             "type": "patch",
             "date": "2026-12-31",
-            "summary": "Gruppbilden for silver saknade en ring",
+            "summary": "Gruppbilden för silver saknade en ring",
             "changes": [
-                "fix: tartspaden och dessertgafflarna (objekt 11) hade ingen ring i bilden",
-                "fix: gruppbilden utbytt mot en dar alla elva ar inringade"
+                "fix: tårtspaden och dessertgafflarna (objekt 11) hade ingen ring i bilden",
+                "fix: gruppbilden utbytt mot en där alla elva är inringade"
             ]
         },
         {
             "version": "3.0.1",
             "type": "patch",
             "date": "2026-12-31",
-            "summary": "Rattelser efter riktad granskning",
+            "summary": "Rättelser efter riktad granskning",
             "changes": [
-                "fix: plats hade fallit bort ur datan nar modellen byggdes om",
-                "fix: gruppbeskrivningen for telefonerna raknade elva men rubriken sade tio",
+                "fix: plats hade fallit bort ur datan när modellen byggdes om",
+                "fix: gruppbeskrivningen för telefonerna räknade elva men rubriken sade tio",
                 "fix: kortbilderna beskars av aspect-ratio 4/3 - nu 1/1 med contain",
-                "fix: rubriken 'Varor till salu' stamde inte nar sidan visar grupper",
-                "chore: dod CSS fran den gamla modellen borttagen",
-                "docs: SKILL.md beskriver nu gruppmodellen i stallet for den gamla",
-                "test: fyra nya kontroller for beskrivningens antal, plats och forbehall - totalt fyrtiotre"
+                "fix: rubriken 'Varor till salu' stämde inte när sidan visar grupper",
+                "chore: död CSS från den gamla modellen borttagen",
+                "docs: SKILL.md beskriver nu gruppmodellen i stället för den gamla",
+                "test: fyra nya kontroller för beskrivningens antal, plats och förbehåll - totalt fyrtiotre"
             ]
         },
         {
             "version": "3.0.0",
             "type": "major",
             "date": "2026-12-31",
-            "summary": "Sidan visar grupper i stallet for enskilda varor",
+            "summary": "Sidan visar grupper i stället för enskilda varor",
             "changes": [
                 "feat: startsidan visar grupper med basbild utan ringar och en bred beskrivning",
                 "feat: gruppvyn visar fotot med numrerade ringar och en lista med beskrivning och pris",
-                "feat: 'Saljs som den ar' star en gang i slutet i stallet for per foremal",
-                "api: marknad-items.json har ny struktur - grupper med objekt i stallet for items",
-                "api: de 18 enskilda varukorten borttagna - foremalen lever nu i sin grupp",
-                "test: testsviten omskriven for gruppmodellen, trettionio kontroller"
+                "feat: 'Säljs som den är' står en gång i slutet i stället för per föremål",
+                "api: marknad-items.json har ny struktur - grupper med objekt i stället för items",
+                "api: de 18 enskilda varukorten borttagna - föremålen lever nu i sin grupp",
+                "test: testsviten omskriven för gruppmodellen, trettionio kontroller"
             ]
         },
         {

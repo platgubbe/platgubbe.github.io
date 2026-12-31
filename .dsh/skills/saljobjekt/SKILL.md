@@ -10,13 +10,17 @@ Användaren fotograferar flera saker **tillsammans** på ett bord. Den här
 färdigheten gör om fotot till en **grupp** på sidan: en bild där varje föremål är
 inringat och numrerat, och en lista med namn, beskrivning och pris per föremål.
 
+Läs också `README.md`: där står hur data, skript, versioner och publicering
+hänger ihop.
+
 ## Så ser sidan ut
 
 **Startsidan** visar ett kort per grupp — fotot **utan ringar** och en kort
 beskrivning av vad bilden innehåller.
 
 **Gruppvyn** öppnas när man klickar på ett kort. Där visas fotot **med ringarna**
-och listan över föremålen till höger.
+och listan över föremålen till höger. Numren i listan är samma nummer som
+ringarna i bilden.
 
 ## Arbetsflöde
 
@@ -28,7 +32,7 @@ godkänt.**
 Fråga vilken mapp bilderna ligger i om det inte framgår. Standard:
 `C:\Users\Katarina\Desktop\Hemsidan\bilder till hemsidan\<mappnamn>\`.
 
-Mappens namn är **hyllplatsen**, sparat som `plats`.
+Mappens namn är **hyllplatsen**, sparat som `plats` (visas inte på sidan).
 
 Kontrollera att bilderna inte är 0 byte. Tomma filer går inte att tolka — säg det
 till användaren i stället för att gissa.
@@ -45,7 +49,8 @@ Avgör om en bild är:
   listan,
 - **en enskild sak** — då blir gruppen en rad.
 
-Skriv upp vilka föremål du ser i varje bild.
+Skriv upp vilka föremål du ser i varje bild, och vilket nummer varje föremål ska
+ha.
 
 ### 2. Fyll i fälten
 
@@ -53,10 +58,14 @@ För varje **grupp**:
 
 - **namn** — kort, t.ex. "Silver, mässing och bestick".
 - **beskrivning** — en mening om vad bilden innehåller sammanlagt.
-  **Antalet ska stämma exakt med antalet objekt.**
+  **Antalet ska stämma exakt med antalet objekt.** Räknar du upp delarna
+  ("sex telefoner, två telefonjack …") måste varje del stämma med listan.
+  Testet kontrollerar både totalen och delarna.
 - **kategori** — exakt en av: `Hem & hushåll`, `Kläder`, `Trädgård`, `Verktyg`,
   `Elektronik`.
 - **plats** — mappens namn, ordagrant.
+- **forbehall** — exakt `Säljs som de är.` på alla grupper. Sidan ritar den en
+  gång, sist i gruppen.
 
 För varje **föremål** i gruppen:
 
@@ -67,40 +76,51 @@ För varje **föremål** i gruppen:
 
 ### Det som inte ska stå
 
-- **"Säljs som den är" i varje post.** Det står **en gång**, längst ner i gruppen,
-  och ritas av sidan. Skriv det inte i objekten.
+- **"Säljs som de är." i varje post.** Det står **en gång**, längst ner i
+  gruppen, och ritas av sidan. Skriv det inte i objekten.
 - **Säljande tillägg** — "ett fynd", "perfekt inför…", "vacker", "prydlig".
 - **Fotokommentarer** — "syns inte på bilden", "kan inte utläsas". Orden "foto",
   "bild", "kan inte utläsas" ska inte förekomma i en beskrivning.
 - **Förpackningen i stället för varan.** Beskriv **föremålet**, inte etiketten
   eller kartongen. "Gul etikett märkt GRILLBESTICK" säger ingenting — skriv
-  "Grillbestick i 12 delar, oöppnad förpackning".
-- **Saker du inte kan se.** Gissa inte mått, märken eller funktion.
+  "Grillbestick i 12 delar, oöppnad förpackning" om det är säkert att den är
+  oöppnad.
+- **Saker du inte kan se.** Gissa inte mått, märken, funktion eller "oöppnad".
 
 Regeln i en rad: **beskriv varan, inte bilden av den.**
 
-### 3. Rita ringarna
+### 3. Bilderna och ringarna
 
-Bilden måste ha **en numrerad röd ring per föremål**, i samma ordning som listan.
+Sidan behöver **två** bilder per grupp:
 
-Rita på fotot med Python + Pillow:
+- `data/bilder/grupp-<kortnamn>.jpg` — **utan** ringar, **900×900 px**. Används
+  på kortet på startsidan.
+- `data/bilder/grupp-<kortnamn>_stor.jpg` — samma foto **med** numrerade röda
+  ringar, **1400×1400 px**. Används i gruppvyn och i förstoringen.
 
-```python
-from PIL import Image, ImageDraw
-im = Image.open(kalla).convert("RGB")
-d = ImageDraw.Draw(im)
-# oval = (cx, cy, rx, ry) i bildens egna pixlar
-d.ellipse([cx-rx, cy-ry, cx+rx, cy+ry], outline=(200,20,20), width=8)
-```
+Bilderna kommer oftast **färdiga från användaren** — ofta Gemini-genererade
+mallar, t.ex. i en `gemini/`-mapp: en ren basbild och en version med ringar.
+**Använd dem som de är.** Rita inte egna ringar och byt inte bildstil om
+användaren inte uttryckligen ber om det; då riskerar sidans bilder att se olika
+ut. Om du ändå ska rita ringar, följ den stil som redan finns på sidan: röd
+ring, vit siffra på röd botten, samma nummer som i listan.
 
-Numrera också, med en vit siffra på röd botten, så att listan och bilden hänger
-ihop.
+**Innan bilderna sparas — kontrollera för hand:**
 
-Spara två versioner:
-- `data/bilder/grupp-<namn>.jpg` — **utan** ringar, till kortet på startsidan.
-- `data/bilder/grupp-<namn>_stor.jpg` — **med** ringar, till gruppvyn.
+- [ ] Räkna ringarna i den stora bilden: **exakt en per objekt**, och inga
+      dubbletter. Antalet ska vara lika med antalet rader i listan.
+- [ ] Läs varje ringnummer och jämför med titeln på samma nummer i listan.
+      Numreringen ska gå i samma ordning i bild och lista.
+- [ ] Kontrollera att **kortbilden är ren** — inga ringar eller siffror.
+- [ ] Kontrollera att de två bilderna är **samma foto** (samma beskärning och
+      innehåll; bara ringarna skiljer).
+- [ ] Kontrollera måtten: 900×900 respektive 1400×1400 px. Sidan sätter dessa
+      mått som attribut, så fel mått ger fel proportioner.
 
-Båda i 900 respektive 1400 px.
+**Det här kontrolleras inte av testerna.** Ringarna är inbrända i rasterbilder,
+så ett test kan inte se om en ring saknas eller sitter fel. En saknad ring har
+hänt (3.0.2), och den tidigare granskningen missade den. Fråga användaren om en
+ring saknas eller sitter fel — rita inte dit en egen utan att visa först.
 
 ### 4. Förhandsvisa och fråga
 
@@ -115,12 +135,12 @@ Fråga **en gång** och vänta på svar.
 
 ### 5. Spara till sidan
 
-När användaren godkänt ska **två** saker göras — det finns inget skript som gör
+När användaren godkänt ska **flera** saker göras — det finns inget skript som gör
 det åt dig.
 
 **a) Bilderna** enligt steg 3, i `data/bilder/`.
 
-**b) Posten** i `data/marknad-items.json`, under `grupper`, och samma data i
+**b) Posten** i `data/marknad-items.json` under `grupper`, och **samma data** i
 `<script id="marknad-data">` → `window.MARKNAD_DATA` i `index.html`:
 
 ```json
@@ -131,7 +151,8 @@ det åt dig.
   "beskrivning": "Elva föremål i silver och mässing: …",
   "bild": "data/bilder/grupp-namn.jpg",
   "stor": "data/bilder/grupp-namn_stor.jpg",
-  "forbehall": "Säljs som den är.",
+  "forbehall": "Säljs som de är.",
+  "plats": "mappens namn",
   "objekt": [
     { "nr": 1, "titel": "…", "pris": 150, "beskrivning": "…" }
   ]
@@ -140,34 +161,59 @@ det åt dig.
 
 Fälten:
 
-- **`bild`** — kortet på startsidan. **Utan** ringar.
-- **`stor`** — gruppvyn. **Med** ringar. Klick på den visar fullskärm.
+- **`id`** — `g3`, `g4` … unikt. Används i adressen (`#g3`).
+- **`bild`** — kortet på startsidan. **Utan** ringar, 900×900.
+- **`stor`** — gruppvyn. **Med** ringar, 1400×1400. Klick visar fullskärm.
 - **`nr`** — måste vara 1, 2, 3 … och motsvara ringens nummer i bilden.
-- **`forbehall`** — samma text på alla grupper. Ritas en gång, efter listan.
+- **`forbehall`** — `Säljs som de är.` på alla grupper. Ritas en gång, efter listan.
 
-**c) Kontrollera** att `index.html` och `data/marknad-items.json` har samma data,
-och kör:
+**c) Versionen.** Höj versionen och skriv in den i `<meta name="version">` i
+`index.html`, i `version.json` (`version`, `artifacts.index.html` och
+`history[0]`) samt som ny rubrik i `CHANGELOG.md`. Ny grupp är MINOR
+(`3.1.0 → 3.2.0`), rättelse är PATCH. Se `README.md`.
 
+**d) Kontrollera:**
+
+```powershell
+node test/statisk.test.mjs       # data, HTML, alla grupper, fokus, filter
+node test/interaktion.test.mjs   # riktig webbläsare: tangentbord, svep, historik
+node test/granska.mjs            # skärmbilder — granska dem i flera bredder
 ```
-node test/statisk.test.mjs
-```
 
-Säg att användaren ska ladda om (`Ctrl + F5`).
+Granska skärmbilderna i `test/_skarm/` visuellt: 320–1920 px, grupp 1 och 2,
+ljust och mörkt läge, före publicering. Ta en riktad granskning av ändringen
+innan den publiceras.
+
+**e) Publicera.** Sidan publiceras från grenen **`webpage`**, inte från `main`.
+Uppdatera `webpage` enligt `README.md` → Publicera, och verifiera sedan den
+live-adressen. Säg till användaren att ladda om (`Ctrl + F5`); GitHub Pages
+cachar i upp till tio minuter.
 
 ## Om något går fel
 
 | Symptom | Åtgärd |
 |---|---|
-| Numren i listan stämmer inte med bilden | Ringarna måste ritas i samma ordning som `objekt`-listan |
-| Kortet visar ringar | `bild` ska vara versionen **utan** ringar |
-| Gruppvyn visar inga ringar | `stor` ska vara versionen **med** ringar |
-| "Inga grupper i den här kategorin" | Kategorin måste vara en av de fem som finns |
-| Antalet i beskrivningen stämmer inte | Beskrivningen måste räkna samma antal som `objekt` |
+| Numren i listan stämmer inte med bilden | Ringarna måste vara i samma ordning som `objekt`-listan. Fråga användaren om en ny bild — rita inte själv utan godkännande. |
+| En ring saknas | Samma som ovan. Kontrollera antalet ringar mot antalet objekt. |
+| Kortet visar ringar | `bild` ska vara versionen **utan** ringar. |
+| Gruppvyn visar inga ringar | `stor` ska vara versionen **med** ringar. |
+| "Inga grupper i den här kategorin" | Kategorin måste vara en av de fem som finns. |
+| Antalet i beskrivningen stämmer inte | Beskrivningen måste räkna samma antal som `objekt`, både totalen och delarna. |
+| Sidan visar gammal bild efter byte | Höj versionen så att bildadressen får nytt `?v=`; cachen är tio minuter. |
+| `statisk.test.mjs` säger att datan eller skriptet skiljer sig | Kopiera in samma innehåll i `index.html` som i JSON-filen respektive `statisk-skript.js`. |
+| Ändringen syns inte live | Sidan publiceras från `webpage`, inte `main`. Se README → Publicera. |
 
 ## Sidans regler
 
-- Startsidan visar grupper som kort, med kategorichips ovanför.
-- I gruppvyn byter **piltangenterna** och **svep** grupp. **Escape** stänger.
-- Klick på bilden visar den i fullskärm.
+- Startsidan visar grupper som kort, med kategorichips ovanför. Chipsen har
+  `aria-pressed` och filtret styr både kort, räknare och pilar.
+- I gruppvyn byter **piltangenterna** och **svep** grupp inom det aktiva filtret.
+  **Escape** stänger förstoringen först och sedan gruppvyn. Svep gör inget medan
+  förstoringen är öppen.
+- En grupp har en egen adress: `#g1`, `#g2` … Bakåt/Framåt fungerar, och en
+  grupp kan länkas direkt. Förstoringen har ett eget historiksteg.
+- Klick på bilden visar den i fullskärm. Där är bakgrunden `inert` och
+  tangentbordsfokus stannar i dialogen.
 - Allt som står på sidan ska vara på svenska.
-- Kör `node test/statisk.test.mjs` efter ändringar.
+- Kör `node test/statisk.test.mjs` och `node test/interaktion.test.mjs` efter
+  ändringar.
