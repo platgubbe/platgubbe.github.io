@@ -10,22 +10,13 @@ desktop.ini
 *~
 
 # Nedladdade dubbletter av samma export
-# (marknadsplats.zip == marknadsplats(1).zip == marknadsplats(2).zip,
-#  Min marknadsplats*.html är samma fil som legacy/marknad-0.1.0.html)
 *.zip
 Min marknadsplats*.html
-
-# men originalen i legacy/ ska vara versionshanterade
-!legacy/
 
 # Lokala hemligheter
 .env
 .env.*
 *.local
-
-# Referensbilder som ligger på skrivbordet
-# (samma bild finns versionshanterad som docs/referens-formular.png)
-Screenshot*.png
 
 # Föremålsbilder att sälja (kan bli stora).
 # De ligger i bilder till hemsidan/ och baker in i index.html vid publicering,
@@ -38,9 +29,12 @@ bilder till hemsidan/*/*.heic
 # Intern arbetsanteckning (återuppta arbetet i nästa session) — versionshanteras inte
 resume.md
 
-# UI-referensbilder (arbetsmaterial, inte en del av sajten)
-UI exempel*.png
-
 # Skärmbilder från granskningsverktyget (skapas lokalt, granskas, kastas)
 test/_skarm/
 _granska-detalj.html
+
+# Skärmdumpar och referensbilder är arbetsmaterial, inte en del av sajten.
+# De ska aldrig versionshanteras.
+Screenshot*.png
+UI exempel*.png
+skarm*.png

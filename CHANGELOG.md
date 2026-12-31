@@ -16,6 +16,32 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.9.0] — 2026-12-31
+
+### Ändrat
+- **Bilderna heter nu `<varans id>-<kortnamn>.jpg`.** Exempel:
+  `i1798560800614-bricka.jpg`. Id:t först gör namnet unikt och oföränderligt —
+  två klockor i olika hyllor kan aldrig krocka — och kortnamnet efter gör att en
+  människa ser vad bilden föreställer. Flera bilder på samma vara får löpnummer
+  sist, så de sorteras ihop. Namnkonventionen står i `README.md` och i
+  färdigheten `saljobjekt`.
+- Alla elva bildvägar är uppdaterade i `index.html` och i `data/marknad-items.json`.
+
+### Borttaget
+- **`legacy/`** — de två originalexporterna från claude.ai. De finns kvar i
+  git-historiken om de skulle behövas.
+- **`Screenshot 2026-12-24 at 18-53-32 Min marknadsplats.png`** — en skärmdump som
+  låg i roten utan att någon kod pekade på den.
+- **`docs/referens-formular.png`** — skärmdump av formuläret som togs bort i 2.0.0.
+  Hela `docs/`-mappen är därmed borta.
+
+### Fixat
+- **Skärmdumpar kunde hamna i git.** `.gitignore` hade `Screenshot*.png`, men
+  regeln gäller inte filer som redan är spårade — och den här låg redan där.
+  Filerna är borttagna ur repot och reglerna samlade på ett ställe.
+
+---
+
 ## [2.8.1] — 2026-12-31
 
 ### Fixat

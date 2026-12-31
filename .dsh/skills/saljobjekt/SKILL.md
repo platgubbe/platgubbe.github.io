@@ -21,7 +21,7 @@ Orden här betyder så här:
   i `index.html` i `<script id="marknad-data">` som `window.MARKNAD_DATA`.
 - **Källan** till datan är `data/marknad-items.json`. Där finns varje varas
   `bild` (väg till originalbilden) och `oval` (koordinaterna för den röda ringen
-  på fotot). `index.html` är den färdiga kopian med `bild: "data/bilder/x.jpg"`.
+  på fotot). `index.html` är den färdiga kopian med `bild: "data/bilder/<id>-<kortnamn>.jpg"`.
 - **Bilderna** som sidan visar ligger i `data/bilder/`, en fil per vara.
 
 ### 0. Hitta mappen
@@ -143,9 +143,21 @@ Fråga **en gång** och vänta på svar. Ändra det användaren säger och visa 
 När användaren godkänt ska **två** saker göras. Det finns inget skript som gör det
 åt dig — gör det för hand och kontrollera resultatet.
 
-**a) Bildfilen.** Kopiera eller krymp bilden så att den hamnar som
-`data/bilder/<namn>.jpg` (max 1200 px, JPEG). Filnamnet ska vara kort och gärna
-beskrivande, t.ex. `data/bilder/knivblock.jpg`.
+**a) Bildfilen.** Bestäm först varans `id` (se posten nedan), sedan kortnamnet.
+
+Filnamnet är **`<varans id>-<kortnamn>.jpg`**, t.ex.:
+
+```
+data/bilder/i1798560800614-bricka.jpg
+```
+
+- `id` först: unikt, ändras aldrig, kan inte kollidera.
+- Kortnamnet efter: `a-z`, `0-9` och `_` — inga å, ä, ö eller mellanslag.
+  Så att en människa ser vad bilden föreställer.
+- Flera bilder på samma vara: löpnummer sist,
+  `...-bricka-1.jpg`, `...-bricka-2.jpg`.
+
+Krymp till max 1200 px JPEG.
 
 **b) Posten.** Lägg in en ny post i listan i `index.html`, i
 `<script id="marknad-data">` → `window.MARKNAD_DATA` → `items`:
@@ -160,7 +172,7 @@ beskrivande, t.ex. `data/bilder/knivblock.jpg`.
   "status": "active",
   "ts": <tal>,
   "bilder": ["20261229_094235[2].jpg"],
-  "bild": "data/bilder/knivblock.jpg"
+  "bild": "data/bilder/i1798560800700-knivblock.jpg"
 }
 ```
 
@@ -186,7 +198,7 @@ och inte `localStorage` — det fungerar inte från `file://` och är därför b
 | "okänd kategori" | Använd exakt `Hem & hushåll`, `Kläder`, `Trädgård` eller `Verktyg` |
 | "bilden finns inte i mappen" | Kontrollera filnamnet, inklusive hakparenteser som `[1]` |
 | Varorna syns inte på sidan | Kontrollera att posten ligger i `window.MARKNAD_DATA` i `index.html` och att `bild` stämmer |
-| Bilden syns inte | Kontrollera att filen finns i `data/bilder/` och att `bild` skriver `data/bilder/<filnamn>.jpg` |
+| Bilden syns inte | Kontrollera att filen finns i `data/bilder/` och att `bild` skriver `data/bilder/<id>-<kortnamn>.jpg` |
 | Tom bild (0 byte) | Bilden kan inte användas; be användaren kopiera om den |
 
 ## Sidans regler

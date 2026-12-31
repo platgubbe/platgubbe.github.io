@@ -36,6 +36,27 @@ Använd färdigheten **saljobjekt** (`.dsh/skills/saljobjekt/`):
 Det finns inget byggskript längre: agenten lägger in posten för hand och kör
 `node test/statisk.test.mjs` för att kontrollera resultatet.
 
+## Namn på bilderna
+
+Bilderna i `data/bilder/` namnges **`<varans id>-<kortnamn>.jpg`**:
+
+```
+data/bilder/i1798560800614-bricka.jpg
+data/bilder/i1798560800616-fat_lock.jpg
+data/bilder/i1798560800618-sassnipa.jpg
+```
+
+- **`id`** först — det är unikt, ändras aldrig och kan inte kollidera. Två klockor
+  i olika hyllor får olika id och därmed olika filnamn.
+- **Kortnamnet** efter — så att en människa som bläddrar i mappen ser vad bilden
+  föreställer. Använd bara `a-z`, `0-9` och `_`. Inga å, ä, ö eller mellanslag, av
+  samma skäl som i webbadresser.
+- **Flera bilder på samma vara:** lägg ett löpnummer sist, så att varans bilder
+  sorteras ihop: `i1798560800614-bricka-1.jpg`, `i1798560800614-bricka-2.jpg`.
+
+Byter du namn på en vara räcker det att byta kortnamnet — `id` håller kvar
+kopplingen till posten.
+
 ## Varfor inget formulär längre
 
 Den första versionen hade ett formulär ("Lägg upp en vara"). Det togs bort
@@ -77,5 +98,4 @@ node test/statisk.test.mjs      # att index.html ritar varorna
 | `statisk-skript.js` | Skriptet som ritar listan i `index.html`. |
 | `CNAME` | Domänen för GitHub Pages. |
 | `bilder till hemsidan/` | Originalbilder per hylla (versionshanteras inte). |
-| `legacy/` | Originalversionerna från claude.ai. |
 | `test/` | Tester. |
