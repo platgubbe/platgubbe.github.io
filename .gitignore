@@ -1,0 +1,13 @@
+# Den här grenen innehåller bara det som sidan behöver.
+# Allt annat ignoreras, även om filer råkar ligga i arbetsmappen.
+# Git ignorerar bara oregistrerade filer — ta inte bort whitelisten.
+*
+!.gitignore
+!index.html
+!CNAME
+!robots.txt
+!sitemap.xml
+!.nojekyll
+!data/
+!data/bilder/
+!data/bilder/*.jpg

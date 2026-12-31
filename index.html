@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="version" content="3.1.0">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
+<title>Lasses Loppis i By</title>
+<meta name="description" content="Begagnade saker till salu i By: silver, mässing, bestick och telefoner. Se föremålen med numrerade ringar, beskrivning och pris.">
+<link rel="canonical" href="https://lassesloppisiby.se/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="Lasses Loppis i By">
+<meta property="og:title" content="Lasses Loppis i By">
+<meta property="og:description" content="Begagnade saker till salu i By: silver, mässing, bestick och telefoner.">
+<meta property="og:url" content="https://lassesloppisiby.se/">
+<meta property="og:image" content="https://lassesloppisiby.se/data/bilder/grupp-silver.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Silver, mässing och bestick utlagda på ett bord">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#eeeae2;--card:#fff;--tx:#1f1d1a;--mu:#6b665e;--ac:#2f6f4f;--acx:#fff;--bd:#5f8a86;--ram:#e2ddd3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17160f;--card:#221f18;--tx:#f0ece4;--mu:#a09a8d;--ac:#6fbf94;--acx:#10150f;--bd:#507a76;--ram:#1e1d15;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17160f;--card:#221f18;--tx:#f0ece4;--mu:#a09a8d;--ac:#6fbf94;--acx:#10150f;--bd:#507a76;--ram:#1e1d15;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0L28 8.08V24.25L14 32.33L0 24.25V8.08ZM14 32.33V48.5' fill='none' stroke='rgb(140,128,110)' stroke-opacity='.28' stroke-width='.6'/%3E%3C/svg%3E");background-size:56px 97px;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 16px 8px;max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:1.6rem}
+main{max-width:1000px;margin:auto;padding:8px 16px 40px;box-sizing:border-box;overflow-x:hidden}
+/* auto-fill med min(140px,100%) gör att två kort ryms på 320 px utan att
+   kolumnerna spiller över kanten. */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer;min-width:0}
+.card img,.ph{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;display:block;background:var(--bd)}
+button{font:inherit;min-height:44px;touch-action:manipulation;border:0;border-radius:8px;padding:10px 16px;background:var(--ac);color:var(--acx);cursor:pointer}
+button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}button:disabled{opacity:1;background:var(--bg);color:var(--mu);border:1px solid var(--bd);cursor:default}
+.sect{font-size:1.15rem;margin:22px 0 6px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
+.mu{color:var(--mu);font-size:.9rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips button{padding:6px 16px}.chips button.on{background:var(--ac);color:var(--acx)}
+/* Detaljvyn: smal rad överst med Tillbaka + räknare */
+.top{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.top .pos{margin-left:auto;font-size:.85rem}
+/* Panelen är en spalt på mobil och två spalter på bred skärm */
+.panel{display:grid;gap:16px;grid-template-columns:1fr}
+.panel h2{margin:0 0 4px;font-size:1.25rem;line-height:1.3}
+.panel p{margin:6px 0}.vkall{min-width:0;width:100%}
+.ram{display:flex;align-items:center;justify-content:center;padding:12px;border-radius:14px;background:var(--ram);max-width:100%;box-sizing:border-box}.big{min-width:0;max-width:100%;max-height:min(62vh,560px);width:auto;height:auto;object-fit:contain;border-radius:8px;display:block}
+/* Två spalter från 900 px: bild vänster, uppgifterna höger (som Blocket/Marktplaats) */
+@media(min-width:900px){
+  .panel{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:24px;align-items:start}
+  .big{max-height:min(70vh,640px)}   /* ramen tar över */   }
+/* Synlig fokusring: sidan var tidigare helt beroende av webbläsarens standardring */
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
+.card:focus-visible{outline-offset:-3px}
+.card:hover{border-color:var(--ac)}
+/* Rubriken får fokus programmatiskt för skärmläsaren - den ska inte ritas med ring */
+.panel h2:focus,.panel h2:focus-visible{outline:none}
+/* Text för skärmläsare: hörs men tar ingen plats på skärmen */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Svep i detaljvyn: bilden ska inte gå att dra iväg, och lodrät scroll ska
+   fortfarande fungera. Markeringen är avstängd BARA på bilden - texten i
+   beskrivningen måste gå att markera och kopiera som vanligt. */
+#detail .big{-webkit-user-drag:none;user-select:none}
+#detail{touch-action:pan-y}
+body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.big{max-height:min(66vh,520px)}}
+/* Klickbar bild i detaljvyn. Vanlig handpekare, som på Blocket och
+   Marktplaats - inte förstoringsglas. Glaset antyder att bilden skalas på
+   plats; här öppnas en egen vy. */
+.kan-klickas{cursor:pointer}
+.kan-klickas:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+/* Overlagg for den stora bilden */
+.stor-overlagg{position:fixed;inset:0;z-index:50;background:rgba(12,12,10,.92);
+     display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer;
+     overflow:auto}
+.stor-bild{max-width:100%;max-height:calc(100vh - 32px);width:auto;height:auto;object-fit:contain;
+     border-radius:8px;display:block;cursor:default}
+.stor-stang{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;
+     background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);
+     border-radius:999px;padding:8px 16px;font-size:.95rem}
+.stor-stang:hover{background:rgba(255,255,255,.28)}
+/* Listan över föremålen i en grupp */
+.objekt{list-style:none;padding:0;margin:10px 0 0}
+.objekt li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;
+     padding:9px 0;border-top:1px solid var(--bd)}
+.objekt li:first-child{border-top:0}
+.objekt .nr{display:inline-flex;align-items:center;justify-content:center;
+     width:22px;height:22px;border-radius:50%;background:var(--ac);color:var(--acx);
+     font-size:.75rem;font-weight:700;flex:0 0 auto}
+.objekt .obj{min-width:0}
+.objekt .otitel{font-weight:600;line-height:1.3}
+.objekt .omu{font-size:.82rem;color:var(--mu);line-height:1.35;margin-top:2px}
+.objekt .opris{font-weight:700;color:var(--ac);white-space:nowrap}
+.forbehall{margin-top:14px;font-size:.85rem;color:var(--mu);font-style:italic}
+.card .titel{font-weight:600}
+/* .hide maste sta sist: annars vinner .chips{display:flex} som kommer efter */
+.hide{display:none}
+</style></head><body>
+<header id="sidhuvud"><h1>🛍️ Lasses Loppis i By</h1></header>
+<main id="huvud">
+<div id="status" class="mu hide"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<noscript><p class="panel">Sidan behöver JavaScript för att visa föremålen och priserna. Slå på JavaScript i webbläsaren och ladda om sidan.</p></noscript>
+<h2 class="sect" id="sect">Till salu</h2>
+<div id="chips" class="chips"></div>
+<div id="list" class="grid"></div>
+<div id="detail" class="hide"></div>
+</main>
+<div id="storbild" class="stor-overlagg hide" role="dialog" aria-modal="true" aria-label="Större bild"></div>
+<script id="marknad-data">
+window.MARKNAD_DATA={"grupper":[{"id":"g1","namn":"Silver, mässing och bestick","beskrivning":"Elva föremål i silver och mässing: brickor, bägare, ljusstake, klocka och bestick.","bild":"data/bilder/grupp-silver.jpg","stor":"data/bilder/grupp-silver_stor.jpg","objekt":[{"nr":1,"titel":"Silverbricka med mindre silverföremål","pris":150,"beskrivning":"Rund silverbricka med en liten bägare, en skål med öra och ett mindre vågigt fat."},{"nr":2,"titel":"Två mässingsbägare på fot","pris":70,"beskrivning":"Två bägare i mässingsfärgad metall, båda med fot."},{"nr":3,"titel":"Liten dosa med blå ovansida och ljushållare","pris":40,"beskrivning":"Liten ask med blå ovansida, samt en liten ljushållare i metall."},{"nr":4,"titel":"Grillbestick i 12 delar","pris":150,"beskrivning":"Oöppnad förpackning med grillbestick. Etiketten anger 12 delar."},{"nr":5,"titel":"Lösa bestick i silverfärgad metall","pris":80,"beskrivning":"Knivar, gafflar och matskedar i blandade modeller."},{"nr":6,"titel":"Fem små teskedar","pris":40,"beskrivning":"Fem teskedar i silverfärgad metall."},{"nr":7,"titel":"Ljusstake i mässingsfärgad metall","pris":90,"beskrivning":"Ljusstake med fot och ljushållare."},{"nr":8,"titel":"Klocka i mässingsfärgad metall","pris":70,"beskrivning":"Bordsringklocka med långt tvinnat skaft och handtag."},{"nr":9,"titel":"Blå låda med två serveringsbestick","pris":90,"beskrivning":"Låda med röd insida och två serveringsbestick."},{"nr":10,"titel":"Mörk låda med två bestick i träskaft","pris":80,"beskrivning":"Mörk låda med två salladsbestick med träskaft."},{"nr":11,"titel":"Tårtspade och dessertgafflar","pris":50,"beskrivning":"Tårtspade och mönstrade dessertgafflar i silverfärgad metall."}],"forbehall":"Säljs som de är.","kategori":"Hem & hushåll","plats":"test 2 flera saker"},{"id":"g2","namn":"Telefoner och tillbehör","beskrivning":"Tio föremål: sex telefoner, två telefonjack, en sladd och adaptrar.","bild":"data/bilder/grupp-telefoner.jpg","stor":"data/bilder/grupp-telefoner_stor.jpg","objekt":[{"nr":1,"titel":"Knapptelefon i kartong","pris":150,"beskrivning":"Vit telefon med stora knappar, i öppnad kartong med bruksanvisning."},{"nr":2,"titel":"Telefon med extra stora knappar och display","pris":120,"beskrivning":"Vit telefon med display och förstorade knappar."},{"nr":3,"titel":"Smal telefon med knappsats på luren","pris":70,"beskrivning":"Smal vit lur med inbyggd knappsats."},{"nr":4,"titel":"Större runt telefonjack","pris":50,"beskrivning":"Vitt jack för väggmontage."},{"nr":5,"titel":"Knapptelefon med display","pris":130,"beskrivning":"Vit telefon med display och knappsats, grön och röd knapp nederst."},{"nr":6,"titel":"Beige knapptelefon av äldre modell","pris":110,"beskrivning":"Klassisk beige telefon med knappsats och sladd."},{"nr":7,"titel":"Mindre runt telefonjack","pris":40,"beskrivning":"Vitt jack för väggmontage."},{"nr":8,"titel":"Ihoprullad telefonkabel","pris":30,"beskrivning":"Vit förlängningssladd på rulle."},{"nr":9,"titel":"Telefonproppar och adaptrar","pris":20,"beskrivning":"En liten vit och en beige adapter."},{"nr":10,"titel":"Svart telefon i kartong","pris":150,"beskrivning":"Svart telefon i öppnad kartong."}],"forbehall":"Säljs som de är.","kategori":"Elektronik","plats":"test 2 flera saker"}]};
+</script>
+<script>
+(function(){
+var grupper=[],vald=null,filter="";
+var $=function(i){return document.getElementById(i)};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var cats=[];
+function kr(n){return Number(n||0).toLocaleString("sv-SE")+" kr"}
+function antal(g){return (g.objekt||[]).length}
+// Gruppen visas bara om den passar det valda filtret. Pilarna och svepet går
+// genom samma urval, så att räknaren "1 av 2" alltid stämmer med listan.
+function synliga(){return grupper.filter(function(g){return !filter||g.kategori===filter})}
+function bildAlt(g){return g.namn+": "+antal(g)+" föremål med numrerade röda ringar"}
+
+// Kortbilderna är 900×900 och gruppbilderna 1400×1400 (se SKILL.md).
+// Måtten sätts som attribut så att webbläsaren reserverar rätt plats.
+var KORT_BILD=900, GRUPP_BILD=1400;
+
+// Bildadresserna får sidans versionsnummer som frågetillägg. GitHub Pages
+// cachar bilder i tio minuter; med ?v=... slipper en ny bild-version ligga
+// kvar i besökarens cache under samma adress.
+var BILD_VERSION="";
+try{var metaV=document.querySelector('meta[name="version"]');BILD_VERSION=(metaV&&metaV.content)||""}catch(e){}
+function bildUrl(p){return BILD_VERSION?p+"?v="+encodeURIComponent(BILD_VERSION):p}
+
+// Sant när gruppvyn har ett eget historiksteg som går tillbaka till listan.
+// Då ska "Tillbaka"/Escape gå tillbaka i historiken i stället för att bara
+// byta vy, så att webbläsarens bakåtknapp och vår egen knapp gör samma sak.
+var historikTryckt=false;
+
+function historikState(){try{return window.history.state||null}catch(e){return null}}
+function adressFor(g){return "#"+encodeURIComponent(g.id||"")}
+
+function drawChips(){
+  var C=$("chips");C.textContent="";
+  [""].concat(cats).forEach(function(c){
+    var b=el("button",c===filter?"on":"s",""===c?"Alla":c);
+    // För skärmläsare: markera vilket filter som är valt, inte bara med färg.
+    b.setAttribute("aria-pressed",c===filter?"true":"false");
+    b.onclick=function(){
+      filter=c;renderList();
+      // Knappen byggs om av renderList; håll kvar fokus på samma filter.
+      for(var j=0;j<C.children.length;j++){
+        if(C.children[j].textContent===(""===c?"Alla":c)){
+          try{C.children[j].focus({preventScroll:true})}catch(e){}
+          break;
+        }
+      }
+    };
+    C.appendChild(b)});
+}
+
+// --- Startsidan: ett kort per grupp, med basbilden utan ringar ---
+function renderList(){
+  var L=$("list");L.textContent="";
+  drawChips();
+  var vis=synliga();
+  if(!vis.length){
+    L.appendChild(el("p","mu",grupper.length
+      ?"Inga grupper i den här kategorin."
+      :"Inget att visa just nu – kom tillbaka snart!"));
+    return;
+  }
+  vis.forEach(function(g){
+    var c=el("div","card");
+    c.tabIndex=0;c.setAttribute("role","button");
+    c.setAttribute("aria-label",g.namn+", "+antal(g)+" föremål");
+    if(g.id)c.setAttribute("data-gid",g.id);
+    var im=el("img");im.loading="lazy";im.src=bildUrl(g.bild);im.alt="";
+    im.setAttribute("width",String(KORT_BILD));im.setAttribute("height",String(KORT_BILD));
+    im.onerror=function(){var d=document.createElement("div");d.className="ph";
+      this.parentNode.replaceChild(d,this)};
+    c.appendChild(im);
+    var b=el("div","b");
+    b.appendChild(el("div","titel",g.namn));
+    b.appendChild(el("div","mu",antal(g)+" föremål"));
+    c.appendChild(b);
+    var oppna=function(){openGrupp(g)};
+    c.onclick=oppna;
+    c.onkeydown=function(e){
+      if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){e.preventDefault();oppna()}
+    };
+    L.appendChild(c);
+  });
+}
+
+var sistFokus=null,sparadScroll=0,storFokus=null;
+
+// Gruppen i adressen, om det finns en. Hash:en är gruppens id (#g1, #g2 …).
+function gruppFranHash(){
+  var h=(window.location.hash||"").replace(/^#/,"");
+  if(!h)return null;
+  try{h=decodeURIComponent(h)}catch(e){}
+  for(var i=0;i<grupper.length;i++){if(grupper[i].id===h)return grupper[i]}
+  return null;
+}
+
+// --- Gruppvyn: bilden med ringarna + listan över föremålen ---
+function openGrupp(g, franHistorik){
+  var varStängd=$("detail").classList.contains("hide");
+  if(varStängd){
+    sistFokus=document.activeElement;sparadScroll=window.pageYOffset||0;
+  }
+  vald=g;
+  $("list").classList.add("hide");$("chips").classList.add("hide");$("sect").classList.add("hide");
+  var D=$("detail");D.classList.remove("hide");D.textContent="";
+
+  var topp=el("div","top");
+  var back=el("button","s","← Tillbaka");back.onclick=function(){closeGrupp()};topp.appendChild(back);
+  // Räknaren följer samma urval som listan (filtret), inte alla grupper.
+  var syn=synliga();var pos=syn.indexOf(g);
+  if(pos<0){syn=grupper;pos=syn.indexOf(g)}
+  topp.appendChild(el("span","mu pos",(pos+1)+" av "+syn.length));
+  D.appendChild(topp);
+
+  var p=el("div","panel");
+
+  // Vänster: basbilden med ringarna. Går att klicka för förstoring.
+  var vb=el("div","vkall");
+  var ram=el("div","ram");
+  var im=el("img","big kan-klickas");
+  im.src=bildUrl(g.stor||g.bild);im.alt=bildAlt(g);im.draggable=false;
+  im.setAttribute("width",String(GRUPP_BILD));im.setAttribute("height",String(GRUPP_BILD));
+  im.tabIndex=0;im.setAttribute("role","button");
+  im.setAttribute("aria-label","Visa större bild av "+g.namn);
+  im.onclick=function(){visaStor(g)};
+  im.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();visaStor(g)}};
+  ram.appendChild(im);
+  vb.appendChild(ram);
+  p.appendChild(vb);
+
+  // Höger: gruppens namn, beskrivning och en numrerad lista
+  var info=el("div","info");
+  var h=el("h2",null,g.namn);h.tabIndex=-1;info.appendChild(h);
+  info.appendChild(el("p","mu",g.beskrivning||""));
+
+  var ol=el("ol","objekt");
+  (g.objekt||[]).forEach(function(o){
+    var li=el("li");
+    li.appendChild(el("span","nr",String(o.nr)));
+    var txt=el("div","obj");
+    txt.appendChild(el("div","otitel",o.titel));
+    if(o.beskrivning)txt.appendChild(el("div","omu",o.beskrivning));
+    li.appendChild(txt);
+    li.appendChild(el("span","opris",kr(o.pris)));
+    ol.appendChild(li);
+  });
+  info.appendChild(ol);
+  if(g.forbehall)info.appendChild(el("p","forbehall",g.forbehall));
+  p.appendChild(info);
+
+  D.appendChild(p);
+  var sr=$("live");
+  if(sr)sr.textContent=g.namn+", "+antal(g)+" föremål";
+  window.scrollTo(0,0);
+  try{h.focus({preventScroll:true})}catch(e){}
+
+  // Lägg gruppen i adressen. Första gången blir det ett nytt historiksteg;
+  // byter man grupp med pilarna/svepet uppdateras samma steg.
+  if(!franHistorik){
+    try{
+      if(varStängd){
+        window.history.pushState({grupp:g.id},"",adressFor(g));
+        historikTryckt=true;
+      }else{
+        window.history.replaceState(historikTryckt?{grupp:g.id}:null,"",adressFor(g));
+      }
+    }catch(e){}
+  }
+}
+
+// Gör sidhuvudet och huvuddelen otillgängliga medan förstoringen är öppen,
+// så att varken Tab eller skärmläsaren når innehållet bakom.
+function låsBakgrund(lås){
+  ["sidhuvud","huvud"].forEach(function(id){
+    var d=$(id);if(!d)return;
+    if(lås){d.setAttribute("inert","");d.setAttribute("aria-hidden","true")}
+    else{d.removeAttribute("inert");d.removeAttribute("aria-hidden")}
+  });
+}
+
+// Håller Tab/Shift+Tab inom förstoringen. Där finns bara stängknappen.
+function fokusInom(rot,baklanges){
+  var f=[];
+  try{f=Array.prototype.slice.call(rot.querySelectorAll("button,a[href],input,select,textarea,[tabindex]"))}catch(e){}
+  if(!f.length)return;
+  var i=f.indexOf(document.activeElement),n;
+  if(baklanges){n=i<=0?f.length-1:i-1}else{n=(i<0||i>=f.length-1)?0:i+1}
+  try{f[n].focus()}catch(e){}
+}
+
+// Overlagg med storre version av gruppbilden
+function visaStor(g, franHistorik){
+  var o=$("storbild");
+  if(!o||!o.classList.contains("hide"))return;
+  storFokus=document.activeElement;
+  o.textContent="";
+  o.onclick=function(e){if(e.target===o)stangStor()};
+  var bild=el("img","stor-bild");
+  bild.src=bildUrl(g.stor||g.bild);bild.alt=bildAlt(g);
+  bild.setAttribute("width",String(GRUPP_BILD));bild.setAttribute("height",String(GRUPP_BILD));
+  o.appendChild(bild);
+  var stang=el("button","stor-stang","✕ Stäng");
+  stang.setAttribute("aria-label","Stäng den stora bilden");
+  stang.onclick=function(){stangStor()};
+  o.appendChild(stang);
+  o.classList.remove("hide");
+  document.body.style.overflow="hidden";
+  try{stang.focus()}catch(e){}
+  låsBakgrund(true);
+  // Eget historiksteg: webbläsarens Bakåt stänger då bara förstoringen.
+  if(!franHistorik){try{window.history.pushState({grupp:g.id,stor:true},"",adressFor(g))}catch(e){}}
+}
+function stangStor(franHistorik){
+  var o=$("storbild");
+  if(!o||o.classList.contains("hide"))return;
+  o.classList.add("hide");o.textContent="";
+  document.body.style.overflow="";
+  låsBakgrund(false);
+  if(storFokus&&storFokus.focus){try{storFokus.focus({preventScroll:true})}catch(e){}}
+  storFokus=null;
+  if(!franHistorik){
+    var st=historikState();
+    if(st&&st.stor){try{window.history.back()}catch(e){}}
+  }
+}
+
+function closeGrupp(franHistorik){
+  if(!$("storbild").classList.contains("hide"))stangStor(true);
+  $("detail").classList.add("hide");
+  $("chips").classList.remove("hide");$("list").classList.remove("hide");$("sect").classList.remove("hide");
+  var sr=$("live");if(sr)sr.textContent="";
+  vald=null;
+  // Listan byggs INTE om här. Korten är kvar i DOM:en och därför kan fokus
+  // återlämnas till kortet man kom från; annars pekar sistFokus på en borttagen nod.
+  window.scrollTo(0,sparadScroll);
+  if(sistFokus&&sistFokus.focus){try{sistFokus.focus({preventScroll:true})}catch(e){}}
+  sistFokus=null;
+  if(!franHistorik){
+    if(historikTryckt){
+      try{window.history.back()}catch(e){}
+    }else if(window.location.hash){
+      try{window.history.replaceState(null,"",window.location.pathname+window.location.search)}catch(e){}
+    }
+  }
+}
+
+// Håller vyn i takt med adressen vid Bakåt/Framåt och vid djupa länkar.
+function synkaFranAdress(){
+  var g=gruppFranHash();
+  var st=historikState();
+  var stor=$("storbild");
+  if(!g){
+    if(stor&&!stor.classList.contains("hide"))stangStor(true);
+    if(!$("detail").classList.contains("hide"))closeGrupp(true);
+    historikTryckt=false;
+    return;
+  }
+  historikTryckt=!!(st&&st.grupp);
+  if(vald!==g||$("detail").classList.contains("hide"))openGrupp(g,true);
+  if(st&&st.stor){
+    if(stor.classList.contains("hide"))visaStor(g,true);
+  }else if(!stor.classList.contains("hide")){
+    stangStor(true);
+  }
+}
+
+// Nästa/föregående grupp inom det aktiva filtret.
+function stegGrupp(riktning){
+  var syn=synliga();var i=syn.indexOf(vald);
+  if(i<0)return false;
+  var n=i+riktning;
+  if(n<0||n>=syn.length)return false;
+  openGrupp(syn[n]);
+  return true;
+}
+
+// Escape stänger överlägget först, sedan gruppvyn. Tab hålls i överlägget.
+document.addEventListener("keydown",function(e){
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  var k=e.key;
+  var stor=$("storbild");
+  if(stor&&!stor.classList.contains("hide")){
+    if(k==="Escape"){e.preventDefault();stangStor()}
+    else if(k==="Tab"){e.preventDefault();fokusInom(stor,e.shiftKey)}
+    return;
+  }
+  if($("detail").classList.contains("hide"))return;
+  var t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
+  if(k==="ArrowLeft"){
+    if(stegGrupp(-1))e.preventDefault();
+  }else if(k==="ArrowRight"){
+    if(stegGrupp(1))e.preventDefault();
+  }else if(k==="Escape"){
+    e.preventDefault();closeGrupp();
+  }
+});
+
+// Svep i sidled byter grupp. Medan förstoringen är öppen gör svep ingenting.
+var svepX=0,svepY=0,svepAktiv=false;
+document.addEventListener("touchstart",function(e){
+  if($("detail").classList.contains("hide")||e.touches.length!==1)return;
+  var stor=$("storbild");
+  if(stor&&!stor.classList.contains("hide"))return;
+  svepX=e.touches[0].clientX;svepY=e.touches[0].clientY;svepAktiv=true;
+},{passive:true});
+document.addEventListener("touchend",function(e){
+  if(!svepAktiv)return;
+  svepAktiv=false;
+  if($("detail").classList.contains("hide"))return;
+  var stor=$("storbild");
+  if(stor&&!stor.classList.contains("hide"))return;
+  var t=e.changedTouches&&e.changedTouches[0];
+  if(!t)return;
+  var dx=t.clientX-svepX,dy=t.clientY-svepY;
+  if(Math.abs(dx)<50||Math.abs(dx)<=Math.abs(dy))return;
+  stegGrupp(dx<0?1:-1);
+},{passive:true});
+
+window.addEventListener("popstate",synkaFranAdress);
+window.addEventListener("hashchange",synkaFranAdress);
+
+function load(){
+  var d=window.MARKNAD_DATA||{grupper:[]};
+  grupper=(d.grupper||[]).filter(function(g){return g&&g.namn});
+  var seen={};
+  grupper.forEach(function(g){if(g.kategori&&!seen[g.kategori]){seen[g.kategori]=1;cats.push(g.kategori)}});
+  cats.sort();
+  renderList();
+  historikTryckt=!!(historikState()&&historikState().grupp);
+  synkaFranAdress();
+  var s=$("status");if(s){s.textContent="";s.classList.add("hide")}
+}
+
+try{load()}catch(e){
+  var s=$("status");if(s){s.textContent="Kunde inte visa sidan.";s.classList.remove("hide")}
+}
+})();
+</script></body></html>
