@@ -1,6 +1,6 @@
 ---
 name: saljobjekt
-description: Hjälper användaren att sälja saker på den statiska sidan index.html. Tolkar bilder av en grupp föremål, delar upp dem, fyller i titel/pris/beskrivning per föremål, visar en förhandsvisning och sparar till sidan först efter godkännande.
+description: Hjälper användaren att sälja saker på den statiska sidan index.html. Frågar först om flera bilder ska bli kollage, använder sedan bildanalysverktyget image_analyze_or_detect för att identifiera och ringa in föremål med .md-beskrivningar, fyller i titel/pris per föremål, visar förhandsvisning och sparar först efter godkännande.
 whenToUse: När användaren laddar upp bilder på saker hon vill sälja, har en mapp med föremålsbilder, eller vill lägga upp en ny grupp på sidan.
 ---
 
@@ -37,20 +37,41 @@ Mappens namn är **hyllplatsen**, sparat som `plats` (visas inte på sidan).
 Kontrollera att bilderna inte är 0 byte. Tomma filer går inte att tolka — säg det
 till användaren i stället för att gissa.
 
-### 1. Tolka fotot och gruppera
+### 1. Fråga om kollage — och identifiera/inringa med bildanalysverktyget
 
-Läs **alla** bilder i mappen med `read_image` innan du bestämmer något.
+**Fråga först om kollage.** Om mappen innehåller flera bilder: fråga användaren
+om de vill slå ihop dem till ett kollage innan du analyserar. Om ja: lägg
+bilderna i en gemensam bild (t.ex. sida vid sida med Python + Pillow) och
+behandla kollaget som ett foto/en grupp. Om nej: varje foto blir en egen grupp.
 
-Ett foto kan gälla flera föremål. Ett annat foto kan vara en annan grupp — varje
-**foto blir en egen grupp** på sidan, inte en vara per föremål.
+**Använd sedan verktyget `image_analyze_or_detect`** (från den lokala pluginen
+`@local/cimage-studio`) på varje foto innan du skriver listan:
 
-Avgör om en bild är:
-- **en grupp** med flera föremål (det vanliga) — då blir varje föremål en rad i
-  listan,
-- **en enskild sak** — då blir gruppen en rad.
+```
+image_analyze_or_detect({ image: "<absolut sökväg>", targets: "Alla föremål, ett per objekt" })
+```
 
-Skriv upp vilka föremål du ser i varje bild, och vilket nummer varje föremål ska
-ha.
+- `targets` kan utelämnas; då identifieras de mest framträdande föremålen.
+- Verktyget ritar **röda numrerade ovaler** (1, 2, 3 …) runt föremålen, i en
+  lös, handritad stil.
+- Det sparar två filer och returnerar sökvägarna till dem:
+  - `annotate-<tid>-<slump>.jpg` — bilden med ringarna.
+  - `annotate-<tid>-<slump>.md` — svensk beskrivning med en rad per nummer:
+    objekt, plats och beskrivning.
+  Standardmapp är `C:\Users\Katarina\TEST\cimage-output\`.
+
+**Läs `.md`-filen och använd den som första utkast** till gruppens `objekt` och
+`beskrivning`. Numren i `.md` är samma nummer som ringarna i bilden och ska bli
+`nr` i datan. Läs också bilden själv med `read_image` och kontrollera att varje
+ring finns och sitter på rätt föremål — verktygets text och ringar är förslag,
+inte facit. Skriv sedan om titlar och beskrivningar enligt reglerna nedan.
+
+Om verktyget inte är tillgängligt eller saknar OpenRouter-nyckel
+(`CIMAGE_NO_CREDENTIAL`): säg det till användaren. Rita då inte egna ringar utan
+att först visa och få godkännande — eller be användaren ge en färdig bild.
+
+Avgör sedan: **ett foto = en grupp**. En bild med flera föremål blir en grupp med
+en rad per föremål; en enskild sak blir en grupp med en rad.
 
 ### 2. Fyll i fälten
 
@@ -99,12 +120,16 @@ Sidan behöver **två** bilder per grupp:
 - `data/bilder/grupp-<kortnamn>_stor.jpg` — samma foto **med** numrerade röda
   ringar, **1400×1400 px**. Används i gruppvyn och i förstoringen.
 
-Bilderna kommer oftast **färdiga från användaren** — ofta Gemini-genererade
-mallar, t.ex. i en `gemini/`-mapp: en ren basbild och en version med ringar.
-**Använd dem som de är.** Rita inte egna ringar och byt inte bildstil om
-användaren inte uttryckligen ber om det; då riskerar sidans bilder att se olika
-ut. Om du ändå ska rita ringar, följ den stil som redan finns på sidan: röd
-ring, vit siffra på röd botten, samma nummer som i listan.
+Utgå från `image_analyze_or_detect`-resultatet:
+
+- Den annoterade bilden (`annotate-….jpg`) är underlag för `stor`. Skala/kvadrera
+  den till 1400×1400 px.
+- `bild` ska vara **samma foto utan ringar**, 900×900: använd originalfotot (eller
+  användarens rena basbild), inte den annoterade bilden.
+- Kopiera in dem i `data/bilder/` med namnen ovan.
+
+Har användaren redan gett en färdig ringbild (t.ex. en Gemini-mall) får den
+användas i stället — men kontrollera allt nedan.
 
 **Innan bilderna sparas — kontrollera för hand:**
 
@@ -197,11 +222,13 @@ cachar i upp till tio minuter.
 
 | Symptom | Åtgärd |
 |---|---|
-| Numren i listan stämmer inte med bilden | Ringarna måste vara i samma ordning som `objekt`-listan. Fråga användaren om en ny bild — rita inte själv utan godkännande. |
+| `image_analyze_or_detect` saknas eller ger `CIMAGE_NO_CREDENTIAL` | Säg till användaren att den lokala pluginen `@local/cimage-studio` och dess OpenRouter-nyckel behövs. Rita inte egna ringar utan godkännande. |
+| Numren i listan stämmer inte med bilden | Kör om `image_analyze_or_detect` eller rätta numreringen; fråga användaren om en ny bild — rita inte själv utan godkännande. |
 | En ring saknas | Samma som ovan. Kontrollera antalet ringar mot antalet objekt. |
+| Flera foton ska bli en grupp | Fråga användaren om de vill göra ett kollage först och använd kollaget som underlag. |
 | Kortet visar ringar | `bild` ska vara versionen **utan** ringar. |
 | Gruppvyn visar inga ringar | `stor` ska vara versionen **med** ringar. |
-| "Inga grupper i den här kategorin" | Kategorin måste vara en av de fem som finns. |
+| "Inga grupper i den här kategorin" | Kategorin måste vara en av kategorierna i datan. |
 | Antalet i beskrivningen stämmer inte | Beskrivningen måste räkna samma antal som `objekt`, både totalen och delarna. |
 | Sidan visar gammal bild efter byte | Höj versionen så att bildadressen får nytt `?v=`; cachen är tio minuter. |
 | `statisk.test.mjs` säger att datan eller skriptet skiljer sig | Kopiera in samma innehåll i `index.html` som i JSON-filen respektive `statisk-skript.js`. |
