@@ -17,9 +17,9 @@
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
         "cx": 171,
-        "cy": 356,
-        "rx": 132,
-        "ry": 105
+        "cy": 404,
+        "rx": 127,
+        "ry": 92
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -37,10 +37,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 200,
-        "cy": 355,
-        "rx": 67,
-        "ry": 53
+        "cx": 257,
+        "cy": 397,
+        "rx": 63,
+        "ry": 51
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -58,8 +58,8 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 123,
-        "cy": 338,
+        "cx": 141,
+        "cy": 388,
         "rx": 51,
         "ry": 42
       },
@@ -80,9 +80,9 @@
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
         "cx": 290,
-        "cy": 444,
-        "rx": 40,
-        "ry": 37
+        "cy": 439,
+        "rx": 37,
+        "ry": 33
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -100,10 +100,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 104,
-        "cy": 482,
-        "rx": 95,
-        "ry": 72
+        "cx": 107,
+        "cy": 497,
+        "rx": 92,
+        "ry": 69
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -122,9 +122,9 @@
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
         "cx": 428,
-        "cy": 356,
+        "cy": 352,
         "rx": 114,
-        "ry": 85
+        "ry": 77
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -142,10 +142,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 652,
-        "cy": 400,
-        "rx": 75,
-        "ry": 95
+        "cx": 668,
+        "cy": 378,
+        "rx": 77,
+        "ry": 92
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -163,8 +163,8 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 788,
-        "cy": 380,
+        "cx": 795,
+        "cy": 369,
         "rx": 83,
         "ry": 95
       },
@@ -172,9 +172,9 @@
     },
     {
       "id": "i1798560800630",
-      "title": "Två små mässingsfärgade föremål med fot",
+      "title": "Ljusstake i mässingsfärgad metall",
       "price": 90,
-      "description": "Två små föremål med rund skålform och fot i mässingsfärgad metall. Säljs som den är.",
+      "description": "Ljusstake i mässingsfärgad metall med fot och ljushållare. Säljs som den är.",
       "category": "Hem & hushåll",
       "status": "active",
       "ts": 1798560800631,
@@ -184,10 +184,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 576,
-        "cy": 338,
-        "rx": 54,
-        "ry": 69
+        "cx": 584,
+        "cy": 356,
+        "rx": 60,
+        "ry": 92
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -205,10 +205,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 635,
-        "cy": 543,
-        "rx": 57,
-        "ry": 54
+        "cx": 668,
+        "cy": 494,
+        "rx": 58,
+        "ry": 53
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -226,10 +226,10 @@
       ],
       "bild": "bilder till hemsidan/test 2 flera saker/20261214_063855.jpg",
       "oval": {
-        "cx": 397,
-        "cy": 482,
-        "rx": 116,
-        "ry": 81
+        "cx": 400,
+        "cy": 479,
+        "rx": 119,
+        "ry": 79
       },
       "stor": "data/bilder/stor/grupp-20261214_063855_stor.jpg"
     },
@@ -237,7 +237,7 @@
       "id": "i1798560800700",
       "title": "Trådlös telefon i kartong",
       "price": 150,
-      "description": "Trådlös telefon med laddstation i öppnad kartong. Svart/vit, knappsats med display. Bruksanvisning medföljer. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "description": "Trådlös telefon med laddstation i öppnad kartong. Svart/vit, knappsats med display. Bruksanvisning medföljer. Säljs som den är.",
       "category": "Elektronik",
       "status": "active",
       "ts": 1798679868779,
@@ -257,7 +257,7 @@
       "id": "i1798560800702",
       "title": "Telefonlur i vitt",
       "price": 40,
-      "description": "Lös telefonlur i vitt med sladd. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "description": "Lös telefonlur i vitt med sladd. Säljs som den är.",
       "category": "Elektronik",
       "status": "active",
       "ts": 1798679868799,
@@ -277,7 +277,7 @@
       "id": "i1798560800704",
       "title": "Bordstelefon i beige med knappsats",
       "price": 120,
-      "description": "Bordstelefon i beige med knappsats och sladd. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "description": "Bordstelefon i beige med knappsats och sladd. Säljs som den är.",
       "category": "Elektronik",
       "status": "active",
       "ts": 1798679868821,
@@ -297,7 +297,7 @@
       "id": "i1798560800706",
       "title": "Bordstelefon i beige med display",
       "price": 130,
-      "description": "Bordstelefon i beige med display och knappsats. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "description": "Bordstelefon i beige med display och knappsats. Säljs som den är.",
       "category": "Elektronik",
       "status": "active",
       "ts": 1798679868842,
@@ -317,7 +317,7 @@
       "id": "i1798560800708",
       "title": "Telefon i mörkt utförande i kartong",
       "price": 150,
-      "description": "Telefon i mörkt utförande med sladd i öppnad kartong. Bruksanvisning medföljer. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "description": "Telefon i mörkt utförande med sladd i öppnad kartong. Bruksanvisning medföljer. Säljs som den är.",
       "category": "Elektronik",
       "status": "active",
       "ts": 1798679868861,
@@ -327,17 +327,17 @@
       "bild": "data/bilder/i1798560800708-telefon_mork_kartong.jpg",
       "stor": "data/bilder/stor/grupp-20261214_telefoner_stor.jpg",
       "oval": {
-        "cx": 795,
-        "cy": 460,
-        "rx": 105,
-        "ry": 105
+        "cx": 703,
+        "cy": 365,
+        "rx": 95,
+        "ry": 88
       }
     },
     {
       "id": "i1798560800710",
       "title": "Bordstelefon i vitt med display",
       "price": 130,
-      "description": "Bordstelefon i vitt med display och knappsats, grön och röd knapp nederst. Säljs som den är. Tillbehör som hör till telefonerna säljs styckvis: två runda dosor, en hoprullad sladd och en kontakt, 10 kr styck.",
+      "description": "Bordstelefon i vitt med display och knappsats, grön och röd knapp nederst. Säljs som den är.",
       "category": "Elektronik",
       "status": "active",
       "ts": 1798679868881,
@@ -352,6 +352,27 @@
         "rx": 107,
         "ry": 105
       }
+    },
+    {
+      "id": "i1798560800712",
+      "title": "Tillbehör till telefonerna – sladd, dosor och kontakt",
+      "price": 10,
+      "description": "Tillbehör till telefonerna: två runda dosor, en hoprullad sladd och en kontakt. Säljs styckvis. Säljs som den är.",
+      "category": "Elektronik",
+      "status": "active",
+      "ts": 1798681895354,
+      "bilder": [
+        "i1798560800712-telefon_tillbehor.jpg"
+      ],
+      "bild": "data/bilder/i1798560800712-telefon_tillbehor.jpg",
+      "stor": "data/bilder/stor/grupp-20261214_telefoner_stor.jpg",
+      "oval": {
+        "cx": 606,
+        "cy": 545,
+        "rx": 163,
+        "ry": 145
+      },
+      "plats": "test 2 flera saker"
     }
   ],
   "locs": {

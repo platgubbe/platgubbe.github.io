@@ -16,6 +16,31 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.13.0] — 2026-12-31
+
+### Ändrat
+- **Ny basbild för metallvarorna.** Föremålen står nu åtskilda och var för sig
+  tydliga. Alla elva ovalerna är inmätta mot den nya bilden och täcker föremålet
+  utan att klippa det.
+- **En basbild per grupp.** Tidigare blandades två foton i samma serie, vilket
+  gjorde att bilderna i listan inte hörde ihop visuellt. Nu byggs alla elva
+  metallvarorna från en bas och alla sju telefonerna från en annan.
+- **"Två små mässingsfärgade föremål med fot" är en ljusstake.** Var det står en
+  ljusstake ska det stå ljusstake. Titel och beskrivning rättade.
+
+### Nytt
+- **Tillbehören är en egen vara.** De nämndes tidigare i varje telefonbeskrivning,
+  vilket var upprepande och förvirrande — i detaljvyn för en telefon pekade
+  texten på saker som inte syntes. Nu är sladd, dosor och kontakt **en egen post**
+  med egen ring i bilden, 10 kr styck.
+
+### Ändrat i färdigheten
+- **`stor`-fältet är dokumenterat** som krav i exempelposten, med förklaring att
+  alla varor i samma grupp måste peka på samma förstoring. Utan det blev nya
+  varor oklickbara.
+- **`Elektronik` tillagt** bland kategorierna.
+- **"En basbild per grupp"** inskrivet som regel.
+
 ## [2.12.1] — 2026-12-31
 
 ### Fixat

@@ -56,7 +56,7 @@ För varje grupp, ta fram:
 
 - **titel** — max 80 tecken. Konkret och säljande, med märke om det syns (t.ex. "Fiskars Essential knivblock med 5 knivar"). Gissa aldrig märke som inte syns på bilden.
 - **pris** — heltal svenska kronor. Rimligt begagnatpris. Utgå från nypris om det går att uppskatta, skick och efterfrågan. Säg att det är ett **förslag**.
-- **kategori** — exakt en av: `Hem & hushåll`, `Kläder`, `Trädgård`, `Verktyg`.
+- **kategori** — exakt en av: `Hem & hushåll`, `Kläder`, `Trädgård`, `Verktyg`, `Elektronik`.
 - **beskrivning** — **saklig**, 1–3 meningar. Beskriv **bara själva föremålet**: vad det är, material, färg, form, antal, skick, om förpackningen är oöppnad, synliga märken eller brister. Max 1000 tecken.
 - **plats** — mappens namn, ordagrant.
 
@@ -171,16 +171,29 @@ Krymp till max 1200 px JPEG.
   "category": "Hem & hushåll",
   "status": "active",
   "ts": <tal>,
-  "bilder": ["20261229_094235[2].jpg"],
-  "bild": "data/bilder/i1798560800700-knivblock.jpg"
+  "bilder": ["i1798560800700-knivblock.jpg"],
+  "bild": "data/bilder/i1798560800700-knivblock.jpg",
+  "stor": "data/bilder/stor/grupp-<gruppnamn>_stor.jpg",
+  "oval": { "cx": 300, "cy": 400, "rx": 90, "ry": 70 }
 }
 ```
 
-Fältet **`bild`** är det sidan använder för att visa bilden. `bilder` behålls
-som referens till originalfilerna i mappen.
+Fälten:
 
-Uppdatera också `data/marknad-items.json` med samma post — den är källan, och där
-ligger `bild` som väg till originalet samt `oval` med ringens koordinater.
+- **`bild`** — vägen till bilden sidan visar, `<id>-<kortnamn>.jpg` i `data/bilder/`.
+- **`bilder`** — samma filnamn, som lista. En vara kan ha flera bilder.
+- **`stor`** — **krävs**. Vägen till gruppens förstoring utan ringar, i
+  `data/bilder/stor/`. Utan den blir bilden inte klickbar och förstoringen
+  saknas. **Alla varor som hör till samma foto måste ha samma `stor`** — annars
+  visas fel bild när man klickar.
+- **`oval`** — ringens koordinater i den 900 pixlar stora bilden. Bilden ritas om
+  utifrån dessa, så de måste stämma med basfotot.
+
+**En basbild per grupp.** Alla varor som fotograferades tillsammans ska byggas
+från **samma** foto. Blanda aldrig två foton i samma serie — då ser bilderna i
+listan olika ut och det blir svårt att känna igen sig.
+
+Uppdatera också `data/marknad-items.json` med samma post — den är källan.
 
 **c) Kontrollera.** Kör testet och säg att användaren ska ladda om (`Ctrl + F5`):
 
@@ -195,7 +208,7 @@ och inte `localStorage` — det fungerar inte från `file://` och är därför b
 
 | Symptom | Åtgärd |
 |---|---|
-| "okänd kategori" | Använd exakt `Hem & hushåll`, `Kläder`, `Trädgård` eller `Verktyg` |
+| "okänd kategori" | Använd exakt `Hem & hushåll`, `Kläder`, `Trädgård`, `Verktyg` eller `Elektronik` |
 | "bilden finns inte i mappen" | Kontrollera filnamnet, inklusive hakparenteser som `[1]` |
 | Varorna syns inte på sidan | Kontrollera att posten ligger i `window.MARKNAD_DATA` i `index.html` och att `bild` stämmer |
 | Bilden syns inte | Kontrollera att filen finns i `data/bilder/` och att `bild` skriver `data/bilder/<id>-<kortnamn>.jpg` |
