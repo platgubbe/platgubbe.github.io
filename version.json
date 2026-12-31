@@ -1,12 +1,25 @@
 {
     "name": "lasses-loppis-i-by",
-    "version": "3.1.2",
+    "version": "3.1.3",
     "description": "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate": "2026-12-31",
     "artifacts": {
-        "index.html": "3.1.2"
+        "index.html": "3.1.3"
     },
     "history": [
+        {
+            "version": "3.1.3",
+            "type": "patch",
+            "date": "2026-12-31",
+            "summary": "Bara sidledspadding på korten – ingen extra vertikal luft",
+            "changes": [
+                "fix: korttexten skjuts in 8 px i sidled på bred skärm; ingen extra luft upptill eller nedtill",
+                "fix: mobilens kortpadding är tillbaka till 8 px runt om, som före 3.1.2",
+                "test: kontroll att korttexten har sidledspadding men ingen extra höjd, samt att mobilens 8 px-padding är kvar",
+                "test: kontroller för synlig korttext, alt-texter och felstatus efter laddning tillagda - statiska prov 23, webbläsarprov 41",
+                "publicering: webpage-grenen uppdaterad med 3.1.3"
+            ]
+        },
         {
             "version": "3.1.2",
             "type": "patch",
@@ -15,7 +28,7 @@
             "changes": [
                 "fix: kortens titel och antal hade ingen padding på breda skärmar - nu luft runt kanterna",
                 "chore: data-gid-attributet borttaget (användes bara av ett test)",
-                "test: sviterna gallrade - statiska prov 128 -> 22, webbläsarprov 81 -> 39",
+                "test: sviterna gallrade - statiska prov 128 -> 22, webbläsarprov 81 -> 40 (39 efter gallring + en ny paddingkontroll)",
                 "test: kvar är källsynk, version, dataintegritet, innehållsregler, rendering, fokus, Tab, svep, filter, historik och djup länk",
                 "publicering: webpage-grenen uppdaterad med 3.1.2"
             ]

@@ -106,8 +106,8 @@ try {
   await gå();
   ok("startsidan visar två kort med laddade 900×900-bilder och versionsadresser",
      (await ev("document.querySelectorAll('.card').length===2 && [...document.querySelectorAll('.card img')].every(i=>i.complete&&i.naturalWidth===900&&i.naturalHeight===900&&/\\?v=\\d+\\.\\d+\\.\\d+$/.test(i.getAttribute('src')))")) === true);
-  ok("korttexten har luft till kortets kanter",
-     (await ev("(()=>{const cs=getComputedStyle(document.querySelector('.card .b'));return parseFloat(cs.paddingLeft)>=10&&parseFloat(cs.paddingRight)>=10&&parseFloat(cs.paddingTop)>=8})()")) === true);
+  ok("korttexten har luft i sidled men ingen extra höjd",
+     (await ev("(()=>{const cs=getComputedStyle(document.querySelector('.card .b'));return parseFloat(cs.paddingLeft)>=8&&parseFloat(cs.paddingRight)>=8&&parseFloat(cs.paddingTop)===0&&parseFloat(cs.paddingBottom)===0})()")) === true);
   await ev("document.activeElement && document.activeElement.blur()");
   await tab();
   const f1 = await aktiv();
@@ -181,7 +181,8 @@ try {
   const startFokus = await aktiv();
   ok("förstoringen öppnas; fokus på Stäng, bakgrunden inert, dold och låst",
      (await overlayÖppen()) === true && startFokus.tag === "BUTTON" && startFokus.text === "✕ Stäng"
-     && (await ev("document.getElementById('sidhuvud').hasAttribute('inert') && document.getElementById('huvud').hasAttribute('inert') && document.getElementById('huvud').getAttribute('aria-hidden')==='true' && document.body.style.overflow==='hidden'")) === true);
+     && (await ev("document.getElementById('sidhuvud').hasAttribute('inert') && document.getElementById('huvud').hasAttribute('inert') && document.getElementById('huvud').getAttribute('aria-hidden')==='true' && document.body.style.overflow==='hidden'")) === true
+     && ((await ev("document.querySelector('#storbild img')?.alt||''"))?.includes("numrerade röda ringar")) === true);
   let kvarIDialog = true;
   for (let i = 0; i < 4; i++) { await tab(); if (!(await aktiv()).iDialog) kvarIDialog = false; }
   for (let i = 0; i < 3; i++) { await tangent("Tab", 9, 8); if (!(await aktiv()).iDialog) kvarIDialog = false; }
@@ -309,6 +310,8 @@ try {
   await gå();
   ok("kortbilderna är kvadratiska i mobilbredd (inte 900 px höga)",
      (await ev("[...document.querySelectorAll('.card img')].every(i=>{const r=i.getBoundingClientRect();return Math.abs(r.width-r.height)<2})")) === true);
+  ok("mobilens korttext har kvar sin ursprungliga 8 px-padding",
+     (await ev("(()=>{const cs=getComputedStyle(document.querySelector('.card .b'));return cs.paddingTop==='8px'&&cs.paddingBottom==='8px'&&cs.paddingLeft==='8px'&&cs.paddingRight==='8px'})()")) === true);
   await ev("document.querySelector('.card').click()");
   await sov(200);
   await svep(-220);

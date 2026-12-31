@@ -17,6 +17,29 @@ den här filen. `test/statisk.test.mjs` kontrollerar att alla stämmer.
 
 ---
 
+## [3.1.3] — 2026-12-31
+
+### Fixat
+- **Bara i sidled.** 3.1.2 lade till padding upptill och nedtill också, och
+  ändrade mobilens 8 px till 10/12 px. Det var inte efterfrågat. Nu skjuts
+  titel och antal in 8 px i sidled på bred skärm (`padding:0 8px`) — ingen
+  extra höjd — och mobilen har kvar sin 8 px-padding runt om som före 3.1.2.
+
+### Tester
+- Kontrollen av korttextens padding prövar nu sidledspadding och att ingen
+  extra vertikal luft finns på bred skärm. En kontroll prövar att mobilens
+  8 px-padding är kvar. Webbläsartestet har 41 kontroller.
+- Gallringen hade tagit bort några kontroller som kunde fånga verkliga fel:
+  att kortets synliga titel och antal finns kvar, att bilderna har alt-text
+  och att ingen felstatus visas efter laddning. De är tillbaka i det statiska
+  testet (23 kontroller), och alt-texten i förstoringen prövas i
+  webbläsartestet.
+- 3.1.2 angav felaktigt "81 → 39" i `version.json`; det var 40 efter den nya
+  paddingkontrollen. Siffran är rättad i historiken.
+
+### Publicering
+- `webpage`-grenen är uppdaterad med 3.1.3.
+
 ## [3.1.2] — 2026-12-31
 
 ### Fixat
@@ -51,6 +74,8 @@ sak eller kunde inte falla. Den är nu gallrad:
 
 ### Publicering
 - `webpage`-grenen är uppdaterad med 3.1.2.
+
+*Rättat i 3.1.3: den extra vertikala paddingen och mobiländringen togs tillbaka.*
 
 ## [3.1.1] — 2026-12-31
 

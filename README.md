@@ -17,7 +17,7 @@ bilden.
 | `main` | Utveckling: sida, data, bilder, tester, dokumentation, rapport | Nej |
 | `webpage` | Endast det sidan behöver: `index.html`, `data/bilder/`, `CNAME`, `robots.txt`, `sitemap.xml`, `.nojekyll` och en whitelist-`.gitignore` | **Ja** |
 
-GitHub Pages ska vara inställt på **`webpage` / `(root)`**. README, SKILL,
+GitHub Pages är inställt på **`webpage` / `(root)`**. README, SKILL,
 CHANGELOG, tester och den interna datakällan ligger då kvar på `main` men går
 inte att läsa via domänen. `webpage`-grenens `.gitignore` släpper bara igenom
 det som står i tabellen, så arbetsfiler råkar inte följa med av misstag.
@@ -77,12 +77,12 @@ ha:
   se om en ring saknas eller sitter på fel föremål.
 
 Sidans bildadresser får `?v=<version>` automatiskt (t.ex.
-`grupp-silver.jpg?v=3.1.2`). Höj versionen varje gång en bild byts ut, så att
+`grupp-silver.jpg?v=3.1.3`). Höj versionen varje gång en bild byts ut, så att
 besökarnas cache inte visar den gamla bilden.
 
 ## Publicera
 
-**Engångsinställning (kräver repo-admin):** GitHub → Settings → Pages →
+**Engångsinställning (gjord 2026-12-31, kräver repo-admin):** GitHub → Settings → Pages →
 Build and deployment → Source: **Deploy from a branch** → Branch:
 **`webpage`** / **`(root)`** → Save. Först därefter serveras bara webbfilerna.
 Innan bytet serverar GitHub Pages `main`, och då går README, SKILL, datakällan
@@ -99,7 +99,7 @@ Därefter vid varje publicering:
 git switch webpage
 git checkout main -- index.html CNAME robots.txt sitemap.xml .nojekyll data/bilder
 git add -A
-git commit -m "publicera v3.1.2"
+git commit -m "publicera v3.1.3"
 git push origin webpage
 git switch main
 ```

@@ -171,13 +171,13 @@ Fälten:
 **c) Versionen.** Höj versionen och skriv in den i `<meta name="version">` i
 `index.html`, i `version.json` (`version`, `artifacts.index.html` och
 `history[0]`) samt som ny rubrik i `CHANGELOG.md`. Ny grupp är MINOR
-(`3.1.2 → 3.2.0`), rättelse är PATCH. Se `README.md`.
+(`3.1.3 → 3.2.0`), rättelse är PATCH. Se `README.md`.
 
 **d) Kontrollera:**
 
 ```powershell
 $node = "C:\Users\Katarina\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
-& $node test/statisk.test.mjs       # data, HTML, alla grupper, fokus, filter
+& $node test/statisk.test.mjs       # data, HTML, alla grupper, filter
 & $node test/interaktion.test.mjs   # riktig webbläsare: tangentbord, svep, historik
 & $node test/granska.mjs            # skärmbilder — granska dem i flera bredder
 ```

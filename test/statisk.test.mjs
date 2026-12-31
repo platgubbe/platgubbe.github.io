@@ -170,6 +170,7 @@ const kortNu = () => reg.list.children.filter((c) => c.tagName === "DIV");
 
 console.log("=== Startsidan ===");
 ok("skriptet körs utan fel", !threw, threw && threw.message);
+ok("ingen felstatus visas efter laddning", reg.status.classList.contains("hide") === true && reg.status.textContent === "");
 
 const kort = kortNu();
 const kortFel = [];
@@ -178,6 +179,7 @@ kort.forEach((c, i) => {
   const g = DATA.grupper[i];
   if (c.tabIndex !== 0 || c.getAttribute("role") !== "button") kortFel.push(`${g.id}: inte knapp/tabbart`);
   if (c.getAttribute("aria-label") !== `${g.namn}, ${g.objekt.length} föremål`) kortFel.push(`${g.id}: aria-label`);
+  if (!c.textContent.includes(g.namn) || !c.textContent.includes(`${g.objekt.length} föremål`)) kortFel.push(`${g.id}: synlig titel/antal saknas`);
   const im = c.children[0];
   if (!im || im.tagName !== "IMG" || im.src !== bildUrl(g.bild) || im.alt !== "") kortFel.push(`${g.id}: bild/alt`);
 });
@@ -195,8 +197,9 @@ for (let gi = 0; gi < ANTAL_GRUPPER; gi++) {
   const h2 = alla(reg.detail).find((e) => e.tagName === "H2");
   const stor = en(reg.detail, "kan-klickas");
   const ol = en(reg.detail, "objekt");
-  ok(`${g.id}: visar rätt namn, ringbild och antal rader`,
-     h2?.textContent === g.namn && stor?.src === bildUrl(g.stor) && ol?.children.length === g.objekt.length,
+  ok(`${g.id}: visar rätt namn, ringbild, alt och antal rader`,
+     h2?.textContent === g.namn && stor?.src === bildUrl(g.stor) && ol?.children.length === g.objekt.length
+     && stor?.alt.includes(g.namn) && /numrerade röda ringar/.test(stor?.alt || ""),
      `${h2?.textContent} | ${stor?.src} | ${ol?.children.length} rader`);
 
   let raderRätt = !!ol && ol.children.length === g.objekt.length, radFel = "";
