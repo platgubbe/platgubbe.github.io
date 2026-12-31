@@ -17,6 +17,11 @@ den här filen. `test/statisk.test.mjs` kontrollerar att alla stämmer.
 
 ---
 
+## [3.1.4] — 2026-12-31
+
+### Ändrat
+- fix: g1 nr 11 'Tårtspade och dessertgafflar' höjt från 50 till 200 kr
+
 ## [3.1.3] — 2026-12-31
 
 ### Fixat

@@ -26,6 +26,7 @@ det som står i tabellen, så arbetsfiler råkar inte följa med av misstag.
 
 ```
 index.html                  ← sidan som publiceras (data, CSS och skript i en fil)
+synk-och-version.ps1        ← kopierar datan in i index.html och höjer versionen
 statisk-skript.js           ← skriptets källa; kopieras in i index.html
 data/marknad-items.json     ← källan: grupper, objekt, priser och bildvägar
 data/bilder/                ← bilderna sidan visar
@@ -42,8 +43,9 @@ Bilderna är vanliga filer i `data/bilder/` och länkas dit.
 1. `data/marknad-items.json` och datan i `index.html` ska vara identiska.
 2. `statisk-skript.js` och `<script>`-blocket i `index.html` ska vara identiska.
 
-`test/statisk.test.mjs` jämför båda och larmar om de driver isär. Det finns
-inget byggskript.
+`test/statisk.test.mjs` jämför båda och larmar om de driver isär.
+`synk-och-version.ps1` sköter punkt 1 åt dig (och höjer versionen på alla
+ställen); det finns inget byggskript utöver det.
 
 ## Datastrukturen
 
@@ -64,11 +66,84 @@ ha:
 
 `app` och `version` på toppnivå togs bort i 3.1.0; de användes inte.
 
+## Ändra uppgifter om ett föremål — steg för steg
+
+Sidan läser inte JSON-filen när den visas. Uppgifterna ligger **inbakade i
+`index.html`**, och `data/marknad-items.json` är källan som `test/` och
+skriptet jämför mot. Därför ska en ändring alltid göras i JSON-filen först och
+sedan kopieras in i sidan — annars säger testet ifrån.
+
+**1. Öppna källan.** `data/marknad-items.json` (t.ex. i Notepad, VS Code eller
+en JSON-redigerare). Varje föremål ser ut så här:
+
+```json
+{
+  "nr": 3,
+  "titel": "Liten dosa med blå ovansida och ljushållare",
+  "pris": 40,
+  "beskrivning": "Liten ask med blå ovansida, samt en liten ljushållare i metall."
+}
+```
+
+**2. Ändra det du vill** — bara värdet efter kolon, behåll citattecknen och
+kommatecknet:
+
+| Vill du … | Ändra |
+|---|---|
+| byta pris | `"pris": 40` → `"pris": 55` (heltal, kronor, inget `kr`) |
+| byta namn | `"titel"` |
+| byta beskrivning | `"beskrivning"` (max 120 tecken) |
+| flytta ett föremål i listan | byt plats på `nr` **och** i ringbilden |
+| lägga till ett föremål | lägg till ett objekt längst sist i `objekt`, med `nr` = antalet + 1, och rita en ny ring på `*_stor.jpg` |
+| ta bort ett föremål | ta bort objektet, numrera om de följande, rita om ringbilden |
+| byta gruppens rubrik/text/kategori | `namn`, `beskrivning`, `kategori` på gruppen |
+
+Reglerna testerna kräver: `nr` är 1, 2, 3 … utan luckor och i samma ordning
+som listan; `pris` är ett heltal över 0; `titel` max 80 tecken; `beskrivning`
+max 120 tecken; två föremål i samma grupp får inte ha samma titel. Gruppens
+`beskrivning` ska börja med antalet ("Elva föremål …") och räkna rätt om du
+lägger till eller tar bort något — t.ex. "Elva" → "Tio".
+
+**3. Spara som UTF-8** (utan BOM). Öppnar du filen i Notepad: Arkiv → Spara
+som → Kodning **UTF-8**.
+
+**4. Kopiera in uppgifterna i sidan och höj versionen** med hjälp­skriptet i
+mappen `Hemsidan` (skriptkörning är avstängd i datorn, därför
+`-ExecutionPolicy Bypass`):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\synk-och-version.ps1 `
+    -Summary "Nytt pris på g1 nr 3" -Change "fix: g1 nr 3 kostar 55 kr"
+```
+
+Det gör tre saker: skriver in datan i `index.html` exakt som den står i
+JSON-filen, höjer versionen (t.ex. 3.1.3 → 3.1.4) i `<meta name="version">`,
+`version.json` och `CHANGELOG.md`, och lägger till en rad i ändringsloggen.
+Vill du bara se att datan är synkad utan att höja versionen: lägg till
+`-BumpaInte`.
+
+**5. Kör testerna** (Node ligger inte på PATH, använd full sökväg):
+
+```powershell
+$node = "C:\Users\Katarina\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
+& $node test/statisk.test.mjs        # ska sluta med "ALLA TESTER GICK IGENOM"
+& $node test/interaktion.test.mjs
+```
+
+**6. Titta på sidan** genom att dubbelklicka på `index.html` och öppna gruppen
+— kontrollera att priset står i listan och att rätt rad har rätt ring.
+
+**7. Publicera** enligt avsnittet Publicera nedan: pusha `main`, synka
+`webpage` och pusha den. Sidan är uppdaterad inom några minuter.
+
+Två saker till som testet kontrollerar: texten i `beskrivning` får inte tala
+om bilden ("på fotot …"), och "Säljs som de är." ska bara stå en gång per
+grupp (i `forbehall`), inte i varje föremål.
+
 ## Ändra eller lägga till innehåll
 
 - **Text och pris:** ändra i `data/marknad-items.json` **och** i datablocket i
-  `index.html`. Kopiera helst den serialiserade datan från JSON-filen så att
-  tecken och ordning blir lika.
+  `index.html` — eller låt `synk-och-version.ps1` göra det (steg 4 ovan).
 - **Skriptet:** ändra i `statisk-skript.js` och kopiera in exakt samma sak i
   `<script>`-blocket i `index.html`.
 - **Nya bilder:** följ färdigheten **saljobjekt**
@@ -151,6 +226,7 @@ publicering. Läs gärna `test/granska.mjs` innan du ändrar UI.
 | Fil | Roll |
 |---|---|
 | `index.html` | Sidan: data, CSS och skript i en fil. Publiceras. |
+| `synk-och-version.ps1` | Kopierar JSON-datan in i sidan och höjer versionen. Publiceras inte. |
 | `statisk-skript.js` | Skriptets källa. Publiceras inte (ligger inbäddat i sidan). |
 | `data/marknad-items.json` | Källan till grupper, objekt och priser. Publiceras inte. |
 | `data/bilder/` | Bilderna sidan visar. Publiceras. |
