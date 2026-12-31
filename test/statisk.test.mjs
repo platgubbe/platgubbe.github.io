@@ -462,5 +462,20 @@ if (kort[0]) {
      stangKnapp && stangKnapp.textContent);
 }
 
+// --- ovalerna i data/marknad-items.json ---
+// De ligger till grund for den roda ringen i bilderna. Gar en oval utanfor
+// bilden kapas den, och da stammer inte data och bild. Den här kontrollen
+// hade fangat att en oval lag pa x=866 med radie 110 i en 900-pixelbild.
+{
+  const jon = JSON.parse(fs.readFileSync("data/marknad-items.json", "utf8"));
+  const utanfor = jon.items.filter((it) => {
+    const o = it.oval;
+    if (!o) return true;
+    return o.cx - o.rx < 0 || o.cx + o.rx > 900 || o.cy - o.ry < 0 || o.cy + o.ry > 900;
+  });
+  ok("alla ovaler ryms i bilden", utanfor.length === 0,
+     utanfor.map((it) => it.id).join(", "));
+  ok("alla varor har en oval", jon.items.every((it) => !!it.oval));
+}
 console.log(failures === 0 ? "\nALLA TESTER GICK IGENOM" : `\n${failures} TEST MISSLYCKADES`);
 process.exit(failures ? 1 : 0);

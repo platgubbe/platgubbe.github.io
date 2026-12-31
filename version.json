@@ -1,248 +1,263 @@
 {
-    "name":  "min-marknadsplats",
-    "version":  "2.12.0",
-    "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
-    "releaseDate":  "2026-12-31",
-    "artifacts":  {
-                      "index.html":  "2.12.0"
-                  },
-    "history":  [
-                    {
-                        "version":  "2.12.0",
-                        "type":  "patch",
-                        "date":  "2026-12-31",
-                        "summary":  "Laddar-texten lag inte kvar pa sidan",
-                        "changes":  [
-                                        "fix: statusraden 'Laddar...' toms och doljs nar listan ar ritad",
-                                        "fix: ett overflodigt </div> efter statusraderna - obalanserad markup",
-                                        "test: tva nya kontroller for statusraden, totalt fyrtiotre"
-                                    ]
-                    },
-                    {
-                        "version":  "2.1.1",
-                        "type":  "patch",
-                        "date":  "2026-12-31",
-                        "summary":  "Piltangenterna bläddrar mellan varorna",
-                        "changes":  [
-                                        "feat: vanster- och hogerpil byter vara i detaljvyn, samma som knapparna",
-                                        "feat: Escape stanger detaljvyn",
-                                        "fix: i andarna av listan slapps piltangenterna igenom sa sidan kan scrollas",
-                                        "fix: med Ctrl, Alt eller Cmd inblandat hander ingenting - webblasarens kortkommandon fungerar som forut",
-                                        "test: sjutton nya kontroller for tangentbordet, totalt fyrtioen"
-                                    ]
-                    },
-                    {
-                        "version":  "2.1.0",
-                        "type":  "minor",
-                        "date":  "2026-12-31",
-                        "summary":  "Bläddra mellan varor i detaljvyn; död kod borttagen",
-                        "changes":  [
-                                        "feat: knapparna Foregaende och Nasta i detaljvyn med raknare, t.ex. '3 av 11'",
-                                        "fix: knapparna gratonas i andarna av listan och foljer kategorifiltret",
-                                        "api: publish.mjs och generera.mjs borttagna - skrev base64-bilder och byggde in datan i marknad.html som inte finns",
-                                        "api: release.ps1 borttagen - laste versionen ur marknad.html",
-                                        "test: marknad.test.mjs borttagen - testade marknad.html och kraschade vid start",
-                                        "test: tretton nya kontroller for navigeringen, totalt tjugofyra",
-                                        "docs: saljobjekt-fardigheten beskriver den statiska sidan - data i index.html, bilder i bilder/",
-                                        "docs: README och CHANGELOG uppdaterade till den nya strukturen"
-                                    ]
-                    },
-                    {
-                        "version":  "2.0.0",
-                        "type":  "major",
-                        "date":  "2026-12-30",
-                        "summary":  "Ren statisk saljsida; formularet och dubblerade filer borttagna",
-                        "changes":  [
-                                        "api: formularet togs bort ur den publicerade sidan (en statisk sida kan inte ta emot data)",
-                                        "api: marknad.html togs bort - en sida, en kalla",
-                                        "api: publicera.mjs togs bort - mellanlager som bara korde git-kommandon",
-                                        "fix: marknad-items.json innehaller inte langre bilddata (1,58 MB -\u003e 7 kB)",
-                                        "fix: marknad.html lag oavsiktligt ute pa webben",
-                                        "feat: index.html byggs fran statisk-skript.js",
-                                        "test: elva kontroller for den statiska sidan"
-                                    ]
-                    },
-                    {
-                        "version":  "1.3.3",
-                        "type":  "patch",
-                        "date":  "2026-12-29",
-                        "summary":  "Beskrivningarna beskriver varan, inte fotografiet",
-                        "changes":  [
-                                        "fix: fotokommentarer som \u0027Text pa asken ar inte lasbar pa fotot\u0027 borttagna - de beskriver bilden, inte varan",
-                                        "fix: funktionsgissningar och antal lamnas osagda; \u0027Saljs som den ar\u0027 rack er som forbehall",
-                                        "docs: ny regel i fardigheten - orden foto/bild/kan inte utlasas far inte forekomma i en beskrivning"
-                                    ]
-                    },
-                    {
-                        "version":  "1.3.2",
-                        "type":  "patch",
-                        "date":  "2026-12-29",
-                        "summary":  "Texterna beskriver bara det som syns pa fotot",
-                        "changes":  [
-                                        "fix: marke, antal delar och funktion som inte gick att styrka med bilden ar borttagna",
-                                        "fix: \u0027massing\u0027 och \u0027silver\u0027 ersatt med \u0027massingsfargad metall\u0027 och \u0027silvrig metall\u0027",
-                                        "fix: \u0027Patina forekommer\u0027 ersatt med konkreta iakttagelser",
-                                        "docs: ny regel i fardigheten - gar det inte att peka pa det i bilden ska det inte sta"
-                                    ]
-                    },
-                    {
-                        "version":  "1.3.1",
-                        "type":  "patch",
-                        "date":  "2026-12-29",
-                        "summary":  "Ellipserna placerade om enligt granskning",
-                        "changes":  [
-                                        "fix: 8 av 11 ringar satt fel och ritades om med ovaler pa ratt foremal",
-                                        "fix: sockerskal bytte namn till \u0027Liten skal i massing\u0027 - funktionen var en gissning",
-                                        "docs: bilderna visar hela fotot med oval i stallet for cirkel"
-                                    ]
-                    },
-                    {
-                        "version":  "1.3.0",
-                        "type":  "minor",
-                        "date":  "2026-12-29",
-                        "summary":  "Sakliga beskrivningar och roda cirklar kring foremalet i bilden",
-                        "changes":  [
-                                        "docs(skill): beskrivningen ska vara saklig - inga anvandningsforslag eller vardeomdomen",
-                                        "feat: bilden ar hela fotot med en rod cirkel runt foremalet i stallet for utsnitt",
-                                        "fix: bilderna komprimeras till 900 px sa att sidan haller sig runt 1,5 MB"
-                                    ]
-                    },
-                    {
-                        "version":  "1.2.2",
-                        "type":  "patch",
-                        "date":  "2026-12-29",
-                        "summary":  "Bildkomprimering i saljobjekt: sidan krympte fran 43 MB till 1 MB",
-                        "changes":  [
-                                        "fix: publish.mjs krymper bilder till max 1200 px JPEG med Pillow (sidan blev 43 MB utan)",
-                                        "fix: fallback till sharp om Pillow saknas"
-                                    ]
-                    },
-                    {
-                        "version":  "1.2.1",
-                        "type":  "patch",
-                        "date":  "2026-12-29",
-                        "summary":  "Tydligare ordval: spara till sidan i stallet for publicera",
-                        "changes":  [
-                                        "docs: fardigheten sager \u0027spara till sidan\u0027 i stallet for \u0027publicera\u0027",
-                                        "docs: forklarar vad sparandet innebar (ingen server, inget skickas)"
-                                    ]
-                    },
-                    {
-                        "version":  "1.2.0",
-                        "type":  "minor",
-                        "date":  "2026-12-29",
-                        "summary":  "Fardigheten saljobjekt: bildmapp till publicerade varor",
-                        "changes":  [
-                                        "feat: DSH-fardighet .dsh/skills/saljobjekt som grupperar bilder per foremal, fyller i falt och publicerar",
-                                        "feat: publish.mjs publicerar varor till data/marknad-items.json",
-                                        "feat: generera.mjs badar in varorna i marknad.html sa att de syns fran file://",
-                                        "feat: hyllplats satts fran mappnamnet (aven i sidans locs)",
-                                        "feat: sidan laser inbadad data + datafil och mergear med localStorage",
-                                        "chore: testbilder och data/ i .gitignore"
-                                    ]
-                    },
-                    {
-                        "version":  "1.1.2",
-                        "type":  "patch",
-                        "date":  "2026-12-29",
-                        "summary":  "Formularet visas aven nar lagring ar blockerad (forhandsvisning)",
-                        "changes":  [
-                                        "fix: sidan dolde hela formularet nar localStorage var blockerat, t.ex. i en forhandsvisningspanel",
-                                        "fix: tillfalligt minneslager sa att sidan gar att prova utan lagring",
-                                        "fix: robust insertBefore",
-                                        "test: 7 nya tester (51 totalt)"
-                                    ]
-                    },
-                    {
-                        "version":  "1.1.1",
-                        "type":  "patch",
-                        "date":  "2026-12-24",
-                        "summary":  "Cache-hinder sa att webblasaren alltid visar senaste filen",
-                        "changes":  [
-                                        "fix: meta-taggar (no-store) hindrar webblasaren fran att visa en cachad aldre kopia av filen",
-                                        "docs: README forklarar hur man laddar om utan cache"
-                                    ]
-                    },
-                    {
-                        "version":  "1.1.0",
-                        "type":  "minor",
-                        "date":  "2026-12-24",
-                        "summary":  "Formular med rubriker, teckenraknare och bildforhandsvisning",
-                        "changes":  [
-                                        "feat: tydliga sektionsrubriker (Lagg upp en vara, Varor till salu)",
-                                        "feat: eget faltblock per uppgift med label-for-koppling",
-                                        "feat: teckenraknare for beskrivningen som varnar nara gransen",
-                                        "feat: forhandsvisning av vald bild innan publicering",
-                                        "feat: langre beskrivningsruta med hjalptext",
-                                        "feat: skydd mot titlar over 80 tecken",
-                                        "fix: sen bildfel kunde dolja en giltig forhandsvisning",
-                                        "chore: dubbletter och zip-filer i rot bortstadade, referensbild i docs/"
-                                    ]
-                    },
-                    {
-                        "version":  "1.0.2",
-                        "type":  "patch",
-                        "date":  "2026-12-24",
-                        "summary":  "Rattar teckenkodningen i filen och tva fel vid aterstallning av sakerhetskopia",
-                        "changes":  [
-                                        "fix: marknad.html sparades dubbelkodad sa att a, a, o och emoji visades som skrap i webblasaren",
-                                        "fix: efter aterstallning av sakerhetskopia kunde ett kvarvarande kategorifilter gora listan tom",
-                                        "fix: aterstallning lamnade kvar den oppna detaljvyn",
-                                        "fix: lagringsfel i localStorage kunde kasta undantag i stallet for att ge ett meddelande",
-                                        "feat: aterstallning atergar alltid till ett rent listlaege"
-                                    ]
-                    },
-                    {
-                        "version":  "1.0.1",
-                        "type":  "patch",
-                        "date":  "2026-12-24",
-                        "summary":  "Rättar fyra fel som hittades i granskning av 1.0.0",
-                        "changes":  [
-                                        "fix: säkerhetskopia kunde inte läsas in (pekade på ett element som inte fanns) och gav ingen felåterkoppling",
-                                        "fix: redigera kunde spara tom titel eller 0 kr om valideringen misslyckades",
-                                        "fix: knapparna Redigera/Ta bort/Såld blev helbredda och hamnade fel på mobil",
-                                        "fix: \u0027såld\u0027 visades som sparat även när det inte sparats",
-                                        "feat: validering av data vid inläsning av säkerhetskopia",
-                                        "feat: visar datum för senaste säkerhetskopia",
-                                        "feat: statusrad för återställning"
-                                    ]
-                    },
-                    {
-                        "version":  "1.0.0",
-                        "type":  "major",
-                        "date":  "2026-12-24",
-                        "summary":  "Första fristående versionen — bryter mot claude.ai-beroendet",
-                        "changes":  [
-                                        "feat!: ersätter claude.use()-API med localStorage (varor, bilder, meddelanden, hyllplatser)",
-                                        "feat!: tar bort AI-funktionen \u0027Fyll i från bild\u0027 på begäran",
-                                        "feat: säkerhetskopiering till och från JSON-fil",
-                                        "feat: bilder lagras som data-URL i stället för blob-id",
-                                        "feat: rullar tillbaka state om lagringsutrymmet tar slut",
-                                        "feat: radering städar även meddelanden och hyllplats"
-                                    ]
-                    },
-                    {
-                        "version":  "0.1.0",
-                        "type":  "minor",
-                        "date":  "2026-11-29",
-                        "note":  "Arkiverad originalexport från claude.ai — legacy/marknad-0.1.0.html",
-                        "summary":  "Kategorier, filter-chips och hyllplatser",
-                        "changes":  [
-                                        "feat: kategorier med filter-chips",
-                                        "feat: intern hyllplats per vara (endast ägaren ser den)",
-                                        "chore: chefsroll via isOwner() i stället för canEdit()"
-                                    ]
-                    },
-                    {
-                        "version":  "0.0.0",
-                        "type":  "minor",
-                        "date":  "2026-11-27",
-                        "note":  "Arkiverad originalexport från claude.ai — legacy/marknad-0.0.0.html",
-                        "summary":  "Ursprunglig version",
-                        "changes":  [
-                                        "feat: lista varor, lägg upp, redigera, markera såld, meddelanden, bilder",
-                                        "feat: AI-förslag från bild via claude.ai"
-                                    ]
-                    }
-                ]
+    "name": "min-marknadsplats",
+    "version": "2.12.1",
+    "description": "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
+    "releaseDate": "2026-12-31",
+    "artifacts": {
+        "index.html": "2.12.1"
+    },
+    "history": [
+        {
+            "version": "2.12.1",
+            "type": "patch",
+            "date": "2026-12-31",
+            "summary": "Ovalerna i datan stämde inte med bilderna",
+            "changes": [
+                "fix: bilderna ritade om utifrån datans ovalvärden - garanterat i synk",
+                "fix: en oval låg utanför bilden - cx 866 med radie 110 i en 900-pixelbild",
+                "fix: version.json för 2.12.0 hade fel typ och text från en annan ändring",
+                "test: två nya kontroller - ovaler ska rymmas i bilden och finnas för varje vara, totalt nittiofyra"
+            ]
+        },
+        {
+            "version": "2.12.0",
+            "type": "minor",
+            "date": "2026-12-31",
+            "summary": "Sex telefoner, ny basbild och dataoberoende tester",
+            "changes": [
+                "feat: sex telefoner i ny kategori Elektronik, med tillbehor 10 kr styck",
+                "feat: ny basbild for metallvarorna - foremalen ligger atskilda och syns battre",
+                "feat: alla ovaler utritade pa nytt mot den nya bilden",
+                "feat: forstoringen ar samma bild utan ringar",
+                "fix: grillbesticket beskrivs som vara i stallet for forpackning - 12 delar, trofargade skaft",
+                "test: testerna ar dataoberoende - antalet varor las ur datan, totalt nittiotva"
+            ]
+        },
+        {
+            "version": "2.1.1",
+            "type": "patch",
+            "date": "2026-12-31",
+            "summary": "Piltangenterna bläddrar mellan varorna",
+            "changes": [
+                "feat: vanster- och hogerpil byter vara i detaljvyn, samma som knapparna",
+                "feat: Escape stanger detaljvyn",
+                "fix: i andarna av listan slapps piltangenterna igenom sa sidan kan scrollas",
+                "fix: med Ctrl, Alt eller Cmd inblandat hander ingenting - webblasarens kortkommandon fungerar som forut",
+                "test: sjutton nya kontroller for tangentbordet, totalt fyrtioen"
+            ]
+        },
+        {
+            "version": "2.1.0",
+            "type": "minor",
+            "date": "2026-12-31",
+            "summary": "Bläddra mellan varor i detaljvyn; död kod borttagen",
+            "changes": [
+                "feat: knapparna Foregaende och Nasta i detaljvyn med raknare, t.ex. '3 av 11'",
+                "fix: knapparna gratonas i andarna av listan och foljer kategorifiltret",
+                "api: publish.mjs och generera.mjs borttagna - skrev base64-bilder och byggde in datan i marknad.html som inte finns",
+                "api: release.ps1 borttagen - laste versionen ur marknad.html",
+                "test: marknad.test.mjs borttagen - testade marknad.html och kraschade vid start",
+                "test: tretton nya kontroller for navigeringen, totalt tjugofyra",
+                "docs: saljobjekt-fardigheten beskriver den statiska sidan - data i index.html, bilder i bilder/",
+                "docs: README och CHANGELOG uppdaterade till den nya strukturen"
+            ]
+        },
+        {
+            "version": "2.0.0",
+            "type": "major",
+            "date": "2026-12-30",
+            "summary": "Ren statisk saljsida; formularet och dubblerade filer borttagna",
+            "changes": [
+                "api: formularet togs bort ur den publicerade sidan (en statisk sida kan inte ta emot data)",
+                "api: marknad.html togs bort - en sida, en kalla",
+                "api: publicera.mjs togs bort - mellanlager som bara korde git-kommandon",
+                "fix: marknad-items.json innehaller inte langre bilddata (1,58 MB -> 7 kB)",
+                "fix: marknad.html lag oavsiktligt ute pa webben",
+                "feat: index.html byggs fran statisk-skript.js",
+                "test: elva kontroller for den statiska sidan"
+            ]
+        },
+        {
+            "version": "1.3.3",
+            "type": "patch",
+            "date": "2026-12-29",
+            "summary": "Beskrivningarna beskriver varan, inte fotografiet",
+            "changes": [
+                "fix: fotokommentarer som 'Text pa asken ar inte lasbar pa fotot' borttagna - de beskriver bilden, inte varan",
+                "fix: funktionsgissningar och antal lamnas osagda; 'Saljs som den ar' rack er som forbehall",
+                "docs: ny regel i fardigheten - orden foto/bild/kan inte utlasas far inte forekomma i en beskrivning"
+            ]
+        },
+        {
+            "version": "1.3.2",
+            "type": "patch",
+            "date": "2026-12-29",
+            "summary": "Texterna beskriver bara det som syns pa fotot",
+            "changes": [
+                "fix: marke, antal delar och funktion som inte gick att styrka med bilden ar borttagna",
+                "fix: 'massing' och 'silver' ersatt med 'massingsfargad metall' och 'silvrig metall'",
+                "fix: 'Patina forekommer' ersatt med konkreta iakttagelser",
+                "docs: ny regel i fardigheten - gar det inte att peka pa det i bilden ska det inte sta"
+            ]
+        },
+        {
+            "version": "1.3.1",
+            "type": "patch",
+            "date": "2026-12-29",
+            "summary": "Ellipserna placerade om enligt granskning",
+            "changes": [
+                "fix: 8 av 11 ringar satt fel och ritades om med ovaler pa ratt foremal",
+                "fix: sockerskal bytte namn till 'Liten skal i massing' - funktionen var en gissning",
+                "docs: bilderna visar hela fotot med oval i stallet for cirkel"
+            ]
+        },
+        {
+            "version": "1.3.0",
+            "type": "minor",
+            "date": "2026-12-29",
+            "summary": "Sakliga beskrivningar och roda cirklar kring foremalet i bilden",
+            "changes": [
+                "docs(skill): beskrivningen ska vara saklig - inga anvandningsforslag eller vardeomdomen",
+                "feat: bilden ar hela fotot med en rod cirkel runt foremalet i stallet for utsnitt",
+                "fix: bilderna komprimeras till 900 px sa att sidan haller sig runt 1,5 MB"
+            ]
+        },
+        {
+            "version": "1.2.2",
+            "type": "patch",
+            "date": "2026-12-29",
+            "summary": "Bildkomprimering i saljobjekt: sidan krympte fran 43 MB till 1 MB",
+            "changes": [
+                "fix: publish.mjs krymper bilder till max 1200 px JPEG med Pillow (sidan blev 43 MB utan)",
+                "fix: fallback till sharp om Pillow saknas"
+            ]
+        },
+        {
+            "version": "1.2.1",
+            "type": "patch",
+            "date": "2026-12-29",
+            "summary": "Tydligare ordval: spara till sidan i stallet for publicera",
+            "changes": [
+                "docs: fardigheten sager 'spara till sidan' i stallet for 'publicera'",
+                "docs: forklarar vad sparandet innebar (ingen server, inget skickas)"
+            ]
+        },
+        {
+            "version": "1.2.0",
+            "type": "minor",
+            "date": "2026-12-29",
+            "summary": "Fardigheten saljobjekt: bildmapp till publicerade varor",
+            "changes": [
+                "feat: DSH-fardighet .dsh/skills/saljobjekt som grupperar bilder per foremal, fyller i falt och publicerar",
+                "feat: publish.mjs publicerar varor till data/marknad-items.json",
+                "feat: generera.mjs badar in varorna i marknad.html sa att de syns fran file://",
+                "feat: hyllplats satts fran mappnamnet (aven i sidans locs)",
+                "feat: sidan laser inbadad data + datafil och mergear med localStorage",
+                "chore: testbilder och data/ i .gitignore"
+            ]
+        },
+        {
+            "version": "1.1.2",
+            "type": "patch",
+            "date": "2026-12-29",
+            "summary": "Formularet visas aven nar lagring ar blockerad (forhandsvisning)",
+            "changes": [
+                "fix: sidan dolde hela formularet nar localStorage var blockerat, t.ex. i en forhandsvisningspanel",
+                "fix: tillfalligt minneslager sa att sidan gar att prova utan lagring",
+                "fix: robust insertBefore",
+                "test: 7 nya tester (51 totalt)"
+            ]
+        },
+        {
+            "version": "1.1.1",
+            "type": "patch",
+            "date": "2026-12-24",
+            "summary": "Cache-hinder sa att webblasaren alltid visar senaste filen",
+            "changes": [
+                "fix: meta-taggar (no-store) hindrar webblasaren fran att visa en cachad aldre kopia av filen",
+                "docs: README forklarar hur man laddar om utan cache"
+            ]
+        },
+        {
+            "version": "1.1.0",
+            "type": "minor",
+            "date": "2026-12-24",
+            "summary": "Formular med rubriker, teckenraknare och bildforhandsvisning",
+            "changes": [
+                "feat: tydliga sektionsrubriker (Lagg upp en vara, Varor till salu)",
+                "feat: eget faltblock per uppgift med label-for-koppling",
+                "feat: teckenraknare for beskrivningen som varnar nara gransen",
+                "feat: forhandsvisning av vald bild innan publicering",
+                "feat: langre beskrivningsruta med hjalptext",
+                "feat: skydd mot titlar over 80 tecken",
+                "fix: sen bildfel kunde dolja en giltig forhandsvisning",
+                "chore: dubbletter och zip-filer i rot bortstadade, referensbild i docs/"
+            ]
+        },
+        {
+            "version": "1.0.2",
+            "type": "patch",
+            "date": "2026-12-24",
+            "summary": "Rattar teckenkodningen i filen och tva fel vid aterstallning av sakerhetskopia",
+            "changes": [
+                "fix: marknad.html sparades dubbelkodad sa att a, a, o och emoji visades som skrap i webblasaren",
+                "fix: efter aterstallning av sakerhetskopia kunde ett kvarvarande kategorifilter gora listan tom",
+                "fix: aterstallning lamnade kvar den oppna detaljvyn",
+                "fix: lagringsfel i localStorage kunde kasta undantag i stallet for att ge ett meddelande",
+                "feat: aterstallning atergar alltid till ett rent listlaege"
+            ]
+        },
+        {
+            "version": "1.0.1",
+            "type": "patch",
+            "date": "2026-12-24",
+            "summary": "Rättar fyra fel som hittades i granskning av 1.0.0",
+            "changes": [
+                "fix: säkerhetskopia kunde inte läsas in (pekade på ett element som inte fanns) och gav ingen felåterkoppling",
+                "fix: redigera kunde spara tom titel eller 0 kr om valideringen misslyckades",
+                "fix: knapparna Redigera/Ta bort/Såld blev helbredda och hamnade fel på mobil",
+                "fix: 'såld' visades som sparat även när det inte sparats",
+                "feat: validering av data vid inläsning av säkerhetskopia",
+                "feat: visar datum för senaste säkerhetskopia",
+                "feat: statusrad för återställning"
+            ]
+        },
+        {
+            "version": "1.0.0",
+            "type": "major",
+            "date": "2026-12-24",
+            "summary": "Första fristående versionen — bryter mot claude.ai-beroendet",
+            "changes": [
+                "feat!: ersätter claude.use()-API med localStorage (varor, bilder, meddelanden, hyllplatser)",
+                "feat!: tar bort AI-funktionen 'Fyll i från bild' på begäran",
+                "feat: säkerhetskopiering till och från JSON-fil",
+                "feat: bilder lagras som data-URL i stället för blob-id",
+                "feat: rullar tillbaka state om lagringsutrymmet tar slut",
+                "feat: radering städar även meddelanden och hyllplats"
+            ]
+        },
+        {
+            "version": "0.1.0",
+            "type": "minor",
+            "date": "2026-11-29",
+            "note": "Arkiverad originalexport från claude.ai — legacy/marknad-0.1.0.html",
+            "summary": "Kategorier, filter-chips och hyllplatser",
+            "changes": [
+                "feat: kategorier med filter-chips",
+                "feat: intern hyllplats per vara (endast ägaren ser den)",
+                "chore: chefsroll via isOwner() i stället för canEdit()"
+            ]
+        },
+        {
+            "version": "0.0.0",
+            "type": "minor",
+            "date": "2026-11-27",
+            "note": "Arkiverad originalexport från claude.ai — legacy/marknad-0.0.0.html",
+            "summary": "Ursprunglig version",
+            "changes": [
+                "feat: lista varor, lägg upp, redigera, markera såld, meddelanden, bilder",
+                "feat: AI-förslag från bild via claude.ai"
+            ]
+        }
+    ]
 }

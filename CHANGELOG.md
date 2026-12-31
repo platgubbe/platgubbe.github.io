@@ -16,6 +16,25 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.12.1] — 2026-12-31
+
+### Fixat
+- **Ovalerna i datan stämde inte med bilderna.** `oval` sparades i en skala som
+  inte motsvarade bildrutorna, så den som ritade om en bild från datan hade fått
+  ringen på fel ställe. Bilderna är nu ritade om **utifrån datans värden**, så
+  att de garanterat beskriver samma sak. Kontrollerat genom att lägga datans ring
+  ovanpå den inbrända — de täcker varandra exakt.
+- **En oval gick utanför bilden.** Den mörka telefonen hade `cx 866` med radie
+  110 i en 900-pixelbild, så ringen kapades. Nu `cx 795`.
+- **`version.json` beskrev fel ändring.** Posten för 2.12.0 hade `type: patch` och
+  texten från en helt annan ändring. Nu `minor` och rätt sammanfattning.
+
+### Ändrat i testet
+- **2 nya kontroller:** att alla ovaler ryms i bilden, och att alla varor har en
+  oval. Den första hade fångat att ringen kapades. Totalt **94**.
+
+---
+
 ## [2.12.0] — 2026-12-31
 
 ### Nytt
