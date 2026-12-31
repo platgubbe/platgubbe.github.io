@@ -16,6 +16,16 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [3.0.2] — 2026-12-31
+
+### Fixat
+- **Gruppbilden för silver saknade en ring.** Tårtspaden och dessertgafflarna
+  (objekt 11 i listan) hade ingen ring i bilden, så man kunde inte se vilket
+  föremål raden gällde. Bilden är utbytt mot en där alla elva är inringade.
+
+Kortbilden på startsidan är oförändrad — fotot är detsamma, det var bara
+ringarna som fattades.
+
 ## [3.0.1] — 2026-12-31
 
 Rättelser efter en riktad granskning av 3.0.0.

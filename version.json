@@ -1,12 +1,22 @@
 {
     "name": "min-marknadsplats",
-    "version": "3.0.1",
+    "version": "3.0.2",
     "description": "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate": "2026-12-31",
     "artifacts": {
-        "index.html": "3.0.1"
+        "index.html": "3.0.2"
     },
     "history": [
+        {
+            "version": "3.0.2",
+            "type": "patch",
+            "date": "2026-12-31",
+            "summary": "Gruppbilden for silver saknade en ring",
+            "changes": [
+                "fix: tartspaden och dessertgafflarna (objekt 11) hade ingen ring i bilden",
+                "fix: gruppbilden utbytt mot en dar alla elva ar inringade"
+            ]
+        },
         {
             "version": "3.0.1",
             "type": "patch",
