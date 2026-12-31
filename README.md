@@ -77,7 +77,7 @@ ha:
   se om en ring saknas eller sitter på fel föremål.
 
 Sidans bildadresser får `?v=<version>` automatiskt (t.ex.
-`grupp-silver.jpg?v=3.1.1`). Höj versionen varje gång en bild byts ut, så att
+`grupp-silver.jpg?v=3.1.2`). Höj versionen varje gång en bild byts ut, så att
 besökarnas cache inte visar den gamla bilden.
 
 ## Publicera
@@ -99,7 +99,7 @@ Därefter vid varje publicering:
 git switch webpage
 git checkout main -- index.html CNAME robots.txt sitemap.xml .nojekyll data/bilder
 git add -A
-git commit -m "publicera v3.1.1"
+git commit -m "publicera v3.1.2"
 git push origin webpage
 git switch main
 ```

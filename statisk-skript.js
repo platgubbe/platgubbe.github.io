@@ -64,7 +64,6 @@ function renderList(){
     var c=el("div","card");
     c.tabIndex=0;c.setAttribute("role","button");
     c.setAttribute("aria-label",g.namn+", "+antal(g)+" föremål");
-    if(g.id)c.setAttribute("data-gid",g.id);
     var im=el("img");im.loading="lazy";im.src=bildUrl(g.bild);im.alt="";
     im.setAttribute("width",String(KORT_BILD));im.setAttribute("height",String(KORT_BILD));
     im.onerror=function(){var d=document.createElement("div");d.className="ph";

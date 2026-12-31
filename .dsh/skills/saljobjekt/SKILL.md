@@ -171,7 +171,7 @@ Fälten:
 **c) Versionen.** Höj versionen och skriv in den i `<meta name="version">` i
 `index.html`, i `version.json` (`version`, `artifacts.index.html` och
 `history[0]`) samt som ny rubrik i `CHANGELOG.md`. Ny grupp är MINOR
-(`3.1.1 → 3.2.0`), rättelse är PATCH. Se `README.md`.
+(`3.1.2 → 3.2.0`), rättelse är PATCH. Se `README.md`.
 
 **d) Kontrollera:**
 

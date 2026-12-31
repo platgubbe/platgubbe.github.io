@@ -17,6 +17,41 @@ den här filen. `test/statisk.test.mjs` kontrollerar att alla stämmer.
 
 ---
 
+## [3.1.2] — 2026-12-31
+
+### Fixat
+- **Texten låg intill kortets kant på breda skärmar.** `.card .b` hade padding
+  bara under 600 px; på större skärmar startade titel och antal vid korten.
+  Nu har korttexten luft runt om: 12/14 px på bred skärm och 10/12 px i
+  mobilen.
+
+### Städat
+- **`data-gid`-attributet** på korten var bara till för ett test och användes
+  inte av sidan. Borttaget tillsammans med testet.
+
+### Tester — gallring
+Testsviten var för stor för den här sidan: många kontroller upprepade samma
+sak eller kunde inte falla. Den är nu gallrad:
+
+- **Statiska testet: 128 → 22 kontroller.** Kvar: skript- och datasynk,
+  version på alla ställen, bildfiler, dataintegritet och innehållsregler,
+  beskrivningarnas räkning, att alla grupper ritas med rätt innehåll,
+  förbehållet och kategorifiltret. Borttaget: per-attribut- och
+  per-grupp-upprepningar, kontroller av hårdkodade bildattribut (verkliga mått
+  prövas i webbläsaren), gammal statusrad, live-region, intern data-gid och
+  test av samma sak som webbläsartestet redan gör (fokus, inert, dialog).
+- **Webbläsartestet: 81 → 40 kontroller.** Kvar: tabbordning, filter, pilar,
+  svep, fokus, Tab-fälla, inert, historik, djupa länkar, omladdning,
+  filter + Framåt och mobilbredd. Borttaget: dubbletter av samma fokus- och
+  inertkontroll, separata kontroller av saker som redan ingår i en större
+  kontroll, och rena förberedelsekontroller som inte kan falla utan att nästa
+  kontroll också faller. En ny kontroll prövar att korttexten har padding.
+
+`test/granska.mjs` är inget test utan ett skärmbildsverktyg och står kvar.
+
+### Publicering
+- `webpage`-grenen är uppdaterad med 3.1.2.
+
 ## [3.1.1] — 2026-12-31
 
 Rättelser efter en riktad granskning av 3.1.0, plus en innehållsrättelse från

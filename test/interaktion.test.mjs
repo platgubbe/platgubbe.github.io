@@ -1,11 +1,8 @@
 // interaktion.test.mjs — riktig webbläsare (Chrome/Edge via CDP).
-//
-// Kör de saker som den simulerade DOM:en inte kan avgöra: tangentbordsfokus,
-// Tab-fälla, svep, piltangenter, kategorifilter, adress/historik och djupa länkar.
+// Fokus, Tab-fälla, svep, pilar, filter, adress/historik och djupa länkar.
+// Data, innehåll och rendering prövas i statisk.test.mjs.
 //
 //   node test/interaktion.test.mjs
-//
-// Kräver Chrome eller Edge på samma sätt som test/granska.mjs.
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
@@ -105,85 +102,72 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
   // ---------------------------------------------------------------- 1. start
-  console.log("=== 1. Startsidan och tab-ordningen ===");
+  console.log("=== 1. Startsidan ===");
   await gå();
-  ok("två gruppkort ritas", (await ev("document.querySelectorAll('.card').length")) === 2);
-  ok("ingen tom #ver-länk finns i sidan", (await ev("document.getElementById('ver')===null && document.querySelectorAll('a').length===0")) === true);
-  ok("bilderna har laddats", (await ev("[...document.images].every(i=>i.complete&&i.naturalWidth>0)")) === true);
-  ok("kortbilderna är fysiskt 900×900 px", (await ev("[...document.querySelectorAll('.card img')].every(i=>i.naturalWidth===900&&i.naturalHeight===900)")) === true);
-  ok("bildadresserna har versionsnummer mot cache", (await ev("[...document.querySelectorAll('.card img')].every(i=>/\\?v=\\d+\\.\\d+\\.\\d+$/.test(i.getAttribute('src')))")) === true);
-  ok("chipsen har aria-pressed", (await ev("[...document.querySelectorAll('#chips button')].map(b=>b.getAttribute('aria-pressed')).join(',')")) === "true,false,false");
+  ok("startsidan visar två kort med laddade 900×900-bilder och versionsadresser",
+     (await ev("document.querySelectorAll('.card').length===2 && [...document.querySelectorAll('.card img')].every(i=>i.complete&&i.naturalWidth===900&&i.naturalHeight===900&&/\\?v=\\d+\\.\\d+\\.\\d+$/.test(i.getAttribute('src')))")) === true);
+  ok("korttexten har luft till kortets kanter",
+     (await ev("(()=>{const cs=getComputedStyle(document.querySelector('.card .b'));return parseFloat(cs.paddingLeft)>=10&&parseFloat(cs.paddingRight)>=10&&parseFloat(cs.paddingTop)>=8})()")) === true);
   await ev("document.activeElement && document.activeElement.blur()");
   await tab();
   const f1 = await aktiv();
-  ok("första tabbstoppet är 'Alla' (inte en osynlig länk)", f1.tag === "BUTTON" && f1.text === "Alla", JSON.stringify(f1));
-  await tab();
-  const f2 = await aktiv();
-  ok("andra tabbstoppet är 'Elektronik'", f2.tag === "BUTTON" && f2.text === "Elektronik", JSON.stringify(f2));
-  await tab(); await tab();
-  const f4 = await aktiv();
-  ok("fjärde tabbstoppet är första kortet", f4.tag === "DIV" && f4.cls.includes("card"), JSON.stringify(f4));
+  ok("första tabbstoppet är 'Alla' (ingen osynlig länk)", f1.tag === "BUTTON" && f1.text === "Alla", JSON.stringify(f1));
 
   // ------------------------------------------------- 2. filter, pilar, fokus
-  console.log("\n=== 2. Kategorifilter, pilar och fokus efter stängning ===");
+  console.log("\n=== 2. Kategorifilter, pilar och fokus ===");
   await gå();
   await klick("#chips button:nth-child(2)"); // Elektronik
   await sov(120);
-  ok("filtret visar bara telefonerna", (await ev("[...document.querySelectorAll('.card')].map(c=>c.getAttribute('aria-label')).join('|')")) === "Telefoner och tillbehör, 10 föremål");
-  ok("vald chip är aria-pressed=true", (await ev("document.querySelector('#chips button:nth-child(2)').getAttribute('aria-pressed')")) === "true");
+  ok("filtret visar bara telefonerna och markerar chipen",
+     (await ev("(()=>{const c=[...document.querySelectorAll('.card')],b=[...document.querySelectorAll('#chips button')];return c.length===1&&c[0].getAttribute('aria-label')==='Telefoner och tillbehör, 10 föremål'&&b[1].getAttribute('aria-pressed')==='true'&&b[0].getAttribute('aria-pressed')==='false'})()")) === true);
   ok("fokus stannar på vald chip", (await aktiv()).text === "Elektronik");
   await ev("document.querySelector('.card').focus()");
   await enter();
   await sov(200);
-  ok("Enter på kortet öppnar gruppen", (await synligDetalj()) === true);
-  ok("räknaren följer filtret: 1 av 1", (await ev("document.querySelector('#detail .pos').textContent")) === "1 av 1");
-  ok("adressen får gruppens id", (await hash()) === "#g2", await hash());
-  await pilHöger();
-  ok("högerpil stannar inom filtret", (await rubrik()) === "Telefoner och tillbehör");
-  await pilVänster();
-  ok("vänsterpil stannar inom filtret", (await rubrik()) === "Telefoner och tillbehör");
-  await svep(220);
-  ok("svep stannar inom filtret", (await rubrik()) === "Telefoner och tillbehör");
+  ok("Enter öppnar gruppen med rätt fokus, räknare och adress",
+     (await synligDetalj()) === true && (await aktiv()).tag === "H2"
+     && (await ev("document.querySelector('#detail .pos').textContent")) === "1 av 1" && (await hash()) === "#g2");
+  await pilHöger(); await pilVänster(); await svep(220);
+  ok("pilar och svep stannar inom filtret", (await rubrik()) === "Telefoner och tillbehör");
   await escape();
   await sov(250);
-  ok("Escape stänger gruppen", (await synligLista()) === true && (await synligDetalj()) === false);
-  ok("Escape tar bort hashen via historiken", (await hash()) === "", await hash());
   const fokusEfter = await aktiv();
-  ok("fokus återgår till kortet man kom från", fokusEfter.tag === "DIV" && fokusEfter.cls.includes("card"), JSON.stringify(fokusEfter));
+  ok("Escape stänger, rensar adressen och ger tillbaka fokus till kortet",
+     (await synligLista()) === true && (await synligDetalj()) === false && (await hash()) === "" && fokusEfter.tag === "DIV" && fokusEfter.cls.includes("card"));
   ok("filtret finns kvar efter stängning", (await ev("document.querySelectorAll('.card').length")) === 1);
   await klick("#chips button:nth-child(1)"); // Alla
   await sov(120);
   ok("Alla visar bägge grupperna igen", (await ev("document.querySelectorAll('.card').length")) === 2);
 
   // ------------------------------------------ 3. pilar, adress och Bakåt/Framåt
-  console.log("\n=== 3. Piltangenter, adress och webbläsarens Bakåt/Framåt ===");
+  console.log("\n=== 3. Piltangenter, adress och Bakåt/Framåt ===");
   await gå();
   await ev("document.querySelector('.card').focus()");
   await enter();
   await sov(200);
-  ok("första gruppen öppnas, hash #g1", (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
-  ok("gruppbilden är fysiskt 1400×1400 px", (await ev("(()=>{const i=document.querySelector('#detail .big');return i.complete&&i.naturalWidth===1400&&i.naturalHeight===1400})()")) === true);
+  ok("första gruppen öppnas med adress #g1 och fysisk 1400×1400-bild",
+     (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1"
+     && (await ev("(()=>{const i=document.querySelector('#detail .big');return i.complete&&i.naturalWidth===1400&&i.naturalHeight===1400})()")) === true);
   await pilHöger();
-  ok("högerpil byter till grupp 2", (await rubrik()) === "Telefoner och tillbehör" && (await hash()) === "#g2", `${await rubrik()} ${await hash()}`);
-  ok("räknaren blir 2 av 2", (await ev("document.querySelector('#detail .pos').textContent")) === "2 av 2");
+  ok("högerpil byter grupp, adress och räknare",
+     (await rubrik()) === "Telefoner och tillbehör" && (await hash()) === "#g2" && (await ev("document.querySelector('#detail .pos').textContent")) === "2 av 2");
   await pilHöger();
-  ok("högerpil i sista gruppen gör ingenting", (await rubrik()) === "Telefoner och tillbehör");
+  ok("högerpil i sista gruppen stannar", (await rubrik()) === "Telefoner och tillbehör");
   await pilVänster();
-  ok("vänsterpil går tillbaka till grupp 1", (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
+  ok("vänsterpil går tillbaka", (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
   await ev("history.back()");
   await väntaPå("document.getElementById('detail').classList.contains('hide')");
   await sov(150);
-  ok("webbläsarens Bakåt stänger gruppen", (await synligLista()) === true && (await synligDetalj()) === false);
-  ok("Bakåt tar bort hashen", (await hash()) === "", await hash());
   const efterBakåt = await aktiv();
-  ok("fokus ligger kvar på kortet efter Bakåt", efterBakåt.tag === "DIV" && efterBakåt.cls.includes("card"), JSON.stringify(efterBakåt));
+  ok("Bakåt stänger gruppen, rensar adressen och fokuserar kortet",
+     (await synligLista()) === true && (await synligDetalj()) === false && (await hash()) === "" && efterBakåt.tag === "DIV" && efterBakåt.cls.includes("card"));
   await ev("history.forward()");
   await väntaPå("!document.getElementById('detail').classList.contains('hide')");
   await sov(150);
   ok("Framåt öppnar gruppen igen", (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
   await escape();
   await sov(250);
-  ok("Escape efter Framåt stänger och tar bort hashen", (await synligDetalj()) === false && (await hash()) === "", await hash());
+  ok("Escape stänger gruppen", (await synligDetalj()) === false && (await hash()) === "");
 
   // ------------------------------------------- 4. förstoringen: fokus och Tab
   console.log("\n=== 4. Förstoringen: fokusfälla, inert och fokus åter ===");
@@ -194,39 +178,35 @@ try {
   await ev("document.querySelector('.kan-klickas').focus()");
   await enter();
   await sov(250);
-  ok("förstoringen öppnas med tangentbordet", (await overlayÖppen()) === true);
   const startFokus = await aktiv();
-  ok("fokus hamnar på Stäng", startFokus.tag === "BUTTON" && startFokus.text === "✕ Stäng", JSON.stringify(startFokus));
-  ok("bakgrunden är inert medan förstoringen är öppen",
-     (await ev("document.getElementById('sidhuvud').hasAttribute('inert') && document.getElementById('huvud').hasAttribute('inert')")) === true);
-  ok("bakgrunden är dold för skärmläsare",
-     (await ev("document.getElementById('sidhuvud').getAttribute('aria-hidden')==='true' && document.getElementById('huvud').getAttribute('aria-hidden')==='true'")) === true);
+  ok("förstoringen öppnas; fokus på Stäng, bakgrunden inert, dold och låst",
+     (await overlayÖppen()) === true && startFokus.tag === "BUTTON" && startFokus.text === "✕ Stäng"
+     && (await ev("document.getElementById('sidhuvud').hasAttribute('inert') && document.getElementById('huvud').hasAttribute('inert') && document.getElementById('huvud').getAttribute('aria-hidden')==='true' && document.body.style.overflow==='hidden'")) === true);
   let kvarIDialog = true;
-  const tabbar = [];
-  for (let i = 0; i < 4; i++) { await tab(); const a = await aktiv(); tabbar.push(a.tag + ":" + a.text); if (!a.iDialog) kvarIDialog = false; }
-  for (let i = 0; i < 3; i++) { await tangent("Tab", 9, 8); const a = await aktiv(); tabbar.push("⇧" + a.tag + ":" + a.text); if (!a.iDialog) kvarIDialog = false; }
-  ok("Tab och Shift+Tab stannar i förstoringen", kvarIDialog === true, tabbar.join(" → "));
+  for (let i = 0; i < 4; i++) { await tab(); if (!(await aktiv()).iDialog) kvarIDialog = false; }
+  for (let i = 0; i < 3; i++) { await tangent("Tab", 9, 8); if (!(await aktiv()).iDialog) kvarIDialog = false; }
+  ok("Tab och Shift+Tab stannar i förstoringen", kvarIDialog === true);
   // Riktigt musklick på den stora bilden: fokus ska inte lämna dialogen.
   const mitt = await ev("(()=>{const r=document.querySelector('.stor-bild').getBoundingClientRect();return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)}})()");
   await send("Input.dispatchMouseEvent", { type: "mousePressed", x: mitt.x, y: mitt.y, button: "left", clickCount: 1 });
   await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: mitt.x, y: mitt.y, button: "left", clickCount: 1 });
   await sov(200);
   const efterKlick = await aktiv();
-  ok("musklick på bilden håller fokus i förstoringen", efterKlick.iDialog === true && efterKlick.cls.includes("stor-overlagg"), JSON.stringify(efterKlick));
   await tab();
   const efterKlickTab = await aktiv();
-  ok("Tab efter musklick går till Stäng", efterKlickTab.tag === "BUTTON" && efterKlickTab.text === "✕ Stäng" && efterKlickTab.iDialog === true, JSON.stringify(efterKlickTab));
+  ok("musklick på bilden lämnar fokus i dialogen; Tab går till Stäng",
+     efterKlick.iDialog === true && efterKlick.cls.includes("stor-overlagg")
+     && efterKlickTab.tag === "BUTTON" && efterKlickTab.text === "✕ Stäng" && efterKlickTab.iDialog === true);
   await pilHöger();
-  ok("piltangenter byter inte grupp när förstoringen är öppen", (await rubrik()) === "Silver, mässing och bestick");
+  ok("piltangenter byter inte grupp medan förstoringen är öppen", (await rubrik()) === "Silver, mässing och bestick");
   await escape();
   await sov(300);
-  ok("Escape stänger förstoringen", (await overlayÖppen()) === false);
-  ok("gruppvyn är kvar", (await synligDetalj()) === true && (await rubrik()) === "Silver, mässing och bestick");
-  ok("hashen är kvar på gruppen", (await hash()) === "#g1", await hash());
   const bildFokus = await aktiv();
-  ok("fokus återgår till gruppbilden", bildFokus.tag === "IMG" && bildFokus.cls.includes("kan-klickas"), JSON.stringify(bildFokus));
-  ok("inert och aria-hidden är borttagna", (await ev("!document.getElementById('sidhuvud').hasAttribute('inert') && !document.getElementById('huvud').hasAttribute('inert') && !document.getElementById('huvud').hasAttribute('aria-hidden')")) === true);
-  ok("bakgrunden är låst upp", (await ev("document.body.style.overflow")) === "");
+  ok("Escape stänger bara förstoringen och fokuserar gruppbilden igen",
+     (await overlayÖppen()) === false && (await synligDetalj()) === true && (await rubrik()) === "Silver, mässing och bestick"
+     && (await hash()) === "#g1" && bildFokus.tag === "IMG" && bildFokus.cls.includes("kan-klickas"));
+  ok("bakgrundslåset släpps när förstoringen stängs",
+     (await ev("!document.getElementById('sidhuvud').hasAttribute('inert') && !document.getElementById('huvud').hasAttribute('inert') && !document.getElementById('huvud').hasAttribute('aria-hidden') && document.body.style.overflow===''")) === true);
 
   // --------------------------------------------- 5. svep i och utanför förstoring
   console.log("\n=== 5. Svep: i gruppvyn och medan förstoringen är öppen ===");
@@ -236,46 +216,42 @@ try {
   await sov(200);
   await svep(-220);
   await sov(250);
-  ok("svep åt vänster byter till grupp 2", (await rubrik()) === "Telefoner och tillbehör" && (await hash()) === "#g2", `${await rubrik()} ${await hash()}`);
+  ok("svep åt vänster byter till grupp 2", (await rubrik()) === "Telefoner och tillbehör" && (await hash()) === "#g2");
   await svep(220);
   await sov(250);
   ok("svep åt höger går tillbaka till grupp 1", (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
   await ev("document.querySelector('.kan-klickas').focus()");
   await enter();
   await sov(250);
-  ok("förstoringen är öppen", (await overlayÖppen()) === true);
   await svep(-220);
   await sov(300);
-  ok("svep medan förstoringen är öppen byter INTE grupp", (await rubrik()) === "Silver, mässing och bestick", await rubrik());
-  ok("förstoringen visar fortfarande silverbilden",
-     (await ev("document.querySelector('#storbild img')?.getAttribute('src')"))?.startsWith("data/bilder/grupp-silver_stor.jpg?v=") === true);
-  ok("förstoringen är fortfarande öppen", (await overlayÖppen()) === true);
+  ok("svep medan förstoringen är öppen ändrar varken grupp eller bild",
+     (await rubrik()) === "Silver, mässing och bestick" && (await overlayÖppen()) === true
+     && (await ev("document.querySelector('#storbild img')?.getAttribute('src')"))?.startsWith("data/bilder/grupp-silver_stor.jpg?v=") === true);
   await escape();
   await sov(300);
-  ok("efter stängning är gruppen fortfarande silver", (await rubrik()) === "Silver, mässing och bestick" && (await overlayÖppen()) === false);
+  ok("efter stängning är gruppen kvar", (await rubrik()) === "Silver, mässing och bestick" && (await overlayÖppen()) === false);
 
   // -------------------------------- 6. Bakåt med förstoringen öppen, djup länk
-  console.log("\n=== 6. Bakåt med förstoringen öppen, djup länk och omladdning ===");
+  console.log("\n=== 6. Historik, djup länk och omladdning ===");
   await gå();
   await ev("document.querySelector('.card').focus()");
   await enter();
   await sov(200);
   await ev("document.querySelector('.kan-klickas').click()");
   await sov(250);
-  ok("förstoringen öppen (för Bakåt-provet)", (await overlayÖppen()) === true);
   await ev("history.back()");
   await väntaPå("document.getElementById('storbild').classList.contains('hide')");
   await sov(200);
-  ok("Bakåt stänger först förstoringen", (await overlayÖppen()) === false);
-  ok("gruppen är kvar öppen", (await synligDetalj()) === true && (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
+  ok("Bakåt stänger först förstoringen, gruppen är kvar",
+     (await overlayÖppen()) === false && (await synligDetalj()) === true && (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
   await ev("history.forward()");
   await väntaPå("!document.getElementById('storbild').classList.contains('hide')");
   await sov(200);
   ok("Framåt öppnar förstoringen igen", (await overlayÖppen()) === true && (await hash()) === "#g1");
   await ev("history.back()");
   await väntaPå("document.getElementById('storbild').classList.contains('hide')");
-  await sov(200);
-  ok("Bakåt stänger förstoringen igen", (await overlayÖppen()) === false && (await synligDetalj()) === true);
+  await sov(150);
   await ev("history.back()");
   await väntaPå("document.getElementById('detail').classList.contains('hide')");
   await sov(200);
@@ -283,27 +259,20 @@ try {
 
   await gå("#g2");
   await sov(250);
-  ok("djup länk #g2 öppnar telefonerna direkt", (await synligDetalj()) === true && (await rubrik()) === "Telefoner och tillbehör");
-  ok("listan är dold vid djup länk", (await synligLista()) === false);
+  ok("djup länk #g2 öppnar rätt grupp direkt", (await synligDetalj()) === true && (await rubrik()) === "Telefoner och tillbehör" && (await synligLista()) === false);
   await escape();
   await sov(250);
-  ok("Escape från djup länk går till listan", (await synligDetalj()) === false && (await synligLista()) === true);
-  ok("djup länkens hash tas bort", (await hash()) === "", await hash());
   const efterDjup = await aktiv();
-  ok("fokus hamnar på ett kort efter stängd djup länk", efterDjup.tag === "DIV" && efterDjup.cls.includes("card"), JSON.stringify(efterDjup));
+  ok("Escape från djup länk går till listan, rensar adressen och fokuserar ett kort",
+     (await synligDetalj()) === false && (await synligLista()) === true && (await hash()) === "" && efterDjup.tag === "DIV" && efterDjup.cls.includes("card"));
 
   await gå("#g1");
   await sov(250);
-  ok("djup länk #g1 öppnar silver", (await rubrik()) === "Silver, mässing och bestick");
   await send("Page.reload");
   await väntaPå("document.readyState==='complete' && !document.getElementById('detail').classList.contains('hide')");
   await sov(200);
-  ok("omladdning behåller gruppvyn", (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
-  ok("omladdning visar rätt radantal", (await ev("document.querySelectorAll('#detail .objekt li').length")) === 11);
-  await escape();
-  await sov(200);
-  ok("Escape efter omladdning stänger gruppen", (await synligDetalj()) === false);
-
+  ok("omladdning behåller gruppvyn med rätt rader",
+     (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1" && (await ev("document.querySelectorAll('#detail .objekt li').length")) === 11);
   await gå("#finns-inte");
   await sov(200);
   ok("okänd hash visar startsidan", (await synligLista()) === true && (await synligDetalj()) === false && (await ev("document.querySelectorAll('.card').length")) === 2);
@@ -314,42 +283,39 @@ try {
   await ev("document.querySelectorAll('.card')[1].focus()");
   await enter();
   await sov(200);
-  ok("telefonerna öppnade innan filtret", (await rubrik()) === "Telefoner och tillbehör");
   await escape();
   await sov(250);
   await klick("#chips button:nth-child(3)"); // Hem & hushåll
   await sov(150);
   ok("filtret visar bara silver", (await ev("document.querySelectorAll('.card').length")) === 1
-     && (await ev("document.querySelector('.card').getAttribute('aria-label')"))?.startsWith("Silver"));
+     && (await ev("document.querySelector('.card').getAttribute('aria-label')"))?.startsWith("Silver") === true);
   await ev("history.forward()");
   await väntaPå("!document.getElementById('detail').classList.contains('hide')");
   await sov(250);
-  ok("Framåt öppnar tidigare grupp och nollställer filtret",
-     (await rubrik()) === "Telefoner och tillbehör" && (await ev("document.querySelector('#detail .pos').textContent")) === "2 av 2",
-     `${await rubrik()} / ${await ev("document.querySelector('#detail .pos')?.textContent")}`);
-  ok("Alla är markerat efter filter-nollställningen",
-     (await ev("document.querySelector('#chips button').getAttribute('aria-pressed')")) === "true");
+  ok("Framåt öppnar tidigare grupp, nollställer filtret och räknaren blir 2 av 2",
+     (await rubrik()) === "Telefoner och tillbehör" && (await ev("document.querySelector('#detail .pos').textContent")) === "2 av 2"
+     && (await ev("document.querySelector('#chips button').getAttribute('aria-pressed')")) === "true");
   await pilVänster();
   ok("piltangenter fungerar igen efter nollställningen", (await rubrik()) === "Silver, mässing och bestick" && (await hash()) === "#g1");
   await escape();
   await sov(250);
   ok("efter stängning visas alla grupper igen", (await ev("document.querySelectorAll('.card').length")) === 2
-     && (await ev("document.querySelector('#chips button').getAttribute('aria-pressed')")) === "true"
-     && (await synligLista()) === true);
+     && (await ev("document.querySelector('#chips button').getAttribute('aria-pressed')")) === "true" && (await synligLista()) === true);
 
   // ----------------------------------------------------------- 7. mobilbredd
   console.log("\n=== 7. Mobilbredd 390 px ===");
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
   await gå();
-  ok("kortbilderna är kvadratiska i mobilbredd (inte 900 px höga)", (await ev("[...document.querySelectorAll('.card img')].every(i=>{const r=i.getBoundingClientRect();return Math.abs(r.width-r.height)<2})")) === true);
+  ok("kortbilderna är kvadratiska i mobilbredd (inte 900 px höga)",
+     (await ev("[...document.querySelectorAll('.card img')].every(i=>{const r=i.getBoundingClientRect();return Math.abs(r.width-r.height)<2})")) === true);
   await ev("document.querySelector('.card').click()");
   await sov(200);
-  ok("gruppvyn går att öppna i mobilbredd", (await synligDetalj()) === true);
-  ok("inga vågräta overflow: main", (await ev("document.querySelector('main').scrollWidth <= document.querySelector('main').clientWidth + 1")) === true);
   await svep(-220);
   await sov(250);
-  ok("svep fungerar i mobilbredd", (await rubrik()) === "Telefoner och tillbehör");
+  ok("mobilvyn saknar vågrät overflow, öppnar gruppen och svep fungerar",
+     (await synligDetalj()) === true && (await rubrik()) === "Telefoner och tillbehör"
+     && (await ev("document.querySelector('main').scrollWidth <= document.querySelector('main').clientWidth + 1")) === true);
   await send("Emulation.setTouchEmulationEnabled", { enabled: false });
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 

@@ -1,12 +1,25 @@
 {
     "name": "lasses-loppis-i-by",
-    "version": "3.1.1",
+    "version": "3.1.2",
     "description": "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate": "2026-12-31",
     "artifacts": {
-        "index.html": "3.1.1"
+        "index.html": "3.1.2"
     },
     "history": [
+        {
+            "version": "3.1.2",
+            "type": "patch",
+            "date": "2026-12-31",
+            "summary": "Luft runt korttexten och en gallrad testsvit",
+            "changes": [
+                "fix: kortens titel och antal hade ingen padding på breda skärmar - nu luft runt kanterna",
+                "chore: data-gid-attributet borttaget (användes bara av ett test)",
+                "test: sviterna gallrade - statiska prov 128 -> 22, webbläsarprov 81 -> 39",
+                "test: kvar är källsynk, version, dataintegritet, innehållsregler, rendering, fokus, Tab, svep, filter, historik och djup länk",
+                "publicering: webpage-grenen uppdaterad med 3.1.2"
+            ]
+        },
         {
             "version": "3.1.1",
             "type": "patch",
