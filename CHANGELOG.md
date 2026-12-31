@@ -16,6 +16,20 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.8.1] — 2026-12-31
+
+### Fixat
+- **Beskrivningstexten gick inte att markera.** Regeln för att skydda bilden
+  mot dragning vid svep gällde hela panelen (`#detail .big,.panel`), så titel,
+  pris och beskrivning gick inte att markera eller kopiera. Markeringen är nu
+  avstängd enbart på bilden.
+
+### Ändrat i testet
+- 2 nya kontroller: att beskrivningen går att markera, och att bilden fortfarande
+  är skyddad mot drag. Totalt 73.
+
+---
+
 ## [2.8.0] — 2026-12-31
 
 ### Ändrat

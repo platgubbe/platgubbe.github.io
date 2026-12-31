@@ -1,8 +1,7 @@
 // Kör den statiska index.html i en simulerad DOM och kontrollerar att listan ritas.
 import fs from "node:fs";
 
-const html = new TextDecoder("utf-8").decode(fs.readFileSync("index.html"));
-const dataBlock = html.match(/<script id="marknad-data">([\s\S]*?)<\/script>/)[1];
+const html = new TextDecoder("utf-8").decode(fs.readFileSync("index.html"));const dataBlock = html.match(/<script id="marknad-data">([\s\S]*?)<\/script>/)[1];
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 let failures = 0;
@@ -81,6 +80,11 @@ ok("såld-status inte satt", !/Såld/.test(txt));
 ok("alla har bild", kort.every(c => c.children[0] && c.children[0].tagName === "IMG"));
 ok("hyllplats visas inte", !/test 2 flera saker/.test(txt));
 ok("kategorichips ritas", reg.chips.children.length >= 2, String(reg.chips.children.length));
+
+// Textmarkering: beskrivningen måste gå att markera och kopiera. Regeln får
+// bara stänga av markering på bilden (där svepet sker), inte på panelen.
+ok("beskrivningen går att markera", !/\.panel\{[^}]*user-select\s*:\s*none/.test(html));
+ok("bilden är skyddad mot drag (för svepet)", /\.big\{[^}]*user-select\s*:\s*none/.test(html));
 ok("statusraden 'Laddar…' döljs när sidan är klar", reg.status.classList.contains("hide") === true);
 ok("statusraden är tom när sidan är klar", String(reg.status.textContent).trim() === "", JSON.stringify(reg.status.textContent));
 ok("korten går att tabba till", kort.every(c => c.tabIndex === 0));

@@ -1,14 +1,14 @@
 {
     "name":  "min-marknadsplats",
-    "version":  "2.8.0",
+    "version":  "2.8.1",
     "description":  "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate":  "2026-12-31",
     "artifacts":  {
-                      "index.html":  "2.8.0"
+                      "index.html":  "2.8.1"
                   },
     "history":  [
                     {
-                        "version":  "2.8.0",
+                        "version":  "2.8.1",
                         "type":  "patch",
                         "date":  "2026-12-31",
                         "summary":  "Laddar-texten lag inte kvar pa sidan",

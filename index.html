@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.8.0">
+<meta name="version" content="2.8.1">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -97,7 +97,10 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Svep i detaljvyn: bilden ska inte gå att dra iväg, och lodrät scroll ska
    fortfarande fungera obehindrat */
-#detail .big,.panel{user-select:none;-webkit-user-drag:none}
+/* Svep i detaljvyn: bilden ska inte gå att dra iväg, och lodrät scroll ska
+   fortfarande fungera. Markeringen stängs av BARA på bilden - texten i
+   beskrivningen måste gå att markera och kopiera som vanligt. */
+#detail .big{-webkit-user-drag:none;user-select:none}
 #detail{touch-action:pan-y}
 .card h2:focus,.card h2:focus-visible{outline:none}
 @media(hover:none){.kbd{display:none}}
