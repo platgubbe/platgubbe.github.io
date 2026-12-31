@@ -16,6 +16,24 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.6.0] — 2026-12-31
+
+### Nytt
+- **Ramen runt bilden på bred skärm.** Bilden ligger nu i en egen yta några
+  nyanser från sidans bakgrund, med pilarna inuti ramen vid bildens sidor.
+  Ramen ger pilarna eget utrymme, så de aldrig behöver ligga ovanpå motivet —
+  det var problemet tidigare, när våra varubilder har motiv ända ut i kanten.
+  Samma lösning som Marktplaats.
+- **Piltrad på mobil.** Under 900 px ligger "◀ Föregående" och "Nästa ▶" i en
+  egen rad ovanför bilden, som två knappar med text.
+
+### Ändrat
+- Pilarna i ramen är runda knappar med pil-ikon, inte text.
+- `--ram` är en ny färgvariabel: `#e2ddd3` i ljust läge (mot sidans `#eeeae2`),
+  `#1e1d15` i mörkt läge (mot sidans `#17160f`).
+
+---
+
 ## [2.5.1] — 2026-12-31
 
 ### Fixat

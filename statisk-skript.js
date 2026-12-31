@@ -62,13 +62,24 @@ function openItem(it,n){
   if(vis.length>1)topp.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
   D.appendChild(topp);
 
+  // Piltrad som bara visas på mobil: egna knappar ovanför bilden, så
+  // ingenting ligger ovanpå motivet. På bred skärm tar ramen hand om dem.
+  var piller=el("div","piller");
+  var mPrev=el("button","s","◀ Föregående");mPrev.disabled=idx<=0;
+  mPrev.setAttribute("aria-label","Föregående vara");
+  mPrev.onclick=function(){if(idx>0)openItem(vis[idx-1],idx-1)};
+  var mNext=el("button","s","Nästa ▶");mNext.disabled=idx>=vis.length-1;
+  mNext.setAttribute("aria-label","Nästa vara");
+  mNext.onclick=function(){if(idx<vis.length-1)openItem(vis[idx+1],idx+1)};
+  piller.appendChild(mPrev);piller.appendChild(mNext);
+  D.appendChild(piller);
+
   // Två spalter på bred skärm: bild till vänster, uppgifterna till höger.
   var p=el("div","panel");
 
-  // --- Vänster: bilden, med pilarna ovanpå sidokanterna (som på Blocket) ---
-  // Pilarna ligger i en ram som krymper med själva bilden. Låg de direkt i
-  // gridcellen hamnade de utanför bildens kant när bilden blev smalare
-  // än cellen (object-fit:contain lämnar luft på sidorna).
+  // --- Vänster: bilden inuti en ram som ger pilarna eget utrymme ---
+  // Ramen är en egen yta några nyanser från sidan. Pilarna sitter i ramens
+  // innerkanter och bilden centreras däremellan - då skyms aldrig motivet.
   var vb=el("div","vkall");
   var ram=el("div","ram");
   if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;ram.appendChild(im)}

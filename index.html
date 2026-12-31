@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.5.1">
+<meta name="version" content="2.6.0">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
 <title>Lasses Loppis i By</title>
 <style>
-:root{--bg:#eeeae2;--card:#fff;--tx:#1f1d1a;--mu:#6b665e;--ac:#2f6f4f;--acx:#fff;--bd:#bcd9d6;--er:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17160f;--card:#221f18;--tx:#f0ece4;--mu:#a09a8d;--ac:#6fbf94;--acx:#10150f;--bd:#2e4a48;--er:#f2b8b5;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#17160f;--card:#221f18;--tx:#f0ece4;--mu:#a09a8d;--ac:#6fbf94;--acx:#10150f;--bd:#2e4a48;--er:#f2b8b5;color-scheme:dark}
+:root{--bg:#eeeae2;--card:#fff;--tx:#1f1d1a;--mu:#6b665e;--ac:#2f6f4f;--acx:#fff;--bd:#bcd9d6;--er:#b3261e;--ram:#e2ddd3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17160f;--card:#221f18;--tx:#f0ece4;--mu:#a09a8d;--ac:#6fbf94;--acx:#10150f;--bd:#2e4a48;--er:#f2b8b5;--ram:#1e1d15;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17160f;--card:#221f18;--tx:#f0ece4;--mu:#a09a8d;--ac:#6fbf94;--acx:#10150f;--bd:#2e4a48;--er:#f2b8b5;--ram:#1e1d15;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0L28 8.08V24.25L14 32.33L0 24.25V8.08ZM14 32.33V48.5' fill='none' stroke='rgb(140,128,110)' stroke-opacity='.28' stroke-width='.6'/%3E%3C/svg%3E");background-size:56px 97px;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -52,22 +52,28 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .panel h2{margin:0 0 4px;font-size:1.25rem;line-height:1.3}
 .panel .price{font-size:1.35rem;margin:8px 0 4px}
 .panel p{margin:6px 0}
-/* Bilden med pilarna ovanpå sidokanterna - de tar ingen extra höjd */
-/* Rammen krymper till bildens faktiska bredd, så pilarna hamnar på bildens
-   kant och inte ute i luften när bilden är smalare än spalten. */
+/* Rammen är en egen yta några nyanser från sidan, och ger pilarna eget
+   utrymme så att de aldrig behöver ligga ovanpå motivet. */
 .vkall{display:flex;justify-content:center;min-width:0}
-.ram{position:relative;display:block;max-width:100%;line-height:0}
-.big{max-width:100%;max-height:min(74vh,660px);object-fit:contain;border-radius:10px;display:block;margin:auto;background:var(--bg)}
-.pil{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:0;font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;backdrop-filter:blur(2px)}
-.pil:hover:not(:disabled){background:rgba(0,0,0,.75)}
+.ram{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%;
+     padding:12px;border-radius:14px;background:var(--ram);line-height:0}
+.big{max-width:100%;max-height:min(70vh,620px);object-fit:contain;border-radius:8px;display:block;background:var(--ram)}
+/* Pilarna sitter inuti ramen, lodrätt centrerade, utan att skymma bilden */
+.pil{flex:0 0 auto;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;
+     background:var(--card);color:var(--tx);border:1px solid var(--bd);font-size:1.5rem;
+     line-height:1;align-items:center;justify-content:center;cursor:pointer;
+     box-shadow:0 1px 4px rgba(0,0,0,.10);transition:background .15s;display:none}
+.pil:hover:not(:disabled){background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .pil:disabled{opacity:0;pointer-events:none}
-.pil.forra{left:10px}
-.pil.nasta{right:10px}
+/* Piltrad för mobil - dold från 900 px, där ramen tar hand om pilarna */
+.piller{display:flex;gap:8px;margin:0 0 10px}
+.piller button{flex:1 1 0}  /* pekar bara ut piltraden; pilarna ligger i ramen */
 /* Två spalter från 900 px: bild vänster, uppgifterna höger (som Blocket/Marktplaats) */
 @media(min-width:900px){
   .panel{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:24px;align-items:start}
-  .big{max-height:min(78vh,720px)}
-  .pil{width:52px;height:52px;font-size:1.8rem}
+  .big{max-height:min(74vh,680px)}
+  .pil{display:flex;width:52px;height:52px;font-size:1.8rem}   /* ramen tar över */
+  .piller{display:none}   /* piltraden behövs bara på mobil */
 }
 /* Synlig fokusring: sidan var tidigare helt beroende av webbläsarens standardring */
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
@@ -84,7 +90,14 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 @media(hover:none){.kbd{display:none}}
 body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
-@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:min(66vh,520px)}.pil{width:44px;height:44px;font-size:1.5rem}input[type=file]{padding:8px}}
+@media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:min(66vh,520px)}
+  /* På mobil finns ingen luft vid sidan: pilarna läggs in över bilden igen,
+     men mindre och med låg genomskinlighet så de stör så lite som möjligt. */
+  .ram{margin:0}
+  .pil{width:40px;height:40px;background:rgba(0,0,0,.42);color:#fff;box-shadow:none;font-size:1.4rem}
+  .pil.forra{left:6px}
+  .pil.nasta{right:6px}
+  input[type=file]{padding:8px}}
 </style></head><body>
 <header><h1>🛍️ Lasses Loppis i By</h1><div id="top"><a class="ver" id="ver" href="#" title="Sida med information om lagring och säkerhetskopiering"></a></div></header>
 <main>
@@ -164,13 +177,24 @@ function openItem(it,n){
   if(vis.length>1)topp.appendChild(el("span","mu pos",(idx+1)+" av "+vis.length));
   D.appendChild(topp);
 
+  // Piltrad som bara visas på mobil: egna knappar ovanför bilden, så
+  // ingenting ligger ovanpå motivet. På bred skärm tar ramen hand om dem.
+  var piller=el("div","piller");
+  var mPrev=el("button","s","◀ Föregående");mPrev.disabled=idx<=0;
+  mPrev.setAttribute("aria-label","Föregående vara");
+  mPrev.onclick=function(){if(idx>0)openItem(vis[idx-1],idx-1)};
+  var mNext=el("button","s","Nästa ▶");mNext.disabled=idx>=vis.length-1;
+  mNext.setAttribute("aria-label","Nästa vara");
+  mNext.onclick=function(){if(idx<vis.length-1)openItem(vis[idx+1],idx+1)};
+  piller.appendChild(mPrev);piller.appendChild(mNext);
+  D.appendChild(piller);
+
   // Två spalter på bred skärm: bild till vänster, uppgifterna till höger.
   var p=el("div","panel");
 
-  // --- Vänster: bilden, med pilarna ovanpå sidokanterna (som på Blocket) ---
-  // Pilarna ligger i en ram som krymper med själva bilden. Låg de direkt i
-  // gridcellen hamnade de utanför bildens kant när bilden blev smalare
-  // än cellen (object-fit:contain lämnar luft på sidorna).
+  // --- Vänster: bilden inuti en ram som ger pilarna eget utrymme ---
+  // Ramen är en egen yta några nyanser från sidan. Pilarna sitter i ramens
+  // innerkanter och bilden centreras däremellan - då skyms aldrig motivet.
   var vb=el("div","vkall");
   var ram=el("div","ram");
   if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;ram.appendChild(im)}

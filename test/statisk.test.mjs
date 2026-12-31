@@ -137,10 +137,34 @@ const knapp = ord => reg.detail.children.flatMap(function flat(e) {
 
 if (kort[0]) {
   kort[0].click();
-  ok("pilarna är ikoner, inte text", (() => {
-    const p = knapp("Föregående");
-    return p && p.textContent.trim() === "‹";
-  })(), knapp("Föregående") && knapp("Föregående").textContent);
+  // Ramens pil (‹) är en ikon; mobilens piltrad har text. Leta i ramen.
+  ok("ramens pil är en ikon, inte text", (() => {
+    const hitta = (e, k) => {
+      if (e.className && e.className.includes(k)) return e;
+      for (const c of e.children) { const r = hitta(c, k); if (r) return r; }
+      return null;
+    };
+    const ramEl = hitta(reg.detail, "ram");
+    if (!ramEl) return false;
+    const iRam = [];
+    (function w(e) { iRam.push(e); e.children.forEach(w); })(ramEl);
+    const p = iRam.find(e => e.tagName === "BUTTON" && String(e.getAttribute("aria-label") || "").includes("Föregående"));
+    return !!p && p.textContent.trim() === "‹";
+  })());
+  ok("mobilens piltrad har text", (() => {
+    const hitta = (e, k) => {
+      if (e.className && e.className.includes(k)) return e;
+      for (const c of e.children) { const r = hitta(c, k); if (r) return r; }
+      return null;
+    };
+    const rad = hitta(reg.detail, "piller");
+    if (!rad) return false;
+    const iRad = [];
+    (function w(e) { iRad.push(e); e.children.forEach(w); })(rad);
+    const p = iRad.find(e => e.tagName === "BUTTON" && String(e.textContent).includes("Föregående"));
+    const n = iRad.find(e => e.tagName === "BUTTON" && String(e.textContent).includes("Nästa"));
+    return !!p && !!n;
+  })());
   // Pilarna ska ligga i samma ram som bilden - inte ute i den tomma ytan
   // som uppstår när en smalare bild visas i en bredare spalt.
   ok("pilarna ligger i samma ram som bilden", (() => {
