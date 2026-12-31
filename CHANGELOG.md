@@ -16,6 +16,34 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [3.0.0] — 2026-12-31
+
+**Brytande:** sidan är inte längre en lista av enskilda varor. Den visar grupper.
+En grupp är ett foto av flera föremål, med en basbild och en numrerad lista.
+
+### Nytt
+- **Startsidan visar grupper.** Två kort, ett per foto, med basbilden **utan
+  ringar** och en bred beskrivning av vad bilden innehåller ("Elva föremål i
+  silver och mässing …"). Det är början — fler grupper tillkommer.
+- **Gruppvyn** visar fotot med de **numrerade ringarna** och listan till höger:
+  nummer, kort beskrivning och pris per föremål. Numren i listan motsvarar
+  ringarna i bilden, så man ser vilket föremål som är vilket.
+- **"Säljs som den är" står en gång**, längst ner i listan, i stället för i varje
+  beskrivning.
+- Klick på bilden visar den i fullskärm. Piltangenter och svep byter grupp.
+
+### Borttaget
+- **De 18 enskilda varukorten.** Föremålen lever nu inne i sin grupp, inte som
+  egna kort med var sin kopia av gruppfotot. Det var den gamla modellen och den
+  gav 18 nästan identiska bilder.
+- Alla bildfiler för de gamla varorna, och de två gamla förstoringarna.
+
+### Ändrat
+- `data/marknad-items.json` har ny struktur: `grupper` med `objekt` i stället för
+  `items`. Varje grupp har `bild` (utan ringar), `stor` (med ringar) och en
+  numrerad objektlista.
+- Testsviten är omskriven för gruppmodellen. **39 kontroller.**
+
 ## [2.13.1] — 2026-12-31
 
 Rättelser efter en riktad granskning av 2.13.0.

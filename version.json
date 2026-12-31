@@ -1,12 +1,26 @@
 {
     "name": "min-marknadsplats",
-    "version": "2.13.1",
+    "version": "3.0.0",
     "description": "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate": "2026-12-31",
     "artifacts": {
-        "index.html": "2.13.1"
+        "index.html": "3.0.0"
     },
     "history": [
+        {
+            "version": "3.0.0",
+            "type": "major",
+            "date": "2026-12-31",
+            "summary": "Sidan visar grupper i stallet for enskilda varor",
+            "changes": [
+                "feat: startsidan visar grupper med basbild utan ringar och en bred beskrivning",
+                "feat: gruppvyn visar fotot med numrerade ringar och en lista med beskrivning och pris",
+                "feat: 'Saljs som den ar' star en gang i slutet i stallet for per foremal",
+                "api: marknad-items.json har ny struktur - grupper med objekt i stallet for items",
+                "api: de 18 enskilda varukorten borttagna - foremalen lever nu i sin grupp",
+                "test: testsviten omskriven for gruppmodellen, trettionio kontroller"
+            ]
+        },
         {
             "version": "2.13.1",
             "type": "patch",
