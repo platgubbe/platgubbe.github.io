@@ -15,8 +15,8 @@ hänger ihop.
 
 ## Så ser sidan ut
 
-**Startsidan** visar ett kort per grupp — fotot **utan ringar** och en kort
-beskrivning av vad bilden innehåller.
+**Startsidan** visar ett kort per grupp — fotot **utan ringar**, gruppens namn
+och antalet föremål. Gruppens beskrivning visas först i gruppvyn.
 
 **Gruppvyn** öppnas när man klickar på ett kort. Där visas fotot **med ringarna**
 och listan över föremålen till höger. Numren i listan är samma nummer som
@@ -60,7 +60,8 @@ För varje **grupp**:
 - **beskrivning** — en mening om vad bilden innehåller sammanlagt.
   **Antalet ska stämma exakt med antalet objekt.** Räknar du upp delarna
   ("sex telefoner, två telefonjack …") måste varje del stämma med listan.
-  Testet kontrollerar både totalen och delarna.
+  Testet kontrollerar totalen och de namngivna delarna (t.ex. "sex telefoner"
+  och "två telefonjack").
 - **kategori** — exakt en av: `Hem & hushåll`, `Kläder`, `Trädgård`, `Verktyg`,
   `Elektronik`.
 - **plats** — mappens namn, ordagrant.
@@ -170,15 +171,18 @@ Fälten:
 **c) Versionen.** Höj versionen och skriv in den i `<meta name="version">` i
 `index.html`, i `version.json` (`version`, `artifacts.index.html` och
 `history[0]`) samt som ny rubrik i `CHANGELOG.md`. Ny grupp är MINOR
-(`3.1.0 → 3.2.0`), rättelse är PATCH. Se `README.md`.
+(`3.1.1 → 3.2.0`), rättelse är PATCH. Se `README.md`.
 
 **d) Kontrollera:**
 
 ```powershell
-node test/statisk.test.mjs       # data, HTML, alla grupper, fokus, filter
-node test/interaktion.test.mjs   # riktig webbläsare: tangentbord, svep, historik
-node test/granska.mjs            # skärmbilder — granska dem i flera bredder
+$node = "C:\Users\Katarina\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
+& $node test/statisk.test.mjs       # data, HTML, alla grupper, fokus, filter
+& $node test/interaktion.test.mjs   # riktig webbläsare: tangentbord, svep, historik
+& $node test/granska.mjs            # skärmbilder — granska dem i flera bredder
 ```
+
+Node ligger inte på PATH i den här miljön; använd full sökväg som ovan.
 
 Granska skärmbilderna i `test/_skarm/` visuellt: 320–1920 px, grupp 1 och 2,
 ljust och mörkt läge, före publicering. Ta en riktad granskning av ändringen

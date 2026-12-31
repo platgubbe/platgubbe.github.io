@@ -194,7 +194,14 @@ function visaStor(g, franHistorik){
   if(!o||!o.classList.contains("hide"))return;
   storFokus=document.activeElement;
   o.textContent="";
-  o.onclick=function(e){if(e.target===o)stangStor()};
+  // Klick på bakgrunden stänger. Klick på själva bilden ska inte släppa ut
+  // tangentbordsfokus till body: lägg då fokus på överlägget (tabindex -1).
+  o.onclick=function(e){
+    if(e.target===o){stangStor()}
+    else if(e.target&&e.target.classList&&e.target.classList.contains("stor-bild")){
+      try{o.focus({preventScroll:true})}catch(x){}
+    }
+  };
   var bild=el("img","stor-bild");
   bild.src=bildUrl(g.stor||g.bild);bild.alt=bildAlt(g);
   bild.setAttribute("width",String(GRUPP_BILD));bild.setAttribute("height",String(GRUPP_BILD));
@@ -233,7 +240,17 @@ function closeGrupp(franHistorik){
   // Listan byggs INTE om här. Korten är kvar i DOM:en och därför kan fokus
   // återlämnas till kortet man kom från; annars pekar sistFokus på en borttagen nod.
   window.scrollTo(0,sparadScroll);
-  if(sistFokus&&sistFokus.focus){try{sistFokus.focus({preventScroll:true})}catch(e){}}
+  var mal=sistFokus;
+  // Har man kommit via en adress/historik finns inget kort att gå tillbaka
+  // till (activeElement var body). Fokusera då första kortet i listan hellre
+  // än att lämna fokus på sidans början.
+  if(!mal||mal===document.body||(document.contains&&!document.contains(mal))){
+    mal=null;
+    var L=$("list");
+    for(var mi=0;mi<L.children.length;mi++){if(L.children[mi].tagName==="DIV"){mal=L.children[mi];break}}
+    if(!mal){var C=$("chips");if(C&&C.children.length)mal=C.children[0]}
+  }
+  if(mal&&mal.focus){try{mal.focus({preventScroll:true})}catch(e){}}
   sistFokus=null;
   if(!franHistorik){
     if(historikTryckt){
@@ -254,6 +271,13 @@ function synkaFranAdress(){
     if(!$("detail").classList.contains("hide"))closeGrupp(true);
     historikTryckt=false;
     return;
+  }
+  // Adressen kan peka på en grupp som inte matchar det aktiva filtret, t.ex.
+  // när man trycker Framåt till en grupp man öppnat innan ett filter valdes.
+  // Nollställ då filtret och rita om, så att räknaren och pilarna stämmer med
+  // listan när gruppen stängs.
+  if(filter&&g.kategori!==filter){
+    filter="";renderList();
   }
   historikTryckt=!!(st&&st.grupp);
   if(vald!==g||$("detail").classList.contains("hide"))openGrupp(g,true);

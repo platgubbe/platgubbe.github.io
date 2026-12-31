@@ -17,6 +17,47 @@ den här filen. `test/statisk.test.mjs` kontrollerar att alla stämmer.
 
 ---
 
+## [3.1.1] — 2026-12-31
+
+Rättelser efter en riktad granskning av 3.1.0, plus en innehållsrättelse från
+användaren.
+
+### Fixat
+- **Filter + Framåt gav en inkonsekvent vy.** Om man öppnat en grupp, stängt den,
+  valt en annan kategori och sedan tryckte webbläsarens Framåt öppnades den
+  gamla gruppen trots att filtret inte matchade: räknaren sade "2 av 2", listan
+  hade ett kort och pilarna gjorde ingenting. Nu nollställs filtret och listan
+  ritas om innan gruppen visas, så att räknare, pilar och chips stämmer.
+- **Fokus vid djup länk:** efter Escape från t.ex. `#g2` hamnade fokus på
+  `BODY`. Nu fokuseras första kortet i listan när det inte finns något kort att
+  återvända till.
+- **Musklick på den stora bilden** släppte ut fokus till `BODY` medan
+  förstoringen var öppen. Överlägget tar nu emot fokus (`tabindex="-1"`), och
+  nästa Tab går till "✕ Stäng".
+
+### Innehåll
+- **Klockan (g1 nr 8) beskrevs fel.** Den har inget långt tvinnat skaft och
+  inget handtag. Beskrivningen är nu "Bordsringklocka i mässingsfärgad metall."
+  i både `data/marknad-items.json` och den inbäddade datan.
+
+### Dokumentation
+- **Node-sökvägen** är dokumenterad i README och SKILL; `node` ligger inte på
+  PATH i den här miljön.
+- README beskriver nu rätt vad korten visar: gruppens namn och antal föremål.
+  Beskrivningen visas i gruppvyn, inte på kortet.
+- Publicera-avsnittet beskriver engångsbytet av GitHub Pages-källa till
+  `webpage` / `(root)`, och att sidan först därefter slutar servera README,
+  SKILL och den interna datan.
+
+### Tester
+- **128 kontroller i `test/statisk.test.mjs`** (en tom kontroll borttagen).
+- **81 kontroller i `test/interaktion.test.mjs`:** fysiska bildmått 900×900 och
+  1400×1400, riktigt musklick i förstoringen, Framåt till förstoringen,
+  filter + Framåt och fokus efter stängd djup länk.
+
+### Publicering
+- `webpage`-grenen är uppdaterad med 3.1.1.
+
 ## [3.1.0] — 2026-12-31
 
 Rättelser efter den genomgång som finns i `GRANSKNINGSRAPPORT.md` (lokal,

@@ -12,7 +12,6 @@ const VERSION = JSON.parse(fs.readFileSync("version.json", "utf8"));
 const CHANGELOG = fs.readFileSync("CHANGELOG.md", "utf8");
 const META_VERSION = (/<meta name="version" content="([^"]+)"/.exec(html) || [])[1];
 const ANTAL_GRUPPER = DATA.grupper.length;
-const ANTAL_OBJEKT = DATA.grupper.reduce((n, g) => n + g.objekt.length, 0);
 const bildUrl = (p) => p + "?v=" + encodeURIComponent(META_VERSION);
 
 let failures = 0;
@@ -419,7 +418,5 @@ console.log("=== Kategorifiltret ===");
     ok("fokus stannar på Alla efter omritningen", doc.activeElement === knapp(reg.chips, "Alla"));
   }
 }
-ok("antalet objekt stämmer med datan (" + ANTAL_OBJEKT + ")", ANTAL_OBJEKT > 0);
-
 console.log(failures === 0 ? "\nALLA TESTER GICK IGENOM" : `\n${failures} TEST MISSLYCKADES`);
 process.exit(failures ? 1 : 0);

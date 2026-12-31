@@ -5,9 +5,10 @@ En statisk säljsida för begagnade saker, publicerad på
 `platgubbe/platgubbe.github.io`).
 
 Sidan visar **grupper**: ett foto av flera föremål. På startsidan ligger bilden
-utan ringar och en kort beskrivning. Klickar man på en grupp visas fotot med
-numrerade röda ringar och en lista med nummer, titel, beskrivning och pris.
-Föremålen i listan har samma nummer som ringarna i bilden.
+utan ringar, gruppens namn och antalet föremål. Klickar man på en grupp visas
+fotot med numrerade röda ringar, gruppens beskrivning och en lista med nummer,
+titel, beskrivning och pris. Föremålen i listan har samma nummer som ringarna i
+bilden.
 
 ## Två grenar
 
@@ -76,10 +77,19 @@ ha:
   se om en ring saknas eller sitter på fel föremål.
 
 Sidans bildadresser får `?v=<version>` automatiskt (t.ex.
-`grupp-silver.jpg?v=3.1.0`). Höj versionen varje gång en bild byts ut, så att
+`grupp-silver.jpg?v=3.1.1`). Höj versionen varje gång en bild byts ut, så att
 besökarnas cache inte visar den gamla bilden.
 
 ## Publicera
+
+**Engångsinställning (kräver repo-admin):** GitHub → Settings → Pages →
+Build and deployment → Source: **Deploy from a branch** → Branch:
+**`webpage`** / **`(root)`** → Save. Först därefter serveras bara webbfilerna.
+Innan bytet serverar GitHub Pages `main`, och då går README, SKILL, datakällan
+och testerna fortfarande att läsa via domänen. Kontrollera efter bytet att
+`https://lassesloppisiby.se/` ger 200 och att `/README.md` ger 404.
+
+Därefter vid varje publicering:
 
 1. Gör ändringarna på `main`, kör testerna och bumpa versionen (se nedan).
 2. Committa och pusha `main`.
@@ -89,7 +99,7 @@ besökarnas cache inte visar den gamla bilden.
 git switch webpage
 git checkout main -- index.html CNAME robots.txt sitemap.xml .nojekyll data/bilder
 git add -A
-git commit -m "publicera v3.1.0"
+git commit -m "publicera v3.1.1"
 git push origin webpage
 git switch main
 ```
@@ -121,12 +131,16 @@ i `CHANGELOG.md` och i `version.json:s history` (på svenska, med å, ä och ö)
 
 ## Tester
 
+I den här miljön ligger Node inte på PATH. Använd full sökväg:
+
 ```powershell
-node test/statisk.test.mjs        # datan, HTML-strukturen, gruppvyn och filtret (simulerad DOM)
-node test/interaktion.test.mjs    # riktig webbläsare: fokus, Tab, svep, pilar, historik
-node test/granska.mjs             # skärmbilder i test/_skarm/
+$node = "C:\Users\Katarina\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
+& $node test/statisk.test.mjs        # datan, HTML-strukturen, gruppvyn och filtret (simulerad DOM)
+& $node test/interaktion.test.mjs    # riktig webbläsare: fokus, Tab, svep, pilar, historik
+& $node test/granska.mjs             # skärmbilder i test/_skarm/
 ```
 
+Alternativt lägger du till Node-katalogen i `PATH` för sessionen.
 `interaktion.test.mjs` och `granska.mjs` kräver Chrome eller Edge (sökväg kan
 sättas med `CHROME`). Skärmbilderna är arbetsmaterial och versionshanteras
 inte: granska dem i 320–1920 px, grupp 1 och 2, ljust och mörkt läge, före
