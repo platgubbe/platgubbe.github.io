@@ -16,6 +16,18 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.8.0] — 2026-12-31
+
+### Ändrat
+- **`bilder/` flyttad till `data/bilder/`.** Allt som hör till datan — varulistan
+  och bilderna — ligger nu under `data/`. Sidans elva bildvägar är uppdaterade
+  till `data/bilder/x.jpg`.
+- `README.md`, färdigheten `saljobjekt` och granskningsverktyget pekar på den nya
+  sökvägen. `data/marknad-items.json` är oförändrad: den pekar på originalen i
+  `bilder till hemsidan/`, inte på de bilder sidan visar.
+
+---
+
 ## [2.7.0] — 2026-12-31
 
 ### Nytt

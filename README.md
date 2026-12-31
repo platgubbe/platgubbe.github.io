@@ -10,14 +10,14 @@ Det finns **en** sida och **en** datakälla:
 ```
 index.html                  ← sidan som publiceras (data inbäddad i filen)
 data/marknad-items.json     ← källan: varorna, bildvägar och oval-koordinater
-bilder/                     ← bilderna sidan visar (en per vara)
+data/bilder/                ← bilderna sidan visar (en per vara)
 bilder till hemsidan/       ← originalbilderna per hylla
 ```
 
 `index.html` innehåller allt som behövs för att sidan ska visas: varorna, texterna
 och skriptet. Datan ligger inbäddad i `<script id="marknad-data">` som
 `window.MARKNAD_DATA`. En statisk sida kan inte läsa andra filer, så datan måste
-ligga inuti den — men **bilderna** är vanliga filer i `bilder/` och länkas dit.
+ligga inuti den — men **bilderna** är vanliga filer i `data/bilder/` och länkas dit.
 
 `data/marknad-items.json` är **7 kB** och innehåller titel, pris, kategori,
 beskrivning, vägen till originalbilden och **ovalens koordinater** — den röda ring
@@ -31,7 +31,7 @@ Använd färdigheten **saljobjekt** (`.dsh/skills/saljobjekt/`):
 2. Be agenten tolka mappen. Den grupperar bilder per föremål, fyller i fälten
    och visar en förhandsvisning.
 3. Godkänn. Då skrivs varan in i `data/marknad-items.json` och i `index.html`,
-   och bilden läggs i `bilder/`.
+   och bilden läggs i `data/bilder/`.
 
 Det finns inget byggskript längre: agenten lägger in posten för hand och kör
 `node test/statisk.test.mjs` för att kontrollera resultatet.
@@ -73,7 +73,7 @@ node test/statisk.test.mjs      # att index.html ritar varorna
 |---|---|
 | `index.html` | Sidan som publiceras: data, CSS och skript i en fil. |
 | `data/marknad-items.json` | Källan: varor, bildvägar och oval-koordinater. |
-| `bilder/` | Bilderna sidan visar. |
+| `data/bilder/` | Bilderna sidan visar. |
 | `statisk-skript.js` | Skriptet som ritar listan i `index.html`. |
 | `CNAME` | Domänen för GitHub Pages. |
 | `bilder till hemsidan/` | Originalbilder per hylla (versionshanteras inte). |

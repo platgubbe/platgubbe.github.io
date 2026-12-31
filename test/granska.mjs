@@ -51,7 +51,7 @@ fs.rmSync(UT, { recursive: true, force: true });
 fs.mkdirSync(UT, { recursive: true });
 
 // Kopia där första varan öppnas, så detaljvyn kan fotas. Måste ligga i roten:
-// bildvägarna (bilder/x.jpg) är relativa till HTML-filen.
+// bildvägarna (data/bilder/x.jpg) är relativa till HTML-filen.
 const original = fs.readFileSync(HTML, "utf8");
 const hook = `<script>window.addEventListener("load",function(){setTimeout(function(){var c=document.querySelector(".card");if(c)c.click();},80)});</script>`;
 const detaljFil = path.join(ROOT, "_granska-detalj.html");

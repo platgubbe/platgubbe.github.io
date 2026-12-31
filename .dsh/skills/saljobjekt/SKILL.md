@@ -21,8 +21,8 @@ Orden här betyder så här:
   i `index.html` i `<script id="marknad-data">` som `window.MARKNAD_DATA`.
 - **Källan** till datan är `data/marknad-items.json`. Där finns varje varas
   `bild` (väg till originalbilden) och `oval` (koordinaterna för den röda ringen
-  på fotot). `index.html` är den färdiga kopian med `bild: "bilder/x.jpg"`.
-- **Bilderna** som sidan visar ligger i `bilder/`, en fil per vara.
+  på fotot). `index.html` är den färdiga kopian med `bild: "data/bilder/x.jpg"`.
+- **Bilderna** som sidan visar ligger i `data/bilder/`, en fil per vara.
 
 ### 0. Hitta mappen
 
@@ -144,8 +144,8 @@ När användaren godkänt ska **två** saker göras. Det finns inget skript som 
 åt dig — gör det för hand och kontrollera resultatet.
 
 **a) Bildfilen.** Kopiera eller krymp bilden så att den hamnar som
-`bilder/<namn>.jpg` (max 1200 px, JPEG). Filnamnet ska vara kort och gärna
-beskrivande, t.ex. `bilder/knivblock.jpg`.
+`data/bilder/<namn>.jpg` (max 1200 px, JPEG). Filnamnet ska vara kort och gärna
+beskrivande, t.ex. `data/bilder/knivblock.jpg`.
 
 **b) Posten.** Lägg in en ny post i listan i `index.html`, i
 `<script id="marknad-data">` → `window.MARKNAD_DATA` → `items`:
@@ -160,7 +160,7 @@ beskrivande, t.ex. `bilder/knivblock.jpg`.
   "status": "active",
   "ts": <tal>,
   "bilder": ["20261229_094235[2].jpg"],
-  "bild": "bilder/knivblock.jpg"
+  "bild": "data/bilder/knivblock.jpg"
 }
 ```
 
@@ -186,7 +186,7 @@ och inte `localStorage` — det fungerar inte från `file://` och är därför b
 | "okänd kategori" | Använd exakt `Hem & hushåll`, `Kläder`, `Trädgård` eller `Verktyg` |
 | "bilden finns inte i mappen" | Kontrollera filnamnet, inklusive hakparenteser som `[1]` |
 | Varorna syns inte på sidan | Kontrollera att posten ligger i `window.MARKNAD_DATA` i `index.html` och att `bild` stämmer |
-| Bilden syns inte | Kontrollera att filen finns i `bilder/` och att `bild` skriver `bilder/<filnamn>.jpg` |
+| Bilden syns inte | Kontrollera att filen finns i `data/bilder/` och att `bild` skriver `data/bilder/<filnamn>.jpg` |
 | Tom bild (0 byte) | Bilden kan inte användas; be användaren kopiera om den |
 
 ## Sidans regler
@@ -216,4 +216,4 @@ de är identiska, så håll dem i takt för hand.
 - Om en bild är suddig eller otydlig, säg det och föreslå att användaren fotar om — hitta inte på detaljer.
 - Allt som står på sidan ska vara på svenska.
 - Kör `node test/statisk.test.mjs` efter ändringar i sidan.
-- Lägg aldrig in base64-bilder i `index.html` — sidan ska visa bilder från `bilder/`. Välj i stället att **lägga undan och fråga** när du är osäker.
+- Lägg aldrig in base64-bilder i `index.html` — sidan ska visa bilder från `data/bilder/`. Välj i stället att **lägga undan och fråga** när du är osäker.
