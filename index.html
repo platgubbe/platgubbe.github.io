@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.10.0">
+<meta name="version" content="2.11.0">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -74,10 +74,15 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
      background:var(--card);color:transparent;border:1px solid var(--bd);font-size:0;
      cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.10);
      transition:background .15s;display:none}
+/* Chevronens synliga massa ligger i vänsterkanten där strecken möts, inte i
+   mitten av sin ruta. En rak -50% centrerar rutan men lämnar pilen förskjuten
+   åt höger. Vi flyttar därför 1,2 px åt vänster så att tyngdpunkten hamnar mitt
+   i knappen. Högerpil och vänsterpil är spegelvända och behöver var sin
+   justering. */
 .pil::before{content:"";position:absolute;top:50%;left:50%;
      width:9px;height:9px;border-top:2px solid var(--tx);border-right:2px solid var(--tx);
-     transform:translate(-50%,-50%) rotate(45deg);border-radius:1px}
-.pil.forra::before{transform:translate(-50%,-50%) rotate(-135deg)}
+     transform:translate(calc(-50% - 1.2px),-50%) rotate(45deg);border-radius:1px}
+.pil.forra::before{transform:translate(calc(-50% + 1.2px),-50%) rotate(-135deg)}
 .pil.forra{grid-column:1;grid-row:1}
 .pil.nasta{grid-column:3;grid-row:1}
 .pil:hover:not(:disabled){background:var(--ac);border-color:var(--ac)}
@@ -117,11 +122,13 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:min(66vh,520px)}
   input[type=file]{padding:8px}}
 /* Klickbar bild i detaljvyn: markera att den gar att forstora */
-.kan-klickas{cursor:zoom-in}
+/* Vanlig handpekare, som på Blocket och Marktplaats - inte förstoringsglas.
+   Glaset antyder att bilden skalas på plats; här öppnas en egen vy. */
+.kan-klickas{cursor:pointer}
 .kan-klickas:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 /* Overlagg for den stora bilden */
 .stor-overlagg{position:fixed;inset:0;z-index:50;background:rgba(12,12,10,.92);
-     display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;
+     display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer;
      overflow:auto}
 .stor-bild{max-width:100%;max-height:calc(100vh - 32px);object-fit:contain;
      border-radius:8px;display:block;cursor:default}

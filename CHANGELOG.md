@@ -16,6 +16,30 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.11.0] — 2026-12-31
+
+### Ändrat
+- **Alla bilder är nya, utan plastpåsen.** De kommer från en genererad version
+  av samma foto där påsen är borttagen. Varje vara har fått sin röda oval
+  utritad på nytt; koordinaterna i datan stämde och återanvänds.
+- **Förstoringen är samma bild, utan oval** — 1400×1400.
+
+### Fixat
+- **Markören över bilden var ett förstoringsglas.** Blocket och Marktplaats
+  använder en vanlig handpekare, eftersom bilden öppnar en egen vy och inte
+  skalas på plats. Nu `cursor:pointer`.
+- **Pilen satt fortfarande snett.** En chevron har sin synliga massa i
+  vänsterkanten där strecken möts, inte i mitten av sin ruta — så en rak
+  centrering lämnar den förskjuten. Pilen flyttas nu 1,2 px åt sidan så att
+  tyngdpunkten hamnar mitt i knappen (spegelvänt för vänsterpilen).
+
+### Notering
+- Den tidigare handpålagda lagningen av plastpåsen är borttagen. Den blev en grå
+  fläck och var inget bra försök — bilden härstammar nu från en riktig
+  generering i stället.
+
+---
+
 ## [2.10.0] — 2026-12-31
 
 ### Nytt
