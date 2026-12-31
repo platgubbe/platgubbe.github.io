@@ -16,6 +16,30 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.13.1] — 2026-12-31
+
+Rättelser efter en riktad granskning av 2.13.0.
+
+### Fixat
+- **"Telefon i mörkt utförande" var ingen telefon.** Det som ligger i kartongen
+  är en sladdvinda med nätaggregat. Titel och beskrivning säger nu det. Samma
+  slags fel som passet självt ville rätta — text som pekar på något annat än
+  bilden — fast kvarvarande.
+- **Tillbehörsvaran angav fel antal.** Den sade "två runda dosor … och en
+  kontakt", men på fotot syns fler dosor och två kontakter. Antalet är borta;
+  texten räknar inte upp något som inte säkert stämmer.
+- **`plats` saknades på telefonerna.** Tillbehörsvaran hade det, de sex andra i
+  samma grupp inte. Nu har hela gruppen samma värde.
+- **En testkommentar påstod fel.** Den sade att gränskontrollen "hade fångat" den
+  kapade ovalen, men den kontrollen fanns inte när felet begicks. Kommentaren är
+  rättad.
+
+### Ändrat i testet
+- **5 nya kontroller** för precis det passet handlade om: att varje kategori delar
+  en förstoring, att ingen vara saknar `stor`, att hela kategorin har samma
+  `plats`, att tillbehören är en egen vara för 10 kr, och att telefonerna inte
+  nämner tillbehören i sina beskrivningar. Totalt **100**.
+
 ## [2.13.0] — 2026-12-31
 
 ### Ändrat

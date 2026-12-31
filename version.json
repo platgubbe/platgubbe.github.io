@@ -1,12 +1,25 @@
 {
     "name": "min-marknadsplats",
-    "version": "2.13.0",
+    "version": "2.13.1",
     "description": "Min marknadsplats — fristående sida för att sälja begagnat, utan server och utan AI.",
     "releaseDate": "2026-12-31",
     "artifacts": {
-        "index.html": "2.13.0"
+        "index.html": "2.13.1"
     },
     "history": [
+        {
+            "version": "2.13.1",
+            "type": "patch",
+            "date": "2026-12-31",
+            "summary": "Rattelser efter riktad granskning",
+            "changes": [
+                "fix: 'Telefon i morkt utforande' ar en sladdvinda med nataggregat",
+                "fix: tillbehorsvaran angav fel antal dosor och kontakter",
+                "fix: plats saknades pa telefonerna",
+                "fix: en testkommentar pastod att en kontroll fangat ett fel den inte funnits for",
+                "test: fem nya kontroller - gruppens forstoring, tillbehoren som egen vara, totalt etthundra"
+            ]
+        },
         {
             "version": "2.13.0",
             "type": "minor",

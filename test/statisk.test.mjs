@@ -464,8 +464,7 @@ if (kort[0]) {
 
 // --- ovalerna i data/marknad-items.json ---
 // De ligger till grund for den roda ringen i bilderna. Gar en oval utanfor
-// bilden kapas den, och da stammer inte data och bild. Den här kontrollen
-// hade fangat att en oval lag pa x=866 med radie 110 i en 900-pixelbild.
+// bilden kapas den, och da stammer inte data och bild.
 {
   const jon = JSON.parse(fs.readFileSync("data/marknad-items.json", "utf8"));
   const utanfor = jon.items.filter((it) => {
@@ -476,6 +475,44 @@ if (kort[0]) {
   ok("alla ovaler ryms i bilden", utanfor.length === 0,
      utanfor.map((it) => it.id).join(", "));
   ok("alla varor har en oval", jon.items.every((it) => !!it.oval));
+}
+// --- en basbild per grupp, och rätt förstoring per grupp ---
+// Alla varor som hör till samma foto ska peka på samma förstoring. Blandas två
+// foton i samma serie ser bilderna i listan olika ut, och en metallvara som
+// pekar på telefonförstoringen visar fel bild när man klickar.
+{
+  const jon = JSON.parse(fs.readFileSync("data/marknad-items.json", "utf8"));
+  const grupper = {};
+  for (const it of jon.items) {
+    const kat = it.category;
+    if (!grupper[kat]) grupper[kat] = { stor: new Set(), plats: new Set() };
+    grupper[kat].stor.add(it.stor || "");
+    grupper[kat].plats.add(it.plats || "");
+  }
+  const split = Object.entries(grupper).filter(([, g]) => g.stor.size > 1);
+  ok("varje kategori delar en förstoring", split.length === 0,
+     split.map(([k, g]) => k + ": " + g.stor.size + " olika").join(", "));
+
+  const utanStor = jon.items.filter((it) => !it.stor);
+  ok("ingen vara saknar förstoring", utanStor.length === 0,
+     utanStor.map((it) => it.id).join(", "));
+
+  const utanPlats = jon.items.filter((it) => it.category === "Elektronik" && !it.plats);
+  ok("hela kategorin har samma plats", utanPlats.length === 0,
+     utanPlats.map((it) => it.id).join(", "));
+
+  // Tillbehören ska vara en egen vara, inte text i varje telefon
+  const tillbehor = jon.items.find((it) => /Tillbeh/i.test(it.title));
+  ok("tillbehören är en egen vara", !!tillbehor, tillbehor && tillbehor.title);
+  ok("tillbehören kostar 10 kr", !!tillbehor && tillbehor.price === 10,
+     tillbehor && String(tillbehor.price));
+
+  const telefonerMedTillbehorstext = jon.items.filter(
+    (it) => it.category === "Elektronik" && it.id !== (tillbehor && tillbehor.id)
+            && /Tillbehör som hör till/i.test(it.description));
+  ok("telefonerna nämner inte tillbehören i texten",
+     telefonerMedTillbehorstext.length === 0,
+     telefonerMedTillbehorstext.map((it) => it.id).join(", "));
 }
 console.log(failures === 0 ? "\nALLA TESTER GICK IGENOM" : `\n${failures} TEST MISSLYCKADES`);
 process.exit(failures ? 1 : 0);

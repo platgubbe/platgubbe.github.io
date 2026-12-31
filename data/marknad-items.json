@@ -251,7 +251,8 @@
         "cy": 431,
         "rx": 119,
         "ry": 92
-      }
+      },
+      "plats": "test 2 flera saker"
     },
     {
       "id": "i1798560800702",
@@ -271,7 +272,8 @@
         "cy": 439,
         "rx": 62,
         "ry": 92
-      }
+      },
+      "plats": "test 2 flera saker"
     },
     {
       "id": "i1798560800704",
@@ -291,7 +293,8 @@
         "cy": 369,
         "rx": 112,
         "ry": 86
-      }
+      },
+      "plats": "test 2 flera saker"
     },
     {
       "id": "i1798560800706",
@@ -311,13 +314,14 @@
         "cy": 497,
         "rx": 92,
         "ry": 114
-      }
+      },
+      "plats": "test 2 flera saker"
     },
     {
       "id": "i1798560800708",
-      "title": "Telefon i mörkt utförande i kartong",
+      "title": "Sladdvinda med nätaggregat i kartong",
       "price": 150,
-      "description": "Telefon i mörkt utförande med sladd i öppnad kartong. Bruksanvisning medföljer. Säljs som den är.",
+      "description": "Sladdvinda med nätaggregat, sladdar och dosor i öppnad kartong. Bruksanvisning ligger ovanpå. Säljs som den är.",
       "category": "Elektronik",
       "status": "active",
       "ts": 1798679868861,
@@ -331,7 +335,8 @@
         "cy": 365,
         "rx": 95,
         "ry": 88
-      }
+      },
+      "plats": "test 2 flera saker"
     },
     {
       "id": "i1798560800710",
@@ -351,13 +356,14 @@
         "cy": 615,
         "rx": 107,
         "ry": 105
-      }
+      },
+      "plats": "test 2 flera saker"
     },
     {
       "id": "i1798560800712",
-      "title": "Tillbehör till telefonerna – sladd, dosor och kontakt",
+      "title": "Tillbehör till telefonerna – sladdar, dosor och kontakter",
       "price": 10,
-      "description": "Tillbehör till telefonerna: två runda dosor, en hoprullad sladd och en kontakt. Säljs styckvis. Säljs som den är.",
+      "description": "Tillbehör till telefonerna: runda dosor, hoprullad sladd och kontakter. Säljs styckvis. Säljs som den är.",
       "category": "Elektronik",
       "status": "active",
       "ts": 1798681895354,
