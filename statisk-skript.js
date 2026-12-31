@@ -52,7 +52,7 @@ function openItem(it,n){
     // Forsta gangen detaljvyn oppnas: kom ihag var vi kom ifran.
     sistFokus=document.activeElement;sparadScroll=window.pageYOffset||0;
   }
-  $("list").classList.add("hide");$("chips").classList.add("hide");
+  $("list").classList.add("hide");$("chips").classList.add("hide");$("sect").classList.add("hide");
   idx=typeof n==="number"?n:vis.indexOf(it);
   var D=$("detail");D.classList.remove("hide");D.textContent="";
 
@@ -110,7 +110,7 @@ function openItem(it,n){
   try{h.focus({preventScroll:true})}catch(e){}
 }
 function closeItem(){
-  $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");
+  $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");$("sect").classList.remove("hide");
   var sr=$("live");if(sr)sr.textContent="";
   renderList();
   // Tillbaka till kortet man kom ifran, och till samma scroll-lage.

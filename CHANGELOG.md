@@ -16,6 +16,35 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.7.0] — 2026-12-31
+
+### Nytt
+- **`test/granska.mjs`** — tar skärmbilder av listvyn och detaljvyn i sju bredder
+  (320, 390, 600, 768, 1024, 1440, 1920) via Edges DevTools-protokoll. Bilderna
+  hamnar i `test/_skarm/` och granskas innan något publiceras.
+
+### Fixat
+- **Rutnätet klipptes på mobil.** `minmax(150px,1fr)` gav 2×150 + 12 + 32 = 344 px
+  på en 320 px-skärm, så andra kolumnen hamnade utanför kanten. Nu
+  `minmax(min(140px,100%),1fr)` och `.card{min-width:0}`.
+- **Bilden spred ut sidan på mobil.** 900×900-bilden begränsades bara i höjd, så
+  sidan blev 496 px bred i ett 390 px-fönster. Begränsad i både bredd och höjd.
+- **`.hide` förlorade mot `.chips`.** Regeln stod före `.chips{display:flex}` med
+  samma specificitet, så `hide` gjorde ingenting och kategorichipsen låg kvar
+  ovanför detaljvyn. `.hide` ligger nu sist i CSS:en.
+- **"Varor till salu" låg kvar i detaljvyn.** Rubriken hade inget id och doldes
+  aldrig. Nu `#sect`, som döljs och visas tillsammans med listan.
+- **Fokusram ritades runt varans rubrik** när detaljvyn öppnades, eftersom fokus
+  flyttas dit programmatiskt för skärmläsaren. Nu `outline:none` på just den.
+
+### Ändrat
+- Ramens pilar ligger i en grid med tre kolumner, så bilden sitter centrerad och
+  pilarna lodrätt centrerade i ramens ytterkanter.
+- Inaktiva pilar syns dämpade (opacitet 0,3) i stället för osynliga, så ramen inte
+  hoppar när man bläddrar mellan första och sista varan.
+
+---
+
 ## [2.6.0] — 2026-12-31
 
 ### Nytt

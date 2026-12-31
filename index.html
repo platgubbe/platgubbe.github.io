@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.6.0">
+<meta name="version" content="2.7.0">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -15,9 +15,11 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0L28 8.08V24.25L14 32.33L0 24.25V8.08ZM14 32.33V48.5' fill='none' stroke='rgb(140,128,110)' stroke-opacity='.28' stroke-width='.6'/%3E%3C/svg%3E");background-size:56px 97px;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{padding:20px 16px 8px;max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{margin:0;font-size:1.6rem}
-main{max-width:1000px;margin:auto;padding:8px 16px 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer}
+main{max-width:1000px;margin:auto;padding:8px 16px 40px;box-sizing:border-box;overflow-x:hidden}
+/* Kolumnerna ska rymmas även på 320 px: 2*150 + 12 + 2*16 = 344 px, för brett.
+   minmax(0,1fr) låter kolumnerna krympa i stället för att spilla över kanten. */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer;min-width:0}
 .card img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bd)}
 .card .b{padding:12px}.price{font-weight:700;color:var(--ac)}
 .sold{color:var(--er);font-weight:600}
@@ -39,7 +41,6 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .msg.me{margin-left:auto;background:var(--ac);color:var(--acx)}
 .msg small{display:block;opacity:.75;font-size:.75rem}
 .mu{color:var(--mu);font-size:.9rem}
-.hide{display:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.chips button{padding:6px 16px}.chips button.on{background:var(--ac);color:var(--acx)}.tag{display:inline-block;font-size:.75rem;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 8px;margin-top:2px}
 .ver{font-size:.75rem;color:var(--mu);text-decoration:none}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.actions button{margin:0!important}
@@ -53,32 +54,44 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 .panel .price{font-size:1.35rem;margin:8px 0 4px}
 .panel p{margin:6px 0}
 /* Rammen är en egen yta några nyanser från sidan, och ger pilarna eget
-   utrymme så att de aldrig behöver ligga ovanpå motivet. */
-.vkall{display:flex;justify-content:center;min-width:0}
-.ram{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%;
-     padding:12px;border-radius:14px;background:var(--ram);line-height:0}
-.big{max-width:100%;max-height:min(70vh,620px);object-fit:contain;border-radius:8px;display:block;background:var(--ram)}
-/* Pilarna sitter inuti ramen, lodrätt centrerade, utan att skymma bilden */
-.pil{flex:0 0 auto;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;
+   utrymme så att de aldrig behöver ligga ovanpå motivet.
+   Pilarna tar alltid plats (även inaktiva) så att bilden sitter centrerad
+   och ramen inte hoppar när man bläddrar mellan första/sista varan. */
+.vkall{min-width:0;width:100%}
+.ram{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+     gap:10px;padding:12px;border-radius:14px;background:var(--ram);
+     max-width:100%;box-sizing:border-box}
+/* Bilden tar mittenkolumnen och centreras där, så pilarnas plats är fast */
+.big{grid-column:2;justify-self:center;min-width:0;max-width:100%;
+     max-height:min(58vh,520px);width:auto;height:auto;
+     object-fit:contain;border-radius:8px;display:block}
+.ph.big{width:100%;aspect-ratio:4/3}
+/* Pilarna sitter i ramens ytterkanter, lodrätt centrerade */
+.pil{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;
      background:var(--card);color:var(--tx);border:1px solid var(--bd);font-size:1.5rem;
      line-height:1;align-items:center;justify-content:center;cursor:pointer;
      box-shadow:0 1px 4px rgba(0,0,0,.10);transition:background .15s;display:none}
+.pil.forra{grid-column:1;grid-row:1}
+.pil.nasta{grid-column:3;grid-row:1}
 .pil:hover:not(:disabled){background:var(--ac);color:var(--acx);border-color:var(--ac)}
-.pil:disabled{opacity:0;pointer-events:none}
+/* Inaktiva pilar syns kvar men dämpade - utrymmet ska vara detsamma */
+.pil:disabled{opacity:.3;cursor:default}
 /* Piltrad för mobil - dold från 900 px, där ramen tar hand om pilarna */
 .piller{display:flex;gap:8px;margin:0 0 10px}
-.piller button{flex:1 1 0}  /* pekar bara ut piltraden; pilarna ligger i ramen */
+.piller button{flex:1 1 0;min-width:0}
 /* Två spalter från 900 px: bild vänster, uppgifterna höger (som Blocket/Marktplaats) */
 @media(min-width:900px){
-  .panel{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:24px;align-items:start}
-  .big{max-height:min(74vh,680px)}
-  .pil{display:flex;width:52px;height:52px;font-size:1.8rem}   /* ramen tar över */
+  .panel{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:24px;align-items:start}
+  .big{max-height:min(70vh,640px)}
+  .pil{display:flex;width:48px;height:48px;font-size:1.7rem}   /* ramen tar över */
   .piller{display:none}   /* piltraden behövs bara på mobil */
 }
 /* Synlig fokusring: sidan var tidigare helt beroende av webbläsarens standardring */
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
 .card:focus-visible{outline-offset:-3px}
 .card:hover{border-color:var(--ac)}
+/* Rubriken får fokus programmatiskt för skärmläsaren - den ska inte ritas med ring */
+.panel h2:focus,.panel h2:focus-visible{outline:none}
 .kbd{font-size:.75rem;margin:10px 0 0}
 /* Text för skärmläsare: hörs men tar ingen plats på skärmen */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -98,13 +111,15 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
   .pil.forra{left:6px}
   .pil.nasta{right:6px}
   input[type=file]{padding:8px}}
+/* .hide maste sta sist: annars vinner .chips{display:flex} som kommer efter */
+.hide{display:none}
 </style></head><body>
 <header><h1>🛍️ Lasses Loppis i By</h1><div id="top"><a class="ver" id="ver" href="#" title="Sida med information om lagring och säkerhetskopiering"></a></div></header>
 <main>
 <div id="status" class="mu hide"></div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <div id="stat" class="mu hide"></div>
-<h2 class="sect">Varor till salu</h2>
+<h2 class="sect" id="sect">Varor till salu</h2>
 <div id="chips" class="chips"></div>
 <div id="list" class="grid"></div>
 <div id="detail" class="hide"></div>
@@ -167,7 +182,7 @@ function openItem(it,n){
     // Forsta gangen detaljvyn oppnas: kom ihag var vi kom ifran.
     sistFokus=document.activeElement;sparadScroll=window.pageYOffset||0;
   }
-  $("list").classList.add("hide");$("chips").classList.add("hide");
+  $("list").classList.add("hide");$("chips").classList.add("hide");$("sect").classList.add("hide");
   idx=typeof n==="number"?n:vis.indexOf(it);
   var D=$("detail");D.classList.remove("hide");D.textContent="";
 
@@ -225,7 +240,7 @@ function openItem(it,n){
   try{h.focus({preventScroll:true})}catch(e){}
 }
 function closeItem(){
-  $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");
+  $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");$("sect").classList.remove("hide");
   var sr=$("live");if(sr)sr.textContent="";
   renderList();
   // Tillbaka till kortet man kom ifran, och till samma scroll-lage.

@@ -40,3 +40,7 @@ resume.md
 
 # UI-referensbilder (arbetsmaterial, inte en del av sajten)
 UI exempel*.png
+
+# Skärmbilder från granskningsverktyget (skapas lokalt, granskas, kastas)
+test/_skarm/
+_granska-detalj.html
