@@ -82,7 +82,19 @@ function openItem(it,n){
   // innerkanter och bilden centreras däremellan - då skyms aldrig motivet.
   var vb=el("div","vkall");
   var ram=el("div","ram");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;ram.appendChild(im)}
+  if(it.bild){
+    var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;
+    // Finns en storre version utan oval? Da gar bilden att klicka pa.
+    if(it.stor){
+      im.className="big kan-klickas";im.tabIndex=0;
+      im.setAttribute("role","button");
+      im.setAttribute("aria-label","Visa större bild av "+(it.title||"varan"));
+      var oppnaStor=function(){visaStor(it)}; 
+      im.onclick=oppnaStor;
+      im.onkeydown=function(e){if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){e.preventDefault();oppnaStor()}};
+    }
+    ram.appendChild(im);
+  }
   else ram.appendChild(el("div","ph big"));
   var prev=el("button","pil forra","‹");prev.disabled=idx<=0;
   prev.setAttribute("aria-label","Föregående vara");
@@ -109,6 +121,32 @@ function openItem(it,n){
   window.scrollTo(0,0);
   try{h.focus({preventScroll:true})}catch(e){}
 }
+// Visar den storre bilden utan oval i ett overlagg. Stangs med klick,
+// Escape eller Stang-knappen.
+function visaStor(it){
+  var o=$("storbild");
+  if(!o)return;
+  o.textContent="";
+  // Klick pa bakgrunden stanger - klick pa bilden gor det inte.
+  o.onclick=function(e){if(e.target===o)stangStor()};
+  var bild=el("img","stor-bild");
+  bild.src=it.stor;bild.alt=it.title||"";
+  o.appendChild(bild);
+  var stang=el("button","stor-stang","✕ Stäng");
+  stang.setAttribute("aria-label","Stäng den stora bilden");
+  stang.onclick=stangStor;
+  o.appendChild(stang);
+  o.classList.remove("hide");
+  document.body.style.overflow="hidden";
+  try{stang.focus()}catch(e){}
+}
+function stangStor(){
+  var o=$("storbild");
+  if(!o)return;
+  o.classList.add("hide");o.textContent="";
+  document.body.style.overflow="";
+}
+
 function closeItem(){
   $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");$("sect").classList.remove("hide");
   var sr=$("live");if(sr)sr.textContent="";
@@ -123,10 +161,16 @@ function closeItem(){
 // Lyssnaren ligger på document och gör inget när detaljvyn är stängd.
 document.addEventListener("keydown",function(e){
   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  var k=e.key;
+  // Är den stora bilden öppen tar Escape den, inte detaljvyn.
+  var stor=$("storbild");
+  if(stor&&!stor.classList.contains("hide")){
+    if(k==="Escape"){e.preventDefault();stangStor()}
+    return;
+  }
   if($("detail").classList.contains("hide"))return;
   var t=e.target;
   if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
-  var k=e.key;
   if(k==="ArrowLeft"){
     if(idx<=0)return;            // finns ingen föregående: låt sidan scrolla som vanligt
     e.preventDefault();openItem(vis[idx-1],idx-1);

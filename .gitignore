@@ -38,3 +38,6 @@ _granska-detalj.html
 Screenshot*.png
 UI exempel*.png
 skarm*.png
+
+# Tillfalliga bildforslag (granskas innan de ersatter originalet)
+data/bilder/_forslag*.jpg

@@ -103,7 +103,26 @@ if (kort[0]) {
   const d = reg.detail.text().replace(/\s+/g, " ");
   ok("detaljvyn har titel och beskrivning", /Rund bricka/.test(d) && /silvrig metall/.test(d), d.slice(0, 80));
   ok("detaljvyn läcker inte hyllplats", !/test 2/.test(d));
-  ok("bilden ligger före titeln i detaljvyn", (() => {
+    // --- förstoring av bilden ---
+  ok("detaljbilden är klickbar", (() => {
+    const im = (function hitta(e) {
+      if (e.tagName === "IMG" && String(e.className).includes("kan-klickas")) return e;
+      for (const c of e.children) { const r = hitta(c); if (r) return r; }
+      return null;
+    })(reg.detail);
+    return !!im && im.tabIndex === 0 && im.getAttribute("role") === "button";
+  })());
+  ok("detaljbilden har läsbar etikett", (() => {
+    const im = (function hitta(e) {
+      if (e.tagName === "IMG" && String(e.className).includes("kan-klickas")) return e;
+      for (const c of e.children) { const r = hitta(c); if (r) return r; }
+      return null;
+    })(reg.detail);
+    return !!im && /st[öo]rre bild/i.test(String(im.getAttribute("aria-label") || ""));
+  })());
+  ok("överlägget finns och är dolt från början", !!reg.storbild && reg.storbild.classList.contains("hide"));
+
+ok("bilden ligger före titeln i detaljvyn", (() => {
     const alla = [];
     (function walk(e) { alla.push(e); e.children.forEach(walk); })(reg.detail);
     const img = alla.findIndex(e => e.tagName === "IMG");

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2.9.0">
+<meta name="version" content="2.10.0">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -67,13 +67,21 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
      object-fit:contain;border-radius:8px;display:block}
 .ph.big{width:100%;aspect-ratio:4/3}
 /* Pilarna sitter i ramens ytterkanter, lodrätt centrerade */
-.pil{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;
-     background:var(--card);color:var(--tx);border:1px solid var(--bd);font-size:1.5rem;
-     line-height:1;align-items:center;justify-content:center;cursor:pointer;
-     box-shadow:0 1px 4px rgba(0,0,0,.10);transition:background .15s;display:none}
+/* Pilen ritas med två vridna streck i stället för tecknet "›". Tecken som
+   › och ‹ sitter snett i sin glyf, så de ser felcentrerade ut i en rund knapp.
+   Ett streck-par kan vi placera exakt på mitten. */
+.pil{position:relative;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;
+     background:var(--card);color:transparent;border:1px solid var(--bd);font-size:0;
+     cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.10);
+     transition:background .15s;display:none}
+.pil::before{content:"";position:absolute;top:50%;left:50%;
+     width:9px;height:9px;border-top:2px solid var(--tx);border-right:2px solid var(--tx);
+     transform:translate(-50%,-50%) rotate(45deg);border-radius:1px}
+.pil.forra::before{transform:translate(-50%,-50%) rotate(-135deg)}
 .pil.forra{grid-column:1;grid-row:1}
 .pil.nasta{grid-column:3;grid-row:1}
-.pil:hover:not(:disabled){background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.pil:hover:not(:disabled){background:var(--ac);border-color:var(--ac)}
+.pil:hover:not(:disabled)::before{border-color:var(--acx)}
 /* Inaktiva pilar syns kvar men dämpade - utrymmet ska vara detsamma */
 .pil:disabled{opacity:.3;cursor:default}
 /* Piltrad för mobil - dold från 900 px, där ramen tar hand om pilarna */
@@ -83,7 +91,7 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 @media(min-width:900px){
   .panel{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:24px;align-items:start}
   .big{max-height:min(70vh,640px)}
-  .pil{display:flex;width:48px;height:48px;font-size:1.7rem}   /* ramen tar över */
+  .pil{display:block;width:48px;height:48px}   /* ramen tar över */
   .piller{display:none}   /* piltraden behövs bara på mobil */
 }
 /* Synlig fokusring: sidan var tidigare helt beroende av webbläsarens standardring */
@@ -107,13 +115,20 @@ input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(
 body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
 @media(max-width:600px){h1{font-size:1.3rem}header{padding:14px 12px 4px}main{padding:8px 12px 32px}.card .b{padding:8px;font-size:.95rem}.panel{padding:12px}.msg{max-width:92%}.panel>button,#admin button{width:100%;margin:6px 0 0!important}.actions button{flex:1 1 auto;width:auto!important;min-height:44px}.big{max-height:min(66vh,520px)}
-  /* På mobil finns ingen luft vid sidan: pilarna läggs in över bilden igen,
-     men mindre och med låg genomskinlighet så de stör så lite som möjligt. */
-  .ram{margin:0}
-  .pil{width:40px;height:40px;background:rgba(0,0,0,.42);color:#fff;box-shadow:none;font-size:1.4rem}
-  .pil.forra{left:6px}
-  .pil.nasta{right:6px}
   input[type=file]{padding:8px}}
+/* Klickbar bild i detaljvyn: markera att den gar att forstora */
+.kan-klickas{cursor:zoom-in}
+.kan-klickas:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+/* Overlagg for den stora bilden */
+.stor-overlagg{position:fixed;inset:0;z-index:50;background:rgba(12,12,10,.92);
+     display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;
+     overflow:auto}
+.stor-bild{max-width:100%;max-height:calc(100vh - 32px);object-fit:contain;
+     border-radius:8px;display:block;cursor:default}
+.stor-stang{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;
+     background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);
+     border-radius:999px;padding:8px 16px;font-size:.95rem}
+.stor-stang:hover{background:rgba(255,255,255,.28)}
 /* .hide maste sta sist: annars vinner .chips{display:flex} som kommer efter */
 .hide{display:none}
 </style></head><body>
@@ -126,10 +141,11 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 <div id="chips" class="chips"></div>
 <div id="list" class="grid"></div>
 <div id="detail" class="hide"></div>
+<div id="storbild" class="stor-overlagg hide" role="dialog" aria-modal="true" aria-label="Större bild"></div>
 <datalist id="placelist"></datalist>
 </main>
 <script id="marknad-data">
-window.MARKNAD_DATA={"items":[{"id":"i1798560800614","title":"Rund bricka i silvrig metall med mönstrad kant","price":120,"description":"Rund bricka i silvrig metall. Kanten är upphöjd och mönstrad. Metallen är mörk och oxiderad i partier. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800615,"bilder":["bricka.jpg"],"bild":"data/bilder/i1798560800614-bricka.jpg"},{"id":"i1798560800616","title":"Fyrkantigt fat i silvrig metall med mönstrad kant","price":90,"description":"Grunt, fyrkantigt fat i silvrig metall. Kanten är upphöjd och mönstrad. Metallen har mörka partier. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800617,"bilder":["fat_lock.jpg"],"bild":"data/bilder/i1798560800616-fat_lock.jpg"},{"id":"i1798560800618","title":"Liten rund skål i silvrig metall med handtag","price":60,"description":"Rund, öppen skål i silvrig metall med handtag. Kraftig mörk beläggning. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800619,"bilder":["sassnipa.jpg"],"bild":"data/bilder/i1798560800618-sassnipa.jpg"},{"id":"i1798560800620","title":"Liten skål med blå emalj och metallkant","price":50,"description":"Liten, grund skål med blå emalj och ljus metallkant. Emaljen har ett ljusare motiv i mitten. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800621,"bilder":["sockerskal.jpg"],"bild":"data/bilder/i1798560800620-sockerskal.jpg"},{"id":"i1798560800622","title":"Två små bägare med fot i mässingsfärgad metall","price":70,"description":"Två små bägare med fot i mässingsfärgad metall. Ljusare, blanka partier med mörkare nyanser. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800623,"bilder":["bagare.jpg"],"bild":"data/bilder/i1798560800622-bagare.jpg"},{"id":"i1798560800624","title":"Grillbestick i oöppnat paket","price":150,"description":"Grillbestick i oöppnad plastförpackning. Gul etikett märkt ”GRILLBESTICK” med bilder av bestick. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800625,"bilder":["grillbestick.jpg"],"bild":"data/bilder/i1798560800624-grillbestick.jpg"},{"id":"i1798560800626","title":"Två skedar i röd ask med blå kant","price":40,"description":"Två skedar i en ask med röd inredning och blå kant. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800627,"bilder":["skedar_rod.jpg"],"bild":"data/bilder/i1798560800626-skedar_rod.jpg"},{"id":"i1798560800628","title":"Två redskap i mörk träask","price":80,"description":"Två redskap med långa träfärgade skaft och silvriga huvuden, i en mörk träask. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800629,"bilder":["salton.jpg"],"bild":"data/bilder/i1798560800628-salton.jpg"},{"id":"i1798560800630","title":"Två små mässingsfärgade föremål med fot","price":90,"description":"Två små föremål med rund skålform och fot i mässingsfärgad metall. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800631,"bilder":["ljusstakar.jpg"],"bild":"data/bilder/i1798560800630-ljusstakar.jpg"},{"id":"i1798560800632","title":"Klocka med handtag i mässingsfärgad metall","price":70,"description":"Klocka med handtag i mässingsfärgad metall. Mörkare nyanser i metallen. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800633,"bilder":["klocka.jpg"],"bild":"data/bilder/i1798560800632-klocka.jpg"},{"id":"i1798560800634","title":"Bestickbunke i blandat parti","price":150,"description":"Bestick i silvrig metall – knivar, gafflar och skedar i blandade modeller. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800635,"bilder":["bestick.jpg"],"bild":"data/bilder/i1798560800634-bestick.jpg"}],"locs":{}};
+window.MARKNAD_DATA={"items":[{"id":"i1798560800614","title":"Rund bricka i silvrig metall med mönstrad kant","price":120,"description":"Rund bricka i silvrig metall. Kanten är upphöjd och mönstrad. Metallen är mörk och oxiderad i partier. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800615,"bilder":["bricka.jpg"],"bild":"data/bilder/i1798560800614-bricka.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800616","title":"Fyrkantigt fat i silvrig metall med mönstrad kant","price":90,"description":"Grunt, fyrkantigt fat i silvrig metall. Kanten är upphöjd och mönstrad. Metallen har mörka partier. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800617,"bilder":["fat_lock.jpg"],"bild":"data/bilder/i1798560800616-fat_lock.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800618","title":"Liten rund skål i silvrig metall med handtag","price":60,"description":"Rund, öppen skål i silvrig metall med handtag. Kraftig mörk beläggning. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800619,"bilder":["sassnipa.jpg"],"bild":"data/bilder/i1798560800618-sassnipa.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800620","title":"Liten skål med blå emalj och metallkant","price":50,"description":"Liten, grund skål med blå emalj och ljus metallkant. Emaljen har ett ljusare motiv i mitten. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800621,"bilder":["sockerskal.jpg"],"bild":"data/bilder/i1798560800620-sockerskal.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800622","title":"Två små bägare med fot i mässingsfärgad metall","price":70,"description":"Två små bägare med fot i mässingsfärgad metall. Ljusare, blanka partier med mörkare nyanser. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800623,"bilder":["bagare.jpg"],"bild":"data/bilder/i1798560800622-bagare.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800624","title":"Grillbestick i oöppnat paket","price":150,"description":"Grillbestick i oöppnad plastförpackning. Gul etikett märkt ”GRILLBESTICK” med bilder av bestick. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800625,"bilder":["grillbestick.jpg"],"bild":"data/bilder/i1798560800624-grillbestick.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800626","title":"Två skedar i röd ask med blå kant","price":40,"description":"Två skedar i en ask med röd inredning och blå kant. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800627,"bilder":["skedar_rod.jpg"],"bild":"data/bilder/i1798560800626-skedar_rod.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800628","title":"Två redskap i mörk träask","price":80,"description":"Två redskap med långa träfärgade skaft och silvriga huvuden, i en mörk träask. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800629,"bilder":["salton.jpg"],"bild":"data/bilder/i1798560800628-salton.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800630","title":"Två små mässingsfärgade föremål med fot","price":90,"description":"Två små föremål med rund skålform och fot i mässingsfärgad metall. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800631,"bilder":["ljusstakar.jpg"],"bild":"data/bilder/i1798560800630-ljusstakar.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800632","title":"Klocka med handtag i mässingsfärgad metall","price":70,"description":"Klocka med handtag i mässingsfärgad metall. Mörkare nyanser i metallen. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800633,"bilder":["klocka.jpg"],"bild":"data/bilder/i1798560800632-klocka.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"},{"id":"i1798560800634","title":"Bestickbunke i blandat parti","price":150,"description":"Bestick i silvrig metall – knivar, gafflar och skedar i blandade modeller. Säljs som den är.","category":"Hem & hushåll","status":"active","ts":1798560800635,"bilder":["bestick.jpg"],"bild":"data/bilder/i1798560800634-bestick.jpg","stor":"data/bilder/stor/grupp-20261214_063855_stor.jpg"}],"locs":{}};
 </script>
 <script>
 (function(){
@@ -215,7 +231,19 @@ function openItem(it,n){
   // innerkanter och bilden centreras däremellan - då skyms aldrig motivet.
   var vb=el("div","vkall");
   var ram=el("div","ram");
-  if(it.bild){var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;ram.appendChild(im)}
+  if(it.bild){
+    var im=el("img","big");im.src=it.bild;im.alt=it.title||"";im.draggable=false;
+    // Finns en storre version utan oval? Da gar bilden att klicka pa.
+    if(it.stor){
+      im.className="big kan-klickas";im.tabIndex=0;
+      im.setAttribute("role","button");
+      im.setAttribute("aria-label","Visa större bild av "+(it.title||"varan"));
+      var oppnaStor=function(){visaStor(it)}; 
+      im.onclick=oppnaStor;
+      im.onkeydown=function(e){if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){e.preventDefault();oppnaStor()}};
+    }
+    ram.appendChild(im);
+  }
   else ram.appendChild(el("div","ph big"));
   var prev=el("button","pil forra","‹");prev.disabled=idx<=0;
   prev.setAttribute("aria-label","Föregående vara");
@@ -242,6 +270,32 @@ function openItem(it,n){
   window.scrollTo(0,0);
   try{h.focus({preventScroll:true})}catch(e){}
 }
+// Visar den storre bilden utan oval i ett overlagg. Stangs med klick,
+// Escape eller Stang-knappen.
+function visaStor(it){
+  var o=$("storbild");
+  if(!o)return;
+  o.textContent="";
+  // Klick pa bakgrunden stanger - klick pa bilden gor det inte.
+  o.onclick=function(e){if(e.target===o)stangStor()};
+  var bild=el("img","stor-bild");
+  bild.src=it.stor;bild.alt=it.title||"";
+  o.appendChild(bild);
+  var stang=el("button","stor-stang","✕ Stäng");
+  stang.setAttribute("aria-label","Stäng den stora bilden");
+  stang.onclick=stangStor;
+  o.appendChild(stang);
+  o.classList.remove("hide");
+  document.body.style.overflow="hidden";
+  try{stang.focus()}catch(e){}
+}
+function stangStor(){
+  var o=$("storbild");
+  if(!o)return;
+  o.classList.add("hide");o.textContent="";
+  document.body.style.overflow="";
+}
+
 function closeItem(){
   $("detail").classList.add("hide");$("chips").classList.remove("hide");$("list").classList.remove("hide");$("sect").classList.remove("hide");
   var sr=$("live");if(sr)sr.textContent="";
@@ -256,10 +310,16 @@ function closeItem(){
 // Lyssnaren ligger på document och gör inget när detaljvyn är stängd.
 document.addEventListener("keydown",function(e){
   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  var k=e.key;
+  // Är den stora bilden öppen tar Escape den, inte detaljvyn.
+  var stor=$("storbild");
+  if(stor&&!stor.classList.contains("hide")){
+    if(k==="Escape"){e.preventDefault();stangStor()}
+    return;
+  }
   if($("detail").classList.contains("hide"))return;
   var t=e.target;
   if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
-  var k=e.key;
   if(k==="ArrowLeft"){
     if(idx<=0)return;            // finns ingen föregående: låt sidan scrolla som vanligt
     e.preventDefault();openItem(vis[idx-1],idx-1);

@@ -58,6 +58,11 @@ const detaljFil = path.join(ROOT, "_granska-detalj.html");
 const idx = original.lastIndexOf("</body>");
 fs.writeFileSync(detaljFil, original.slice(0, idx) + hook + original.slice(idx), "utf8");
 
+// Kopia dar detaljvyn oppnas OCH den stora bilden visas.
+const hookStor = `<script>window.addEventListener("load",function(){setTimeout(function(){var c=document.querySelector(".card");if(c)c.click();setTimeout(function(){var im=document.querySelector(".kan-klickas");if(im)im.click();},250);},80)});</script>`;
+const storFil = path.join(ROOT, "_granska-stor.html");
+fs.writeFileSync(storFil, original.slice(0, idx) + hookStor + original.slice(idx), "utf8");
+
 const barn = spawn(webblasare, [
   "--headless=new",
   "--disable-gpu",
@@ -136,11 +141,19 @@ try {
     await fota(detaljUrl, ut, l.bredd, l.hojd);
     console.log(`  detalj-${l.namn.padEnd(7)} ${String(l.bredd).padStart(4)}x${l.hojd}  ${Math.round(fs.statSync(ut).size / 1024)} kB`);
   }
+  console.log("");
+  console.log("Stor bild:");
+  for (const l of [{ namn: "mobil-390", bredd: 390, hojd: 844 }, { namn: "laptop-1440", bredd: 1440, hojd: 900 }]) {
+    const ut = path.join(UT, `stor-${l.namn}.png`);
+    await fota("file:///" + path.join(ROOT, "_granska-stor.html").replace(/\\/g, "/"), ut, l.bredd, l.hojd);
+    console.log(`  stor-${l.namn.padEnd(10)} ${String(l.bredd).padStart(4)}x${l.hojd}  ${Math.round(fs.statSync(ut).size / 1024)} kB`);
+  }
 } finally {
   barn.kill();
   await sov(400);
   fs.rmSync(PROFIL, { recursive: true, force: true });
   fs.rmSync(detaljFil, { force: true });
+  fs.rmSync(path.join(ROOT, "_granska-stor.html"), { force: true });
 }
 
 console.log("");

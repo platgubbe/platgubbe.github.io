@@ -16,6 +16,27 @@ de två ska vara lika och uppdateras för hand.
 
 ---
 
+## [2.10.0] — 2026-12-31
+
+### Nytt
+- **Bilden går att förstora.** Ett klick på bilden i detaljvyn visar den i
+  fullskärm — 1600×1600 och **utan den röda ovalen**. Stängs med klick utanför,
+  Escape eller "✕ Stäng". Nås också med Enter när bilden är fokuserad.
+  Bilden kommer från originalfotot, där ovalen aldrig var inritad.
+
+### Fixat
+- **Pilarna var inte centrerade.** Tecknen `‹` och `›` sitter snett i sin glyf,
+  så de såg förskjutna ut i de runda knapparna. Pilen ritas nu med två vridna
+  streck som placeras exakt på mitten.
+- Kvarblivna mobilregler för pilar (`left:6px`, `right:6px`, egen färg) togs bort
+  — de gällde en variant som inte längre används och krockade med de nya.
+
+### Ändrat i testet
+- 3 nya kontroller för förstoringen. Granskningsverktyget tar nu även skärmbild
+  med den stora bilden öppen. Totalt 76.
+
+---
+
 ## [2.9.0] — 2026-12-31
 
 ### Ändrat
